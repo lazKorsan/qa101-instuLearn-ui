@@ -75,3 +75,4 @@ test('EX005LoginTest TC03', async ({ page }) => {
 
     LoggerHelper.logInfo(`Example kullanicisi "panel" sayfasinda oldugunu dogrular`);
 });
+

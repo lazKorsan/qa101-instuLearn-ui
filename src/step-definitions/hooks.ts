@@ -44,7 +44,7 @@ async function launchSelectedBrowser(): Promise<Browser> {
 
     // Varsayılan: Chromium (Windows Uygulama Denetimi engeline takılmaması için channel: 'chrome' kullanılır)
     return await chromium.launch({
-        channel: 'chrome',
+        //channel: 'chrome',
         headless: isHeadless,
         slowMo: Number(process.env.SLOW_MO) || 0,
         timeout: 60000,

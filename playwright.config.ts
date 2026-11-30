@@ -14,7 +14,7 @@ const allProjects = [
   {
     name: 'chromium',
     use: {
-      channel: 'chrome', // Sistemdeki kurulu Chrome'u kullanır
+      //channel: 'chrome', // Sistemdeki kurulu Chrome'u kullanır
       viewport: null,
       launchOptions: {
         args: [
