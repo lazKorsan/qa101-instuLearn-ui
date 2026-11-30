@@ -6,5 +6,7 @@ tsconfig.json @lazKorsan
 src/step-definitions/hooks.ts @lazKorsan
 src/step-definitions/LoginPluginLogger.ts @lazKorsan
 src/pages/BasePage.ts @lazKorsan
+src/Runners/Runner.ts @lazKorsan
+src/Runners/TestRunner.js @lazKorsan
 
 
