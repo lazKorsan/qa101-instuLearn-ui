@@ -26,6 +26,8 @@ test('EX005LoginTest TC01', async ({page}) => {
     // Example kullanicisi submitButtuna tiklar
     await page.getByRole('button', {name: 'Login'}).click();
 
+    const
+
     // Example kullanicisi panel sayfasinda oldugunu dogrular
     await expect(page).toHaveURL(/panel/);
 });
