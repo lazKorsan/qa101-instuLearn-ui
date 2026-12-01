@@ -66,7 +66,7 @@ test('EX005LoginTest TC03', async ({page}) => {
     await examplePage.getElementByName('Submit').click();
 
 
-    // url dogrulama eklenecek  panel
+    // Example kullanicisi panel sayfasinda oldugunu dogrularlar
     await expect(page).toHaveURL(/panel/);
 
     LoggerHelper.logInfo(`Example kullanicisi "panel" sayfasinda oldugunu dogrular`);
