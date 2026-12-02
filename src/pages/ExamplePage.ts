@@ -10,9 +10,9 @@ export class ExamplePage extends BasePage {
         // Tek yer: Map. Field'lar yok!
         this.elementMap = {
             'login': page.getByRole('link', {name: 'Login'}),
-            'email': page.getByRole('textbox', { name: 'Email:' }),
-            'password': page.getByRole('textbox', { name: 'Password:' }),
-             'submit': page.getByRole('button', { name: 'Login' })
+            'email': page.getByRole('textbox', {name: 'Email:'}),
+            'password': page.getByRole('textbox', {name: 'Password:'}),
+            'submit': page.getByRole('button', {name: 'Login'})
         };
     }
 
@@ -34,26 +34,22 @@ export class ExamplePage extends BasePage {
     }
 
 
-    // ex_loginWithMethod
+    async exLoginWithMethod(mail: string, password: string) {
 
-    async exLoginWithMethod(mail:string, password:string) {
+        const page = this.page;
 
-        const page=this.page;
-
-        await page.getByRole('link', { name: 'Login' }).click();
+        await page.getByRole('link', {name: 'Login'}).click();
 
 
-        await page.getByRole('textbox', { name: 'Email:' }).fill(mail);
+        await page.getByRole('textbox', {name: 'Email:'}).fill(mail);
 
 
-        await page.getByRole('textbox', { name: 'Password:' }).fill(password);
+        await page.getByRole('textbox', {name: 'Password:'}).fill(password);
 
-        await page.getByRole('button', { name: 'Login' }).click();
+        await page.getByRole('button', {name: 'Login'}).click();
 
 
     }
-
-
 
 
 }
