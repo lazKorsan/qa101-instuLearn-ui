@@ -71,30 +71,57 @@ Ardından `.env` dosyasını açıp kendi değerlerinizi girin. Gerçek kullanı
 ## 4. Proje Yapısı
 
 ```text
-qa801-instulearn-ui
-├── src
-│   ├── pages                  # Page class'ları (locator + metotlar burada)
-│   │   ├── BasePage.ts
-│   │   ├── HomePage.ts
-│   │   ├── LoginPage.ts
-│   │   └── ...
-│   ├── utils                  # Ortak yardımcı sınıflar
-│   └── tests
-│       ├── native             # Native Playwright testleri
-│       │   └── US001Login.spec.ts
-│       ├── features           # Cucumber feature dosyaları
-│       │   └── US001Login.feature
-│       ├── step-definitions   # Cucumber adımları (sadece page metotlarını çağırır)
-│       │   └── LoginSteps.ts
-│       └── hooks              # Before/After hook'ları, world
-├── .env.example
-├── .gitignore
+qa101-instuLearn-ui
+├── CODEOWNERS
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
+├── InstuLearn.bat
+├── Readme.md
+├── assests
+│   ├── cat_teacher.gif
+│   ├── math1.png
+│   └── math2.png
 ├── cucumber.json
-├── package.json
+├── example.env
 ├── package-lock.json
+├── package.json
 ├── playwright.config.ts
-├── tsconfig.json
-└── README.md
+├── src
+│   ├── NativeTest
+│   │   ├── Dashboard
+│   │   ├── Example
+│   │   │   ├── EX005LoginTest.spec.ts
+│   │   │   └── SerialSayfaYapisi.spec.ts
+│   │   ├── Financial
+│   │   └── Student
+│   ├── features
+│   │   ├── Dashboard
+│   │   ├── Example
+│   │   │   └── EX005LoginTest.feature
+│   │   ├── Financial
+│   │   └── Student
+│   ├── pages
+│   │   ├── BasePage.ts
+│   │   ├── DashboardPage.ts
+│   │   ├── ExamplePage.ts
+│   │   ├── FinancialPage.ts
+│   │   └── StudentPage.ts
+│   ├── step-definitions
+│   │   ├── DashboardSteps.ts
+│   │   ├── ExampleSteps.ts
+│   │   ├── FinancialSteps.ts
+│   │   ├── LoginPluginLogger.ts
+│   │   ├── StudentSteps.ts
+│   │   └── hooks.ts
+│   └── utils
+│       ├── AccountStorageHelper.ts
+│       ├── ClickUtils.ts
+│       ├── LoggerHelper.ts
+│       ├── ReusableMethods.ts
+│       ├── RobotUtils.ts
+│       ├── SelectUtils.ts
+│       └── SendKeysUtils.ts
+└── tsconfig.json
 ```
 
 > Klasör isimleri örnektir. Projedeki gerçek yapıya göre güncelleyin.
