@@ -1,5 +1,5 @@
 
-# qa801-instulearn-ui
+# qa101-instulearn-ui
 
 Playwright + TypeScript ile yazılmış UI test otomasyon framework'ü.
 Test edilen site: **https://qa.instulearn.com/**
