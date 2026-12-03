@@ -38,6 +38,7 @@ Given(/^Student kullanicisi "([^"]*)" butonunun gorunur ve aktif olduğunu doğr
 
 });
 Given(/^Student kullanicisi "([^"]*)" butona tiklar ve "([^"]*)" sayfasinda oldugunu dogrular$/, async function (elementName: string, expectedUrlPart: string) {
+
     const studentPage = new StudentPage(this.page);
     const element = studentPage.getElementByName(elementName);
 
@@ -50,6 +51,5 @@ Given(/^Student kullanicisi "([^"]*)" butona tiklar ve "([^"]*)" sayfasinda oldu
 
     await expect(this.page).toHaveURL(expectedFullUrl);
     console.log(`Student kullanicisi "${elementName}" butonuna tikladi ve "${expectedUrlPart}" sayfasinda oldugunu dogruladi.`);
-
 
 });

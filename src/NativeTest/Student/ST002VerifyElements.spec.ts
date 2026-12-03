@@ -1,22 +1,74 @@
 import { test, expect } from '@playwright/test';
+import {StudentPage} from "../../pages/StudentPage";
 
-test('ST002VerifyElements TC01', async ({ page }) => {
+test('ST002VerifyElements TC01 - Ust bar elementleri gorunur ve aktif olmali', async ({ page }) => {
 
+    const studentPage = new StudentPage(page);
     await page.goto(process.env.BASE_URL!);
 
-    await expect(page.getByText('Categories Development Web')).toBeVisible();
+    const elementsToVerify = ['Categories', 'Home', 'Courses', 'Instructors', 'Store', 'Blog'];
 
-    await expect(page.getByRole('link', { name: 'Home', exact: true })).toBeVisible();
+    for (const name of elementsToVerify) {
+        const element = studentPage.getElementByName(name);
+        await expect(element).toBeVisible();
+        await expect(element).toBeEnabled();
+    }
 
-    await expect(page.getByRole('link', { name: 'Home', exact: true })).toBeVisible();
-
-    await expect(page.getByRole('link', { name: 'Courses', exact: true })).toBeVisible();
-
-    await expect(page.getByRole('link', { name: 'Instructors', exact: true })).toBeVisible();
-
-    await expect(page.getByRole('link', { name: 'Store' })).toBeVisible();
-
-    await expect(page.getByRole('link', { name: 'Blog', exact: true })).toBeVisible();
-
-    console.log('Student kullanicisi ust bar elementlerinin gorunurlugunu dogrular');
+    console.log('Student kullanicisi ust bar elementlerinin gorunurlugunu ve aktifligini dogrular');
 });
+
+
+
+const menuItems = [
+    { elementName: 'Home', expectedUrlPart: '/' },
+    { elementName: 'Courses', expectedUrlPart: 'newest' },
+    { elementName: 'Instructors', expectedUrlPart: 'instructors' },
+    { elementName: 'Store', expectedUrlPart: 'products' },
+    { elementName: 'Blog', expectedUrlPart: 'blog' },
+];
+
+for (const item of menuItems) {
+    test(`ST002VerifyElements TC02 - Menü yönlendirme testi: ${item.elementName}`, async ({ page }) => {
+        const baseUrl = process.env.BASE_URL!;
+        const studentPage = new StudentPage(page);
+
+        await page.goto(baseUrl);
+
+        // StudentPage içindeki haritadan elementi çekip tıklıyoruz
+        await studentPage.getElementByName(item.elementName).click();
+
+        const expectedFullUrl = item.expectedUrlPart === '/'
+            ? new RegExp(`^${baseUrl}/?$`) // Sonunda slash olsa da olmasa da anasayfayı kabul eder
+            : new RegExp(`${item.expectedUrlPart}$`);
+
+        await expect(page).toHaveURL(expectedFullUrl);
+        console.log(`Student kullanicisi "${item.elementName}" butonuna tikladi ve "${item.expectedUrlPart}" sayfasinda oldugunu dogruladi.`);
+    });
+}
+
+
+
+
+test('ST002VerifyElements TC03 -Courses filtre checkboxlari gorunur ve aktif olmali', async ({ page }) => {
+    await page.goto('https://qa.instulearn.com/');
+    await expect(page.getByRole('link', { name: 'site logo' })).toBeVisible();
+
+    await page.getByRole('link', { name: 'Courses', exact: true }).click();
+    await expect(page).toHaveURL(/classes\?sort=newest/);
+
+    const filterCheckboxes = [
+        { name: 'Upcoming', locator: page.getByRole('checkbox', { name: 'Upcoming' }) },
+        { name: 'Free',     locator: page.getByRole('checkbox', { name: 'Free' }) },
+        { name: 'Discount', locator: page.getByRole('checkbox', { name: 'Discount' }) },
+        { name: 'Download', locator: page.getByRole('checkbox', { name: 'Download' }) }
+    ];
+
+    for (const item of filterCheckboxes) {
+        await expect(item.locator).toBeVisible();
+        await expect(item.locator).toBeEnabled();
+        console.log(`${item.name} checkbox'i gorunur ve aktif.`);
+    }
+});
+
+
+
