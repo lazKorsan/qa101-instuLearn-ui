@@ -21,3 +21,23 @@ Feature: Site ziyaretcisi olarak genel yonledirme butonlarını gorebilmek sitiy
       | Store       | products    |
       | Blog        | blog        |
 
+  @ST002VerifyElementsTC03
+  Scenario: Courses sayfasinda (Upcoming,Free,Discount,Download,Newest,Type,More Actions) görünür ve aktif olmalı.
+    * Student kullanicisi "BASE_URL" sayfasina gider
+    * Student kullanicisi Courses sayfasinda "Upcoming" radio butonun gorunur ve aktif oldugunu dogrular
+    * Student kullanicisi Courses sayfasinda "Free" radio butonun gorunur ve aktif oldugunu dogrular
+    * Student kullanicisi Courses sayfasinda "Discount" radio butonun gorunur ve aktif oldugunu dogrular
+    * Student kullanicisi Courses sayfasinda "Download" radio butonun gorunur ve aktif oldugunu dogrular
+
+  @ST002VerifyElementsTC04
+  Scenario: AnaSayfada bulunan Cart ve Notifications butonları gorunur fakat pasif olmalı
+    * Student kullanicisi "BASE_URL" sayfasina gider
+    * Student kullanicisi ziyaretci icin "Card" butonunun gorunur fakat pasif oldugunu dogrular
+    * Student kullanicisi ziyaretci icin "Notifications" butonunun gorunur fakat pasif oldugunu dogrular
+
+
+  Scenario: Search Text Box goruntulenmeli ve arama yapilabilmeli.
+    * Student kullanicisi "BASE_URL" sayfasina gider
+
+
+

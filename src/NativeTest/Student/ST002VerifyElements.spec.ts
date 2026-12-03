@@ -70,8 +70,8 @@ test('ST002VerifyElements TC03 -Courses filtre checkboxlari gorunur ve aktif olm
 
 test('ST002VerifyElements TC04 - Navbar Eleemntlerinin Gorunurluk Testi', async ({page}) => {
     await page.goto('https://qa.instulearn.com/');
-    const shoppingCart = page.locator('#navbarShopingCart').filter({ visible: true });
-    const notifications = page.locator('#navbarNotification').filter({ visible: true });
+    const shoppingCart = page.locator('#navbarShopingCart').filter({visible: true});
+    const notifications = page.locator('#navbarNotification').filter({visible: true});
 
     // Sepet ikonu gorunur ve ziyaretci oldugu icin pasif (disabled) olmali
     await expect(shoppingCart).toBeVisible();
@@ -82,6 +82,14 @@ test('ST002VerifyElements TC04 - Navbar Eleemntlerinin Gorunurluk Testi', async 
     await expect(notifications).toBeVisible();
     await expect(notifications).toBeDisabled();
     console.log('Notifications gorunur ve disabled durumunda dogrulandi.');
+
+});
+
+test('ST002VerifyElements TC05- SearchBox kutusu arama testi', async ({page}) => {
+
+    const url = process.env.BASE_URL!;
+    await page.goto(url);
+
 
 });
 
