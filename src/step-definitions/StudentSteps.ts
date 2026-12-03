@@ -1,10 +1,55 @@
-import {Given} from "@cucumber/cucumber";
-
+import {Given, Then} from "@cucumber/cucumber";
+import {expect} from "@playwright/test";
+import {StudentPage} from "../pages/StudentPage";
+import {ReusableMethods} from "../utils/ReusableMethods";
 
 Given(/^Student kullanicisi "([^"]*)" sayfasina gider$/, async function (baseUrlKey: string) {
 
-    const url=process.env[baseUrlKey]!;
+    const targetUrl = process.env[baseUrlKey];
 
-    await this.page.goto(url);
+    if (!targetUrl) {
+        throw new Error(`.env dosyasinda "${baseUrlKey}" anahtari bulunamadi!`);
+    }
+
+    this.url = targetUrl;
+    await this.page.goto(this.url);
+});
+
+Then(/^Student kullanicisi sayfanin url ini dogrular$/, async function () {
+
+    await expect(this.page).toHaveURL(this.url);
+    console.log(`Student kullanicisi ${this.url} sayfasinda oldugunu dogruladi.`);
+
+});
+
+Then(/^Student kullanicisi title ın "([^"]*)" oldugunu dogrular$/, async function (expectedTitle: string) {
+
+    await expect(this.page).toHaveTitle(expectedTitle);
+
+});
+Given(/^Student kullanicisi "([^"]*)" butonunun gorunur ve aktif olduğunu doğrular$/, async function (elementName: string) {
+
+    const studentPage = new StudentPage(this.page);
+    const element = studentPage.getElementByName(elementName);
+
+    await expect(element).toBeVisible();
+    await expect(element).toBeEnabled();
+    console.log(`Student kullanicisi "${elementName}" butonunun gorunur ve aktif oldugunu dogrular`);
+
+});
+Given(/^Student kullanicisi "([^"]*)" butona tiklar ve "([^"]*)" sayfasinda oldugunu dogrular$/, async function (elementName: string, expectedUrlPart: string) {
+    const studentPage = new StudentPage(this.page);
+    const element = studentPage.getElementByName(elementName);
+
+    await element.click();
+    console.log(`Student kullanicisi ${element} butonuna tiklar`);
+
+    const expectedFullUrl = expectedUrlPart === '/'
+        ? `${this.url}/`
+        : new RegExp(`${expectedUrlPart}$`);
+
+    await expect(this.page).toHaveURL(expectedFullUrl);
+    console.log(`Student kullanicisi "${elementName}" butonuna tikladi ve "${expectedUrlPart}" sayfasinda oldugunu dogruladi.`);
+
 
 });

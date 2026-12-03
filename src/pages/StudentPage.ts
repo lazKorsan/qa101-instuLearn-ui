@@ -12,7 +12,15 @@ export class StudentPage extends BasePage {
             'login': page.getByRole('link', {name: 'Login'}),
             'email': page.getByRole('textbox', {name: 'Email:'}),
             'password': page.getByRole('textbox', {name: 'Password:'}),
-            'submit': page.getByRole('button', {name: 'Login'})
+            'submit': page.getByRole('button', {name: 'Login'}),
+            'courses':page.getByRole('link', { name: 'Courses', exact: true }),
+            'instructors': page.getByRole('link', { name: 'Instructors', exact: true }),
+            'store': page.getByRole('link', { name: 'Store' }),
+            'blog':page.getByRole('link', { name: 'Blog', exact: true }),
+            'categories': page.getByText('Categories Development Web'),
+            'home': page.getByRole('link', { name: 'Home', exact: true })
+
+
         };
     }
 
