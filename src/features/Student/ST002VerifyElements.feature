@@ -36,8 +36,7 @@ Feature: Site ziyaretcisi olarak genel yonledirme butonlarını gorebilmek sitiy
     * Student kullanicisi ziyaretci icin "Notifications" butonunun gorunur fakat pasif oldugunu dogrular
 
 
-  Scenario: Search Text Box goruntulenmeli ve arama yapilabilmeli.
-    * Student kullanicisi "BASE_URL" sayfasina gider
+
 
 
 

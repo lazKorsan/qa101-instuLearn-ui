@@ -47,7 +47,7 @@ for (const item of menuItems) {
 
 
 test('ST002VerifyElements TC03 -Courses filtre checkboxlari gorunur ve aktif olmali', async ({page}) => {
-    await page.goto('https://qa.instulearn.com/');
+    await page.goto(process.env.BASE_URL!);
     await expect(page.getByRole('link', {name: 'site logo'})).toBeVisible();
 
     await page.getByRole('link', {name: 'Courses', exact: true}).click();
@@ -69,7 +69,7 @@ test('ST002VerifyElements TC03 -Courses filtre checkboxlari gorunur ve aktif olm
 
 
 test('ST002VerifyElements TC04 - Navbar Eleemntlerinin Gorunurluk Testi', async ({page}) => {
-    await page.goto('https://qa.instulearn.com/');
+    await page.goto(process.env.BASE_URL!);
     const shoppingCart = page.locator('#navbarShopingCart').filter({visible: true});
     const notifications = page.locator('#navbarNotification').filter({visible: true});
 
@@ -85,13 +85,28 @@ test('ST002VerifyElements TC04 - Navbar Eleemntlerinin Gorunurluk Testi', async 
 
 });
 
-test('ST002VerifyElements TC05- SearchBox kutusu arama testi', async ({page}) => {
 
-    const url = process.env.BASE_URL!;
-    await page.goto(url);
 
+test('ST002VerifyElements TC05- SearchBox Testi', async ({ page }) => {
+    await page.goto(process.env.BASE_URL!);
+
+
+    await page.getByRole('textbox', { name: 'Search courses and' }).fill('Math');
+    await page.getByRole('button', { name: 'Search' }).click();
+
+    await expect(page.getByRole('heading', { name: 'Results found for "Math"' })).toBeVisible();
+
+    await expect(page.locator('h1')).toContainText('111 Results found for "Math"');
+
+
+
+    //await page.getByRole('link', { name: 'Admin' }).first().click();
+
+
+    //await page.getByRole('link', { name: 'Admin' }).nth(1).click();
 
 });
+
 
 
 
