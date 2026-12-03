@@ -42,7 +42,7 @@ export class StudentPage extends BasePage {
     }
 
 
-    async exLoginWithMethod(mail: string, password: string) {
+    async stLoginWithMethod(mail: string, password: string) {
 
         const page = this.page;
 
