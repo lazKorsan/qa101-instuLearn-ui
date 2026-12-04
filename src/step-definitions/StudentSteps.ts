@@ -170,3 +170,27 @@ Given(/^Student kullanicisi hesap bilgilerini kayt defterine isler$/, async func
 
 
 });
+Given(/^Student kullanicisi hatali "([^"]*)" ve "([^"]*)" degerleri ile hesap olusturur$/, async function (nameKey: string, passwordKey: string) {
+
+    const name = process.env[nameKey]!;
+    const password = process.env[passwordKey]!;
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stNegativeStudentRegister(name, password);
+
+});
+Given(/^Student kullanicisi "([^"]*)" yazi elementi ile kayt olunamadigini dogrular$/, async function (elementName: string) {
+
+    const page = this.page;
+    await expect(page.getByText(elementName)).toBeVisible();
+
+    LoggerHelper.logInfo(`Student kullancisi "${elementName}" gornurlugu ile hatali mail adresi ile kayt olunamadıgını dogrular`);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" ve hatali password "([^"]*)" degerleri ile hesap olusturur$/, async function (name:string, password: string) {
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stNegativeRegisterPassword(name, password);
+
+});

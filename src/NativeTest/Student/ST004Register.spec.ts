@@ -124,7 +124,7 @@ test('ST004RegisterTC03- Student Negative Register --> Hatalı Mail', async ({pa
 
     await expect(page.getByText('The email must be a valid')).toBeVisible();
     const errorEmailMesaj='The email must be a valid';
-    LoggerHelper.logInfo(`Student kullancisi "${errorEmailMesaj}" gornurlugu ile hatali mail adresi ile kayt olunamadıgını dogrular`)
+    LoggerHelper.logInfo(`Student kullancisi "${errorEmailMesaj}" gornurlugu ile hatali mail adresi ile kayt olunamadıgını dogrular`);
 
 
 

@@ -27,6 +27,17 @@ Feature: Bir kullanici olarak sitenin fonksiyonlarindan faydalanabilmek icin sit
     * Student kullanicisi "Become instructor" butonun gornurlugu ile hesap olustugunu dogrular
     * Student kullanicisi hesap bilgilerini kayt defterine isler
 
+  @ST004RegisterTC03
+  Scenario: Negative Student Register Hatali Mail
+    * Student kullanicisi "BASE_URL" sayfasina gider
+    * Student kullanicisi hatali "NAME" ve "PASSWORD" degerleri ile hesap olusturur
+    * Student kullanicisi "The email must be a valid" yazi elementi ile kayt olunamadigini dogrular
+
+  @ST004RegisterTC04
+  Scenario: Negative Student Register Hatali Password
+    * Student kullanicisi "BASE_URL" sayfasina gider
+    * Student kullanicisi "ahmet" ve hatali password "insti" degerleri ile hesap olusturur
+    * Student kullanicisi "The password must be at least" yazi elementi ile kayt olunamadigini dogrular
 
 
 
