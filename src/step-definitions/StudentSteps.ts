@@ -34,7 +34,7 @@ Given(/^Student kullanicisi "([^"]*)" butonunun gorunur ve aktif olduğunu doğr
 
     await expect(element).toBeVisible();
     await expect(element).toBeEnabled();
-    console.log(`Student kullanicisi "${elementName}" butonunun gorunur ve aktif oldugunu dogrular`);
+    console.dir(`Student kullanicisi "${elementName}" butonunun gorunur ve aktif oldugunu dogrular`);
 
 });
 Given(/^Student kullanicisi "([^"]*)" butona tiklar ve "([^"]*)" sayfasinda oldugunu dogrular$/, async function (elementName: string, expectedUrlPart: string) {
@@ -76,7 +76,7 @@ Given(/^Student kullanicisi ziyaretci icin "([^"]*)" butonunun gorunur fakat pas
 });
 Given(/^Student kullanicisi searchBox kutusunda "([^"]*)" aramasi yapar$/, async function (searchTerm: string) {
 
-    const page=this.page;
+    const page = this.page;
     await page.getByRole('textbox', {name: 'Search courses and'}).fill('Math');
     await page.getByRole('button', {name: 'Search'}).click();
 
@@ -94,7 +94,7 @@ Given(/^Student kullanicisi "([^"]*)" arama sayfasinda oldugunu dogrular$/, asyn
 });
 
 Given(/^Student kullanicisi aram sonuc yazisini ve urun sayisini konsola yazdirir$/, async function () {
-    const searchResultText = await this.page.getByRole('heading', { name: 'Results found for "Math"' }).innerText();
+    const searchResultText = await this.page.getByRole('heading', {name: 'Results found for "Math"'}).innerText();
     this.beklenenSayi = Number(searchResultText.match(/\d+/)?.[0]);
 
     console.log(`${searchResultText} | Bulunan ürün sayısı: ${this.beklenenSayi}`);
@@ -107,4 +107,24 @@ Then(/^Student kullanicisi arama sonuc yazısındaki sayi ile bulunan urun sayis
     await expect(urunKartlari).toHaveCount(this.beklenenSayi);
 
     console.log(`✅ Doğrulama Başarılı: Sayfadaki ${await urunKartlari.count()} ürün ile arama sonucu (${this.beklenenSayi}) birebir eşleşiyor.`);
+});
+Given(/^Student kullanicisi "([^"]*)" yazi elementinin gorunur oldugunu dogrular$/, async function (textElementName: string) {
+
+
+    await expect(this.page.locator('//h1[@class="text-secondary font-weight-bold"]')).toBeVisible();
+
+    console.dir(`Student kullanicisi "${textElementName}" yazi elementinin gorunur oldugunu dogrular`);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" kutusunun gorunur oldugunu dogrular$/, async function (boxName: string) {
+
+    const studentPage = new StudentPage(this.page);
+    const element = studentPage.getElementByName(boxName);
+
+    await expect(element).toBeVisible();
+    await expect(element).toBeEnabled();
+    console.dir(`Student kullanicisi "${boxName}" kutusunun gorunur ve aktif oldugunu dogrular`);
+
+
 });

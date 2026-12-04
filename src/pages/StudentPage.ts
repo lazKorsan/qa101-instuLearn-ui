@@ -22,7 +22,9 @@ export class StudentPage extends BasePage {
             'card': page.locator('#navbarShopingCart').filter({visible: true}),
             'notifications': page.locator('#navbarNotification').filter({visible: true}),
             'start learning': page.getByRole('link', { name: 'Start learning' }),
-            'register': page.getByRole('link', { name: 'Register' })
+            'register': page.getByRole('link', { name: 'Register' }),
+            'search box': page.locator('//input[@placeholder="Search courses and instructors..."]'),
+            'search': page.locator('(//button[@type="submit"])[2]'),
 
 
         };
