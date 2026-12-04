@@ -93,9 +93,11 @@ test('ST002VerifyElements TC05- SearchBox Testi', async ({page}) => {
     await page.getByRole('textbox', {name: 'Search courses and'}).fill('Math');
     await page.getByRole('button', {name: 'Search'}).click();
 
+    // aram sonucunu yazisi gorunur mu ?
     await expect(page.getByRole('heading', {name: 'Results found for "Math"'})).toBeVisible();
 
-    await expect(page.locator('h1')).toContainText('111 Results found for "Math"');
+    // doenen aram sonucu yazısı 111 Results found for "Math"  bundan 111 neticesini cıkarıyoruz
+    await expect(page.locator('h1')).toContainText('Results found for "Math"');
 
     const searchResultText = await page.getByRole('heading', {name: 'Results found for "Math"'}).innerText();
 

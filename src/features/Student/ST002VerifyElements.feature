@@ -35,6 +35,16 @@ Feature: Site ziyaretcisi olarak genel yonledirme butonlarını gorebilmek sitiy
     * Student kullanicisi ziyaretci icin "Card" butonunun gorunur fakat pasif oldugunu dogrular
     * Student kullanicisi ziyaretci icin "Notifications" butonunun gorunur fakat pasif oldugunu dogrular
 
+  @ST002VerifyElementsTC05
+  Scenario: Search Text Box goruntulenmeli ve arama yapilabilmeli.
+    * Student kullanicisi "BASE_URL" sayfasina gider
+    * Student kullanicisi searchBox kutusunda "Math" aramasi yapar
+    * Student kullanicisi "Math" arama sayfasinda oldugunu dogrular
+    * Student kullanicisi aram sonuc yazisini ve urun sayisini konsola yazdirir
+    * Student kullanicisi arama sonuc yazısındaki sayi ile bulunan urun sayisinin esit oldugunu dogrular
+
+
+
 
 
 

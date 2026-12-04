@@ -74,3 +74,37 @@ Given(/^Student kullanicisi ziyaretci icin "([^"]*)" butonunun gorunur fakat pas
     console.log(`Ziyaretci icin anaSayfada bulunan "${elementName}" elementinin gorunur fakat pasif oldugu dogrulandi`);
 
 });
+Given(/^Student kullanicisi searchBox kutusunda "([^"]*)" aramasi yapar$/, async function (searchTerm: string) {
+
+    const page=this.page;
+    await page.getByRole('textbox', {name: 'Search courses and'}).fill('Math');
+    await page.getByRole('button', {name: 'Search'}).click();
+
+});
+Given(/^Student kullanicisi "([^"]*)" arama sayfasinda oldugunu dogrular$/, async function (expectedUrlPart: string) {
+    const expectedFullUrl = expectedUrlPart === '/'
+        ? `${this.url}/`
+        : new RegExp(`${expectedUrlPart}$`);
+
+    await expect(this.page).toHaveURL(expectedFullUrl);
+
+    console.log(`Student kullanicisi  "${expectedUrlPart}" sayfasinda oldugunu dogruladi.`);
+
+
+});
+
+Given(/^Student kullanicisi aram sonuc yazisini ve urun sayisini konsola yazdirir$/, async function () {
+    const searchResultText = await this.page.getByRole('heading', { name: 'Results found for "Math"' }).innerText();
+    this.beklenenSayi = Number(searchResultText.match(/\d+/)?.[0]);
+
+    console.log(`${searchResultText} | Bulunan ürün sayısı: ${this.beklenenSayi}`);
+});
+
+Then(/^Student kullanicisi arama sonuc yazısındaki sayi ile bulunan urun sayisinin esit oldugunu dogrular$/, async function () {
+    const urunKartlari = this.page.locator('.webinar-card');
+
+    // waitFor() ve count() yazmaya gerek kalmadan otomatik bekler ve sayıyı doğrular
+    await expect(urunKartlari).toHaveCount(this.beklenenSayi);
+
+    console.log(`✅ Doğrulama Başarılı: Sayfadaki ${await urunKartlari.count()} ürün ile arama sonucu (${this.beklenenSayi}) birebir eşleşiyor.`);
+});
