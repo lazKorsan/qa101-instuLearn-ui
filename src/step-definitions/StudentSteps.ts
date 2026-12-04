@@ -43,14 +43,14 @@ Given(/^Student kullanicisi "([^"]*)" butona tiklar ve "([^"]*)" sayfasinda oldu
     const element = studentPage.getElementByName(elementName);
 
     await element.click();
-    console.log(`Student kullanicisi ${elementName} butonuna tiklar`);
+    console.dir(`Student kullanicisi "${elementName}" butonuna tiklar`);
 
     const expectedFullUrl = expectedUrlPart === '/'
         ? `${this.url}/`
         : new RegExp(`${expectedUrlPart}$`);
 
     await expect(this.page).toHaveURL(expectedFullUrl);
-    console.log(`Student kullanicisi "${elementName}" butonuna tikladi ve "${expectedUrlPart}" sayfasinda oldugunu dogruladi.`);
+    console.dir(`Student kullanicisi "${elementName}" butonuna tikladi ve "${expectedUrlPart}" sayfasinda oldugunu dogruladi.`);
 
 });
 Given(/^Student kullanicisi Courses sayfasinda "([^"]*)" radio butonun gorunur ve aktif oldugunu dogrular$/, async function (elementName: string) {
@@ -125,6 +125,15 @@ Given(/^Student kullanicisi "([^"]*)" kutusunun gorunur oldugunu dogrular$/, asy
     await expect(element).toBeVisible();
     await expect(element).toBeEnabled();
     console.dir(`Student kullanicisi "${boxName}" kutusunun gorunur ve aktif oldugunu dogrular`);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" elementinin gorunur oldugunu dogrular$/, async function (elementName: string) {
+
+    const studentPage = new StudentPage(this.page);
+    const element = studentPage.getElementByName(elementName);
+    await expect(element).toBeVisible();
+    console.dir(`Student kullanicisi "${elementName}" elementinin gorunur oldugunu dogrular`);
 
 
 });
