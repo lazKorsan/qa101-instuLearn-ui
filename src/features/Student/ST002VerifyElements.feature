@@ -43,6 +43,22 @@ Feature: Site ziyaretcisi olarak genel yonledirme butonlarını gorebilmek sitiy
     * Student kullanicisi aram sonuc yazisini ve urun sayisini konsola yazdirir
     * Student kullanicisi arama sonuc yazısındaki sayi ile bulunan urun sayisinin esit oldugunu dogrular
 
+  @ST002VerifyElementsTC06
+  Scenario: Start learning ikonu görünür olmalı ve tıklandıgında ilgili sayfaya yonlendirmeli
+    * Student kullanicisi "BASE_URL" sayfasina gider
+    * Student kullanicisi "Start learning" butona tiklar ve "login" sayfasinda oldugunu dogrular
+
+  @ST002VerifyElementsTC07
+  Scenario Outline: Kolay linkler ilgli sayfaya yonlendirebilmeli
+    * Student kullanicisi "BASE_URL" sayfasina gider
+    * Student kullanicisi "<elementName>" butona tiklar ve "<expectedUrl>" sayfasinda oldugunu dogrular
+    Examples:
+      | elementName | expectedUrl |
+      | Login       | login       |
+      | Register    | register    |
+
+
+
 
 
 

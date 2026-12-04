@@ -43,7 +43,7 @@ Given(/^Student kullanicisi "([^"]*)" butona tiklar ve "([^"]*)" sayfasinda oldu
     const element = studentPage.getElementByName(elementName);
 
     await element.click();
-    console.log(`Student kullanicisi ${element} butonuna tiklar`);
+    console.log(`Student kullanicisi ${elementName} butonuna tiklar`);
 
     const expectedFullUrl = expectedUrlPart === '/'
         ? `${this.url}/`

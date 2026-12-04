@@ -124,5 +124,21 @@ test('ST002VerifyElements TC05- SearchBox Testi', async ({page}) => {
 
 
 
+test('ST002VerifyElements TC06- StartLearning Butonu gorunurluk testi', async ({ page }) => {
+    await page.goto(process.env.BASE_URL!);
+    await expect(page.getByRole('link', { name: 'site logo' })).toBeVisible();
+
+    await expect(page.getByRole('link', { name: 'Start learning' })).toBeVisible();
+    console.log('Student kullanicisi "Start Learning" butonunun gorunurlugunu dogrular');
+
+    await page.getByRole('link', { name: 'Start learning' }).click();
+
+    await expect(page).toHaveURL(/login/);
+
+    console.log('Student kullanicisi "Start Learning" butonunun "login" sayfasina yonlednirdiğini dogrular');
+});
+
+
+
 
 
