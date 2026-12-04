@@ -19,4 +19,14 @@ Feature: Bir kullanici olarak sitenin fonksiyonlarindan faydalanabilmek icin sit
     * Student kullanicisi "Register Sub Login Button" elementinin gorunur oldugunu dogrular
     * Student kullanicisi "Register Sub Login Button" butona tiklar ve "login" sayfasinda oldugunu dogrular
 
+  @ST004RegisterTC02
+  Scenario: Pozitive Student Register
+  Bir kullanici olarak student kaydi olusturabilmek istiyorum
+    * Student kullanicisi "BASE_URL" sayfasina gider
+    * Student kullanicisi "NAME" ve "PASSWORD" degerleri ile hesap olusturur
+    * Student kullanicisi "Become instructor" butonun gornurlugu ile hesap olustugunu dogrular
+    * Student kullanicisi hesap bilgilerini kayt defterine isler
+
+
+
 

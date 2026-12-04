@@ -109,14 +109,9 @@ export class StudentPage extends BasePage {
         await expect(page.getByRole('link', { name: 'Become instructor' })).toBeVisible();
         LoggerHelper.logInfo('Student kullanicisi "Became instructor" butonu gorunurlugunu dogruar ');
 
-        AccountStorageHelper.saveAccount(
-            role,
-            name,
-            dynamicStudentMail,
-            password,
-        );
 
-        LoggerHelper.logInfo('Student kullanicisi dimaik test verilerini kayit defterine isler');
+        return dynamicStudentMail;
+
 
 
 
