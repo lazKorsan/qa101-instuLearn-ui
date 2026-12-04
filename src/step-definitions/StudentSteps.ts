@@ -2,6 +2,8 @@ import {Given, Then} from "@cucumber/cucumber";
 import {expect} from "@playwright/test";
 import {StudentPage} from "../pages/StudentPage";
 import {ReusableMethods} from "../utils/ReusableMethods";
+import {LoggerHelper} from "../utils/LoggerHelper";
+import {AccountStorageHelper} from "../utils/AccountStorageHelper";
 
 Given(/^Student kullanicisi "([^"]*)" sayfasina gider$/, async function (baseUrlKey: string) {
 
@@ -135,5 +137,60 @@ Given(/^Student kullanicisi "([^"]*)" elementinin gorunur oldugunu dogrular$/, a
     await expect(element).toBeVisible();
     console.dir(`Student kullanicisi "${elementName}" elementinin gorunur oldugunu dogrular`);
 
+
+});
+Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" degerleri ile hesap olusturur$/, async function (nameKey: string, passwordKey: string) {
+    const name = process.env[nameKey]!;
+    const password = process.env[passwordKey]!;
+
+    const studentPage = new StudentPage(this.page);
+
+
+    this.createdMail = await studentPage.stStudentRegister(name, password);
+    this.createdName = name;
+    this.createdPassword = password;
+    this.role = 'student';
+
+});
+Given(/^Student kullanicisi "([^"]*)" butonun gornurlugu ile hesap olustugunu dogrular$/, async function (elementName: string) {
+
+    const page = this.page;
+    await expect(page.getByRole('link', {name: 'Become instructor'})).toBeVisible();
+    LoggerHelper.logInfo(`Student kullanicisi "${elementName}" butonu gorunurlugunu ile hesap olustugunu dogrular `);
+
+});
+Given(/^Student kullanicisi hesap bilgilerini kayt defterine isler$/, async function () {
+
+    AccountStorageHelper.saveAccount(
+        this.role,
+        this.createdName,
+        this.createdMail,
+        this.createdPassword
+    );
+
+
+});
+Given(/^Student kullanicisi hatali "([^"]*)" ve "([^"]*)" degerleri ile hesap olusturur$/, async function (nameKey: string, passwordKey: string) {
+
+    const name = process.env[nameKey]!;
+    const password = process.env[passwordKey]!;
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stNegativeStudentRegister(name, password);
+
+});
+Given(/^Student kullanicisi "([^"]*)" yazi elementi ile kayt olunamadigini dogrular$/, async function (elementName: string) {
+
+    const page = this.page;
+    await expect(page.getByText(elementName)).toBeVisible();
+
+    LoggerHelper.logInfo(`Student kullancisi "${elementName}" gornurlugu ile hatali mail adresi ile kayt olunamadıgını dogrular`);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" ve hatali password "([^"]*)" degerleri ile hesap olusturur$/, async function (name:string, password: string) {
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stNegativeRegisterPassword(name, password);
 
 });
