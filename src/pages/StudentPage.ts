@@ -20,7 +20,9 @@ export class StudentPage extends BasePage {
             'categories': page.getByText('Categories Development Web'),
             'home': page.getByRole('link', {name: 'Home', exact: true}),
             'card': page.locator('#navbarShopingCart').filter({visible: true}),
-            'notifications': page.locator('#navbarNotification').filter({visible: true})
+            'notifications': page.locator('#navbarNotification').filter({visible: true}),
+            'start learning': page.getByRole('link', { name: 'Start learning' }),
+            'register': page.getByRole('link', { name: 'Register' })
 
 
         };
