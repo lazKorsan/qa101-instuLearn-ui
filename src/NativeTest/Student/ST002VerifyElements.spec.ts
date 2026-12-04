@@ -140,5 +140,23 @@ test('ST002VerifyElements TC06- StartLearning Butonu gorunurluk testi', async ({
 
 
 
+test('ST002VerifyElements TC07- Login | Register butonlarinin gorunurluk ve yonlendirme testi', async ({ page }) => {
+    await page.goto(process.env.BASE_URL!);
+    await expect(page.getByRole('link', { name: 'Login' })).toBeVisible();
+    console.log('Student kullanicisi "Login" butonun gorunurlugunu dogrular');
+    await expect(page.getByRole('link', { name: 'Register' })).toBeVisible();
+    console.log('Student kullanicisi "Register" butonun gorunurlugunu dogrular');
+    await page.getByRole('link', { name: 'Login' }).click();
+
+    await expect(page).toHaveURL(/login/);
+    console.log('Student kullanicisi "login" sayfasinda oldugunu dogrular');
+
+    await page.getByRole('link', { name: 'Register' }).click();
+    await expect(page).toHaveURL(/register/);
+    console.log('Student kullanicisi "Register" sayfasinda oldugunu dogrular');
+});
+
+
+
 
 
