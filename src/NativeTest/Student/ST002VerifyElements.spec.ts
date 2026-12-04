@@ -86,24 +86,37 @@ test('ST002VerifyElements TC04 - Navbar Eleemntlerinin Gorunurluk Testi', async 
 });
 
 
-
-test('ST002VerifyElements TC05- SearchBox Testi', async ({ page }) => {
+test('ST002VerifyElements TC05- SearchBox Testi', async ({page}) => {
     await page.goto(process.env.BASE_URL!);
 
 
-    await page.getByRole('textbox', { name: 'Search courses and' }).fill('Math');
-    await page.getByRole('button', { name: 'Search' }).click();
+    await page.getByRole('textbox', {name: 'Search courses and'}).fill('Math');
+    await page.getByRole('button', {name: 'Search'}).click();
 
-    await expect(page.getByRole('heading', { name: 'Results found for "Math"' })).toBeVisible();
+    await expect(page.getByRole('heading', {name: 'Results found for "Math"'})).toBeVisible();
 
     await expect(page.locator('h1')).toContainText('111 Results found for "Math"');
 
+    const searchResultText = await page.getByRole('heading', {name: 'Results found for "Math"'}).innerText();
 
+    console.log(searchResultText);
 
-    //await page.getByRole('link', { name: 'Admin' }).first().click();
+    const urunSayisi = searchResultText.match(/\d+/)?.[0];
 
+    console.log(`Bulunan ürün sayısı ${urunSayisi} dir`);
 
-    //await page.getByRole('link', { name: 'Admin' }).nth(1).click();
+    await page.locator('xpath=//*[@class="webinar-card"]').first().waitFor();
+
+    const sayfadakiUrunSayisi = await page.locator('xpath=//*[@class="webinar-card"]').count();
+
+    console.log(`Sayfadaki ürün sayısı ${sayfadakiUrunSayisi} dir`);
+
+    expect(sayfadakiUrunSayisi).toBe(Number(urunSayisi));
+
+    const beklenenSayi = Number(urunSayisi);
+
+    console.log(`✅ Doğrulama Başarılı: Sayfadaki ${sayfadakiUrunSayisi} ürün ile arama sonucu (${beklenenSayi}) birebir eşleşiyor.`);
+
 
 });
 
