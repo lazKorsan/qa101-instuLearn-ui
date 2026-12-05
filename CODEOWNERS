@@ -10,5 +10,7 @@ src/Runners/Runner.ts @lazKorsan
 src/Runners/TestRunner.js @lazKorsan
 InstuLearn.bat @lazKorsan
 /.husky/ @lazKorsan
+src/Runners/Runner.ts @lazKorsan
+src/Runners/TestRunner.js @lazKorsan
 
 
