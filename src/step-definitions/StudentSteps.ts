@@ -1,7 +1,6 @@
 import {Given, Then} from "@cucumber/cucumber";
 import {expect} from "@playwright/test";
 import {StudentPage} from "../pages/StudentPage";
-import {ReusableMethods} from "../utils/ReusableMethods";
 import {LoggerHelper} from "../utils/LoggerHelper";
 import {AccountStorageHelper} from "../utils/AccountStorageHelper";
 
@@ -238,4 +237,33 @@ Given(/^Student kullanicisi "([^"]*)" ve hatali password "([^"]*)" degerleri ile
     const studentPage = new StudentPage(this.page);
     await studentPage.stNegativeLoginTest(mail, password);
 
+});
+Given(/^Student kullanicisi "([^"]*)" yazi elementini bulur ve gorunurlugunu dogrular$/, async function (elementName: string) {
+
+    const page = this.page;
+    const titleSection = page.getByText(elementName);
+
+    await expect(titleSection).toBeVisible();
+
+
+    await titleSection.scrollIntoViewIfNeeded();
+    await titleSection.highlight();
+
+    LoggerHelper.logInfo(`Student kullanicisi "${elementName}" yazi elementinin gorunurlugunu dogrular`);
+
+});
+
+Given(/^Student kullanicisi urunlerin ozelliklerini konsola yazdirir$/, async function () {
+
+    const page = this.page;
+
+    const products = page.locator('figcaption.product-card-body');
+    await products.first().waitFor({ state: 'visible' });
+
+    const count = await products.count();
+
+    for (let i = 0; i < count; i++) {
+        const productFeatures = await products.nth(i).innerText();
+        console.log(`--- ${i + 1}. Urun Ozellikleri ---\n${productFeatures}`);
+    }
 });
