@@ -44,7 +44,7 @@ export class StudentPage extends BasePage {
             'login email box': page.getByRole('textbox', {name: 'Email:'}),
             'login password box': page.getByRole('textbox', {name: 'Password:'}),
             'forgot your password': page.getByRole('link', {name: 'Forgot your password?'}),
-            'all products': page.getByRole('link', { name: 'All Products' })
+            'all products': page.getByRole('link', {name: 'All Products'})
 
 
         };
@@ -190,8 +190,53 @@ export class StudentPage extends BasePage {
 
     }
 
+    async forgotPasswordVisibleTest(element1: string, element2: string, element3: string, element4: string, element5: string) {
+
+        const page = this.page;
+
+        await page.getByRole('link', {name: 'Login'}).click();
+        await expect(page.getByRole('link', {name: 'Forgot your password?'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element1}" elementinin gorunurlugunu dogrular `);
+
+
+        const page1Promise = page.waitForEvent('popup');
+        await page.getByRole('link', {name: 'Forgot your password?'}).click();
+        const page1 = await page1Promise;
+        await expect(page1.getByRole('heading', {name: 'Password Recovery'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element2}" elementinin gorunurlugunu dogrular `);
+
+        await expect(page1.getByRole('textbox', {name: 'Email:'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element3}" elementinin gorunurlugunu dogrular `);
+        await page1.getByRole('textbox', {name: 'Email:'}).click();
+        await page1.getByRole('textbox', {name: 'Email:'}).fill('ahmet.student.976933@instuLearn.com');
+        await expect(page1.getByRole('button', {name: 'Reset Password'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element4}" elementinin gorunurlugunu dogrular `);
+        await page1.getByRole('button', {name: 'Reset Password'}).click();
+
+        await expect(page1.getByText('Request done successfully!')).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element5}" elementinin gorunurlugunu dogrular `);
+
+
+    }
+
+    async forgotPasswordNavigateTest() {
+
+        const page = this.page;
+
+        await page.getByRole('link', { name: 'Login' }).click();
+        await expect(page.getByRole('link', { name: 'site logo' })).toBeVisible();
+        const page1Promise = page.waitForEvent('popup');
+        await page.getByRole('link', { name: 'Forgot your password?' }).click();
+        const page1 = await page1Promise;
+        await page1.getByRole('link', { name: 'Login' }).nth(1).click();
+        await expect(page1).toHaveURL(/login/);
+        LoggerHelper.logInfo('Student kullanicisi "login" sayfsinda oldugunu dogrular');
+
+    }
+
 
 }
+
 export async function showCenterDot(locator: Locator, durationMs = 20): Promise<void> {
     await locator.evaluate((el, duration) => {
         const rect = el.getBoundingClientRect();
