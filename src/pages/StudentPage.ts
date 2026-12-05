@@ -39,6 +39,11 @@ export class StudentPage extends BasePage {
             'register confirm password': page.getByRole('textbox', {name: 'Retype Password:'}),
             'register check box': page.getByText('I agree with terms & rules'),
             'register sub login button': page.getByRole('link', {name: 'Login'}).nth(1),
+            'login img': page.getByRole('img', {name: 'Login'}),
+            'login form': page.getByText('Log in to your account Email'),
+            'login email box': page.getByRole('textbox', {name: 'Email:'}),
+            'login password box': page.getByRole('textbox', {name: 'Password:'}),
+            'forgot your password': page.getByRole('link', {name: 'Forgot your password?'}),
 
 
         };
@@ -169,6 +174,19 @@ export class StudentPage extends BasePage {
         await page.getByRole('checkbox', {name: 'I agree with terms & rules'}).check({force: true});
         await page.getByRole('button', {name: 'Signup'}).click();
     };
+
+   async stNegativeLoginTest(mail: string, password: string) {
+        const page = this.page;
+
+        await page.getByRole('link', {name: 'Login'}).click();
+
+        await page.getByRole('textbox', {name: 'Email:'}).click();
+        await page.getByRole('textbox', {name: 'Email:'}).fill(mail);
+
+        await page.getByRole('textbox', {name: 'Password:'}).fill(password);
+        await page.getByRole('button', {name: 'Login'}).click();
+
+    }
 
 
 }

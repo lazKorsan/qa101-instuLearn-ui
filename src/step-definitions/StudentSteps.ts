@@ -188,9 +188,57 @@ Given(/^Student kullanicisi "([^"]*)" yazi elementi ile kayt olunamadigini dogru
 
 
 });
-Given(/^Student kullanicisi "([^"]*)" ve hatali password "([^"]*)" degerleri ile hesap olusturur$/, async function (name:string, password: string) {
+Given(/^Student kullanicisi "([^"]*)" ve hatali password "([^"]*)" degerleri ile hesap olusturur$/, async function (name: string, password: string) {
 
     const studentPage = new StudentPage(this.page);
     await studentPage.stNegativeRegisterPassword(name, password);
+
+});
+Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" degerleri ile siteye giris yapar$/, async function (mailKey: string, passwordKey: string) {
+
+    const mail = process.env[mailKey]!;
+    const password = process.env[passwordKey]!;
+    const studentPage = new StudentPage(this.page);
+
+    await studentPage.stLoginWithMethod(mail, password);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" sayfasinda oldugunu dogrular$/, async function (expectedUrlPart: string) {
+    const expectedFullUrl = expectedUrlPart === '/'
+        ? `${this.url}/`
+        : new RegExp(`${expectedUrlPart}$`);
+
+    await expect(this.page).toHaveURL(expectedFullUrl);
+
+    console.log(`Student kullanicisi  "${expectedUrlPart}" sayfasinda oldugunu dogruladi.`);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" yazi elementi giris yapilamadigini dogrular$/, async function (elementName: string) {
+
+    const page = this.page;
+    await expect(page.getByText(elementName)).toBeVisible();
+
+    LoggerHelper.logInfo(`Student kullancisi "${elementName}" gornurlugu ile giris yapilamadigini dobrular`);
+
+});
+Given(/^Student kullanicisi hatali mail "([^"]*)" ve "([^"]*)" degerleri ile siteye giris yapar$/, async function (mail: string, password: string) {
+
+    const studentPage = new StudentPage(this.page);
+
+    await studentPage.stNegativeLoginTest(mail,password);
+
+});
+Given(/^Student kullanicisi "([^"]*)" ve hatali "([^"]*)" degerleri ile siteye giris yapar$/, async function () {
+
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" ve hatali password "([^"]*)" degerleri ile siteye giris yapar$/, async function (mailKey: string, password: string) {
+
+    const mail = process.env[mailKey]!;
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stNegativeLoginTest(mail, password);
 
 });
