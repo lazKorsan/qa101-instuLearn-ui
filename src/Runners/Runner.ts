@@ -14,7 +14,7 @@ function findProjectRoot(startDir: string): string {
 
 // process.argv[1] = çalıştırılan dosyanın tam yolu (ESM'de de CJS'de de var)
 const projectRoot = findProjectRoot(path.dirname(path.resolve(process.argv[1])));
-const tagName = '@EX005LoginTestTC01';
+const tagName = '@ST002Store';
 const slowMoMs = 500;
 
 console.log(`🚀 Yavaş mod başlatılıyor (slowMo=${slowMoMs}ms)...\n`);
