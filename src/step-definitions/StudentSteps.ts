@@ -258,7 +258,7 @@ Given(/^Student kullanicisi urunlerin ozelliklerini konsola yazdirir$/, async fu
     const page = this.page;
 
     const products = page.locator('figcaption.product-card-body');
-    await products.first().waitFor({ state: 'visible' });
+    await products.first().waitFor({state: 'visible'});
 
     const count = await products.count();
 
@@ -266,4 +266,24 @@ Given(/^Student kullanicisi urunlerin ozelliklerini konsola yazdirir$/, async fu
         const productFeatures = await products.nth(i).innerText();
         console.log(`--- ${i + 1}. Urun Ozellikleri ---\n${productFeatures}`);
     }
+});
+
+Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" ve "([^"]*)" ve "([^"]*)" ve "([^"]*)" elementlerinin gorunurluk testlerini yapar$/,
+    async function (element1: string, element2: string, element3: string, element4: string, element5: string) {
+
+        const studentPage = new StudentPage(this.page);
+
+        await studentPage.forgotPasswordVisibleTest(element1, element2, element3, element4, element5);
+
+
+    });
+Given(/^Student kullanicisi "([^"]*)" sayfasindan "([^"]*)" sayfasina yonlendirildigini dogrular$/, async function (initialPage: string, destinationPage: string) {
+
+
+    const studentPage = new StudentPage(this.page);
+
+    await studentPage.forgotPasswordNavigateTest();
+
+    LoggerHelper.logInfo(`Student kullanicisi "${initialPage}" sayfasindan "${destinationPage}" sayfasina yonlendirildigini dogrular`);
+
 });
