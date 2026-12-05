@@ -44,6 +44,7 @@ export class StudentPage extends BasePage {
             'login email box': page.getByRole('textbox', {name: 'Email:'}),
             'login password box': page.getByRole('textbox', {name: 'Password:'}),
             'forgot your password': page.getByRole('link', {name: 'Forgot your password?'}),
+            'all products': page.getByRole('link', { name: 'All Products' })
 
 
         };
@@ -120,15 +121,15 @@ export class StudentPage extends BasePage {
 
     async stNegativeStudentRegister(name: string, password: string) {
 
-      const page = this.page;
+        const page = this.page;
 
         await page.getByRole('link', {name: 'Register'}).click();
 
-        const mailID=Math.floor((Math.random()* (999999-111111))+111111);
+        const mailID = Math.floor((Math.random() * (999999 - 111111)) + 111111);
         LoggerHelper.logInfo(`Register testi için uretilen mailID : ${mailID}`);
 
-        const role='student';
-        const hataliMail=`${name}.${role}.${mailID}instuLearn.com`;
+        const role = 'student';
+        const hataliMail = `${name}.${role}.${mailID}instuLearn.com`;
         LoggerHelper.logInfo(`Register testi icin uretilen dinamikMailAdresi: ${hataliMail}`);
 
 
@@ -145,7 +146,7 @@ export class StudentPage extends BasePage {
         await page.getByRole('button', {name: 'Signup'}).click();
 
         await expect(page.getByText('The email must be a valid')).toBeVisible();
-        const errorEmailMesaj='The email must be a valid';
+        const errorEmailMesaj = 'The email must be a valid';
         LoggerHelper.logInfo(`Student kullancisi "${errorEmailMesaj}" gornurlugu ile hatali mail adresi ile kayt olunamadıgını dogrular`)
     };
 
@@ -154,11 +155,11 @@ export class StudentPage extends BasePage {
 
         await page.getByRole('link', {name: 'Register'}).click();
 
-        const mailID=Math.floor((Math.random()* (999999-111111))+111111);
+        const mailID = Math.floor((Math.random() * (999999 - 111111)) + 111111);
         LoggerHelper.logInfo(`Register testi için uretilen mailID : ${mailID}`);
 
-        const role='student';
-        const dynamicStudentMail=`${name}.${role}.${mailID}@instuLearn.com`;
+        const role = 'student';
+        const dynamicStudentMail = `${name}.${role}.${mailID}@instuLearn.com`;
         LoggerHelper.logInfo(`Register testi icin uretilen dinamikMailAdresi: ${dynamicStudentMail}`);
 
 
@@ -175,7 +176,7 @@ export class StudentPage extends BasePage {
         await page.getByRole('button', {name: 'Signup'}).click();
     };
 
-   async stNegativeLoginTest(mail: string, password: string) {
+    async stNegativeLoginTest(mail: string, password: string) {
         const page = this.page;
 
         await page.getByRole('link', {name: 'Login'}).click();
@@ -190,4 +191,26 @@ export class StudentPage extends BasePage {
     }
 
 
+}
+export async function showCenterDot(locator: Locator, durationMs = 20): Promise<void> {
+    await locator.evaluate((el, duration) => {
+        const rect = el.getBoundingClientRect();
+        const dot = document.createElement('div');
+
+        Object.assign(dot.style, {
+            position: 'fixed',
+            top: `${rect.top + rect.height / 2}px`,
+            left: `${rect.left + rect.width / 2}px`,
+            width: '12px',
+            height: '12px',
+            background: 'red',
+            borderRadius: '50%',
+            transform: 'translate(-50%, -50%)',
+            pointerEvents: 'none',
+            zIndex: '9999',
+        });
+
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), duration);
+    }, durationMs);
 }
