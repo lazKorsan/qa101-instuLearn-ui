@@ -220,21 +220,18 @@ Given(/^Student kullanicisi "([^"]*)" yazi elementi giris yapilamadigini dogrula
     const page = this.page;
     await expect(page.getByText(elementName)).toBeVisible();
 
-    LoggerHelper.logInfo(`Student kullancisi "${elementName}" gornurlugu ile giris yapilamadigini dobrular`);
+    LoggerHelper.logInfo(`Student kullancisi "${elementName}" gornurlugu ile giris yapilamadigini dogrular`);
 
 });
-Given(/^Student kullanicisi hatali mail "([^"]*)" ve "([^"]*)" degerleri ile siteye giris yapar$/, async function (mail: string, password: string) {
+Given(/^Student kullanicisi hatali mail "([^"]*)" ve "([^"]*)" degerleri ile siteye giris yapar$/, async function (mail: string, passwordKey: string) {
 
+    const password = process.env[passwordKey]!;
     const studentPage = new StudentPage(this.page);
 
-    await studentPage.stNegativeLoginTest(mail,password);
+    await studentPage.stNegativeLoginTest(mail, password);
 
 });
-Given(/^Student kullanicisi "([^"]*)" ve hatali "([^"]*)" degerleri ile siteye giris yapar$/, async function () {
 
-
-
-});
 Given(/^Student kullanicisi "([^"]*)" ve hatali password "([^"]*)" degerleri ile siteye giris yapar$/, async function (mailKey: string, password: string) {
 
     const mail = process.env[mailKey]!;
