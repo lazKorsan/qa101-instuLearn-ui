@@ -185,6 +185,7 @@ export class StudentPage extends BasePage {
 
         await page.getByRole('textbox', {name: 'Password:'}).fill(password);
         await page.getByRole('button', {name: 'Login'}).click();
+        //
 
     }
 
