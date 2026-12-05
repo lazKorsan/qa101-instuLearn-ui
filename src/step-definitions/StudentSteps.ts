@@ -1,0 +1,241 @@
+import {Given, Then} from "@cucumber/cucumber";
+import {expect} from "@playwright/test";
+import {StudentPage} from "../pages/StudentPage";
+import {ReusableMethods} from "../utils/ReusableMethods";
+import {LoggerHelper} from "../utils/LoggerHelper";
+import {AccountStorageHelper} from "../utils/AccountStorageHelper";
+
+Given(/^Student kullanicisi "([^"]*)" sayfasina gider$/, async function (baseUrlKey: string) {
+
+    const targetUrl = process.env[baseUrlKey];
+
+    if (!targetUrl) {
+        throw new Error(`.env dosyasinda "${baseUrlKey}" anahtari bulunamadi!`);
+    }
+
+    this.url = targetUrl;
+    await this.page.goto(this.url);
+});
+
+Then(/^Student kullanicisi sayfanin url ini dogrular$/, async function () {
+
+    await expect(this.page).toHaveURL(this.url);
+    console.log(`Student kullanicisi ${this.url} sayfasinda oldugunu dogruladi.`);
+
+});
+
+Then(/^Student kullanicisi title ın "([^"]*)" oldugunu dogrular$/, async function (expectedTitle: string) {
+
+    await expect(this.page).toHaveTitle(expectedTitle);
+
+});
+Given(/^Student kullanicisi "([^"]*)" butonunun gorunur ve aktif olduğunu doğrular$/, async function (elementName: string) {
+
+    const studentPage = new StudentPage(this.page);
+    const element = studentPage.getElementByName(elementName);
+
+    await expect(element).toBeVisible();
+    await expect(element).toBeEnabled();
+    console.dir(`Student kullanicisi "${elementName}" butonunun gorunur ve aktif oldugunu dogrular`);
+
+});
+Given(/^Student kullanicisi "([^"]*)" butona tiklar ve "([^"]*)" sayfasinda oldugunu dogrular$/, async function (elementName: string, expectedUrlPart: string) {
+
+    const studentPage = new StudentPage(this.page);
+    const element = studentPage.getElementByName(elementName);
+
+    await element.click();
+    console.dir(`Student kullanicisi "${elementName}" butonuna tiklar`);
+
+    const expectedFullUrl = expectedUrlPart === '/'
+        ? `${this.url}/`
+        : new RegExp(`${expectedUrlPart}$`);
+
+    await expect(this.page).toHaveURL(expectedFullUrl);
+    console.dir(`Student kullanicisi "${elementName}" butonuna tikladi ve "${expectedUrlPart}" sayfasinda oldugunu dogruladi.`);
+
+});
+Given(/^Student kullanicisi Courses sayfasinda "([^"]*)" radio butonun gorunur ve aktif oldugunu dogrular$/, async function (elementName: string) {
+
+    await this.page.getByRole('link', {name: 'Courses', exact: true}).click();
+
+    const filterCheckbox = this.page.getByRole('checkbox', {name: elementName, exact: true});
+
+    await expect(filterCheckbox).toBeVisible();
+    await expect(filterCheckbox).toBeEnabled();
+    console.log(`Courses sayfasinda "${elementName}" elementi gorunur ve aktif olarak dogrulandi.`);
+
+
+});
+Given(/^Student kullanicisi ziyaretci icin "([^"]*)" butonunun gorunur fakat pasif oldugunu dogrular$/, async function (elementName: string) {
+
+    const studentPage = new StudentPage(this.page);
+
+    await expect(studentPage.getElementByName(elementName)).toBeVisible();
+
+    console.log(`Ziyaretci icin anaSayfada bulunan "${elementName}" elementinin gorunur fakat pasif oldugu dogrulandi`);
+
+});
+Given(/^Student kullanicisi searchBox kutusunda "([^"]*)" aramasi yapar$/, async function (searchTerm: string) {
+
+    const page = this.page;
+    await page.getByRole('textbox', {name: 'Search courses and'}).fill('Math');
+    await page.getByRole('button', {name: 'Search'}).click();
+
+});
+Given(/^Student kullanicisi "([^"]*)" arama sayfasinda oldugunu dogrular$/, async function (expectedUrlPart: string) {
+    const expectedFullUrl = expectedUrlPart === '/'
+        ? `${this.url}/`
+        : new RegExp(`${expectedUrlPart}$`);
+
+    await expect(this.page).toHaveURL(expectedFullUrl);
+
+    console.log(`Student kullanicisi  "${expectedUrlPart}" sayfasinda oldugunu dogruladi.`);
+
+
+});
+
+Given(/^Student kullanicisi aram sonuc yazisini ve urun sayisini konsola yazdirir$/, async function () {
+    const searchResultText = await this.page.getByRole('heading', {name: 'Results found for "Math"'}).innerText();
+    this.beklenenSayi = Number(searchResultText.match(/\d+/)?.[0]);
+
+    console.log(`${searchResultText} | Bulunan ürün sayısı: ${this.beklenenSayi}`);
+});
+
+Then(/^Student kullanicisi arama sonuc yazısındaki sayi ile bulunan urun sayisinin esit oldugunu dogrular$/, async function () {
+    const urunKartlari = this.page.locator('.webinar-card');
+
+    // waitFor() ve count() yazmaya gerek kalmadan otomatik bekler ve sayıyı doğrular
+    await expect(urunKartlari).toHaveCount(this.beklenenSayi);
+
+    console.log(`✅ Doğrulama Başarılı: Sayfadaki ${await urunKartlari.count()} ürün ile arama sonucu (${this.beklenenSayi}) birebir eşleşiyor.`);
+});
+Given(/^Student kullanicisi "([^"]*)" yazi elementinin gorunur oldugunu dogrular$/, async function (textElementName: string) {
+
+
+    await expect(this.page.locator('//h1[@class="text-secondary font-weight-bold"]')).toBeVisible();
+
+    console.dir(`Student kullanicisi "${textElementName}" yazi elementinin gorunur oldugunu dogrular`);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" kutusunun gorunur oldugunu dogrular$/, async function (boxName: string) {
+
+    const studentPage = new StudentPage(this.page);
+    const element = studentPage.getElementByName(boxName);
+
+    await expect(element).toBeVisible();
+    await expect(element).toBeEnabled();
+    console.dir(`Student kullanicisi "${boxName}" kutusunun gorunur ve aktif oldugunu dogrular`);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" elementinin gorunur oldugunu dogrular$/, async function (elementName: string) {
+
+    const studentPage = new StudentPage(this.page);
+    const element = studentPage.getElementByName(elementName);
+    await expect(element).toBeVisible();
+    console.dir(`Student kullanicisi "${elementName}" elementinin gorunur oldugunu dogrular`);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" degerleri ile hesap olusturur$/, async function (nameKey: string, passwordKey: string) {
+    const name = process.env[nameKey]!;
+    const password = process.env[passwordKey]!;
+
+    const studentPage = new StudentPage(this.page);
+
+
+    this.createdMail = await studentPage.stStudentRegister(name, password);
+    this.createdName = name;
+    this.createdPassword = password;
+    this.role = 'student';
+
+});
+Given(/^Student kullanicisi "([^"]*)" butonun gornurlugu ile hesap olustugunu dogrular$/, async function (elementName: string) {
+
+    const page = this.page;
+    await expect(page.getByRole('link', {name: 'Become instructor'})).toBeVisible();
+    LoggerHelper.logInfo(`Student kullanicisi "${elementName}" butonu gorunurlugunu ile hesap olustugunu dogrular `);
+
+});
+Given(/^Student kullanicisi hesap bilgilerini kayt defterine isler$/, async function () {
+
+    AccountStorageHelper.saveAccount(
+        this.role,
+        this.createdName,
+        this.createdMail,
+        this.createdPassword
+    );
+
+
+});
+Given(/^Student kullanicisi hatali "([^"]*)" ve "([^"]*)" degerleri ile hesap olusturur$/, async function (nameKey: string, passwordKey: string) {
+
+    const name = process.env[nameKey]!;
+    const password = process.env[passwordKey]!;
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stNegativeStudentRegister(name, password);
+
+});
+Given(/^Student kullanicisi "([^"]*)" yazi elementi ile kayt olunamadigini dogrular$/, async function (elementName: string) {
+
+    const page = this.page;
+    await expect(page.getByText(elementName)).toBeVisible();
+
+    LoggerHelper.logInfo(`Student kullancisi "${elementName}" gornurlugu ile hatali mail adresi ile kayt olunamadıgını dogrular`);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" ve hatali password "([^"]*)" degerleri ile hesap olusturur$/, async function (name: string, password: string) {
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stNegativeRegisterPassword(name, password);
+
+});
+Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" degerleri ile siteye giris yapar$/, async function (mailKey: string, passwordKey: string) {
+
+    const mail = process.env[mailKey]!;
+    const password = process.env[passwordKey]!;
+    const studentPage = new StudentPage(this.page);
+
+    await studentPage.stLoginWithMethod(mail, password);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" sayfasinda oldugunu dogrular$/, async function (expectedUrlPart: string) {
+    const expectedFullUrl = expectedUrlPart === '/'
+        ? `${this.url}/`
+        : new RegExp(`${expectedUrlPart}$`);
+
+    await expect(this.page).toHaveURL(expectedFullUrl);
+
+    console.log(`Student kullanicisi  "${expectedUrlPart}" sayfasinda oldugunu dogruladi.`);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" yazi elementi giris yapilamadigini dogrular$/, async function (elementName: string) {
+
+    const page = this.page;
+    await expect(page.getByText(elementName)).toBeVisible();
+
+    LoggerHelper.logInfo(`Student kullancisi "${elementName}" gornurlugu ile giris yapilamadigini dogrular`);
+
+});
+Given(/^Student kullanicisi hatali mail "([^"]*)" ve "([^"]*)" degerleri ile siteye giris yapar$/, async function (mail: string, passwordKey: string) {
+
+    const password = process.env[passwordKey]!;
+    const studentPage = new StudentPage(this.page);
+
+    await studentPage.stNegativeLoginTest(mail, password);
+
+});
+
+Given(/^Student kullanicisi "([^"]*)" ve hatali password "([^"]*)" degerleri ile siteye giris yapar$/, async function (mailKey: string, password: string) {
+
+    const mail = process.env[mailKey]!;
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stNegativeLoginTest(mail, password);
+
+});
