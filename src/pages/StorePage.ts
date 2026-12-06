@@ -1,5 +1,7 @@
 import {BasePage} from "./BasePage";
-import {Locator, Page} from "@playwright/test";
+import {expect, Locator, Page} from "@playwright/test";
+import {LoggerHelper} from "../utils/LoggerHelper";
+import {AccountStorageHelper} from "../utils/AccountStorageHelper";
 
 export class StorePage extends BasePage {
     private elementMap: Record<string, Locator>;
@@ -12,7 +14,40 @@ export class StorePage extends BasePage {
             'login': page.getByRole('link', {name: 'Login'}),
             'email': page.getByRole('textbox', {name: 'Email:'}),
             'password': page.getByRole('textbox', {name: 'Password:'}),
-            'submit': page.getByRole('button', {name: 'Login'})
+            'submit': page.getByRole('button', {name: 'Login'}),
+            'courses': page.getByRole('link', {name: 'Courses', exact: true}),
+            'instructors': page.getByRole('link', {name: 'Instructors', exact: true}),
+            'store': page.getByRole('link', {name: 'Store'}),
+            'blog': page.getByRole('link', {name: 'Blog', exact: true}),
+            'categories': page.getByText('Categories Development Web'),
+            'home': page.getByRole('link', {name: 'Home', exact: true}),
+            'card': page.locator('#navbarShopingCart').filter({visible: true}),
+            'notifications': page.locator('#navbarNotification').filter({visible: true}),
+            'start learning': page.getByRole('link', {name: 'Start learning'}),
+            'register': page.getByRole('link', {name: 'Register'}),
+            'search box': page.locator('//input[@placeholder="Search courses and instructors..."]'),
+            'search': page.locator('(//button[@type="submit"])[2]'),
+            'register img': page.getByRole('img', {name: 'Login'}),
+            'register form': page.getByText('Signup Account type Student'),
+            'register submit': page.getByRole('button', {name: 'Signup'}),
+            'register student': page.getByText('Student', {exact: true}),
+            'register instructor': page.getByText('Instructor', {exact: true}),
+            'register organization': page.getByText('Organization'),
+            'register email': page.getByRole('textbox', {name: 'Email :'}),
+            'register full name': page.getByRole('textbox').nth(2),
+            'register password': page.getByRole('textbox', {name: 'Password:', exact: true}),
+            'register confirm password': page.getByRole('textbox', {name: 'Retype Password:'}),
+            'register check box': page.getByText('I agree with terms & rules'),
+            'register sub login button': page.getByRole('link', {name: 'Login'}).nth(1),
+            'login img': page.getByRole('img', {name: 'Login'}),
+            'login form': page.getByText('Log in to your account Email'),
+            'login email box': page.getByRole('textbox', {name: 'Email:'}),
+            'login password box': page.getByRole('textbox', {name: 'Password:'}),
+            'forgot your password': page.getByRole('link', {name: 'Forgot your password?'}),
+            'all products': page.getByRole('link', {name: 'All Products'}),
+            'my profile': page.getByRole('listitem').filter({hasText: 'My Profile'})
+
+
         };
     }
 
@@ -26,15 +61,111 @@ export class StorePage extends BasePage {
 
         if (!locator) {
             throw new Error(
-                `[HATA] '${elementName}' StorePage içinde bulunamadı! ` +
+                `[HATA] '${elementName}' StudentPage içinde bulunamadı! ` +
                 `Geçerli değerler: ${Object.keys(this.elementMap).join(', ')}`
             );
         }
         return locator;
+    };
+
+    async stBodyBecomeInstructorNavigateTest(elementName: string, expectedUrl: string) {
+
+        const page = this.page;
+
+        const bodyBecomeInstructorButton = page.getByRole('link', {name: elementName});
+
+        await bodyBecomeInstructorButton.hover();
+        await bodyBecomeInstructorButton.highlight();
+
+        await expect(page.getByRole('link', {name: elementName})).toBeVisible();
+        await page.getByRole('link', {name: 'Become an Instructor'}).click();
+        await expect(page).toHaveURL(new RegExp(expectedUrl));
+        LoggerHelper.logInfo('Student kullanicisi "Became Instructor" butonun "login" sayfasina yonlenlendirdigini dogrular');
+
+    };
+
+    async stBodyBecomeInstructorVisibleTest(element1: string, element2: string, element3: string, element4: string) {
+
+        const page = this.page;
+        const becameInstructorTextElement = page.getByRole('heading', {name: 'Become an instructor'});
+
+        await becameInstructorTextElement.scrollIntoViewIfNeeded();
+        await becameInstructorTextElement.highlight();
+
+        await expect(page.getByRole('heading', {name: 'Become an instructor'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element1}" yazi elementinin gorunur oldugunu dogrular`); // 1
+        await expect(page.getByText('Are you interested to be a')).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element2}" yazi elementinin gorunur oldugunu dogrular`) // 2
+        await expect(page.getByRole('link', {name: 'Become an Instructor'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element3}" butonunun gorunur oldugunu dogrular`); // 3
+        await expect(page.getByRole('img', {name: 'Become an instructor'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element4}" resim elementinin gorunur oldugunu dogrular`); // 4
+    }
+
+    async stHomePageLogout(element1: string, element2: string) {
+
+        const page = this.page;
+        await expect(page.getByRole('link', {name: 'Home'})).toBeVisible();
+        await page.getByRole('link', {name: 'Home'}).click();
+
+
+        const profileIcon = page.locator('.custom-dropdown-toggle');
+        await profileIcon.hover();
+        await expect(page.locator('.custom-dropdown-toggle')).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element1}" butonun gorunurlugunu dogrular`);
+        await expect(page.getByRole('link', {name: 'Logout'})).toBeVisible();
+
+
+        await page.getByRole('link', {name: 'Logout'}).click();
+
+        await expect(page.getByRole('link', {name: 'Start learning'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element2}" butonunun gorunurlugu ile cıkıs yapıldıgını dogrular`);
+
+    }
+
+    async stdDashboardLogout(element1: string, element2: string) {
+
+        const page = this.page;
+        await page.getByRole('link', {name: 'Log out'}).click();
+        LoggerHelper.logInfo(`Student kullanicisi "${element1}" elementin gorunurlugunu dogrular`);
+
+        await expect(page.getByRole('link', {name: 'Start learning'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element2}" butonunun gorunurlugu ile cıkıs yapıldıgını dogrular`);
+
     }
 
 
-    async exLoginWithMethod(mail: string, password: string) {
+    async stProfilePageVerifyElements(element1: string, element2: string, element3: string, element4: string, element5: string) {
+
+        const page = this.page;
+        await expect(page.locator('.custom-dropdown-toggle')).toBeVisible();
+
+        await page.locator('.custom-dropdown-toggle').hover();
+
+        await expect(page.getByRole('listitem').filter({hasText: 'Profile'}).getByRole('link')).toBeVisible();
+        await page.getByRole('listitem').filter({hasText: 'Profile'}).getByRole('link').click();
+
+        await expect(page).toHaveURL(/profile/);
+
+        await expect(page.getByRole('tab', {name: 'About'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element1}" elementinin gorunur oldugunu dogrular`);
+
+        await expect(page.getByRole('tab', {name: 'Courses'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element2}" elementinin gorunur oldugunu dogrular`);
+
+        await expect(page.getByRole('tab', {name: 'Articles'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element3}" elementinin gorunur oldugunu dogrular`);
+
+        await expect(page.getByRole('tab', {name: 'Badges'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element4}" elementinin gorunur oldugunu dogrular`);
+        await expect(page.getByRole('tab', {name: 'Reserve a meeting'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element5}" elementinin gorunur oldugunu dogrular`);
+
+
+    };
+
+
+    async stLoginWithMethod(mail: string, password: string) {
 
         const page = this.page;
 
@@ -49,7 +180,220 @@ export class StorePage extends BasePage {
         await page.getByRole('button', {name: 'Login'}).click();
 
 
+    };
+
+    async stInstructorRegisterMethod(name: string, password: string) {
+
+        const page = this.page;
+        await page.getByRole('link', {name: 'Register'}).click();
+
+        const mailID = Math.floor((Math.random() * (999999 - 111111)) + 111111);
+        LoggerHelper.logInfo(`Register testi için uretilen mailID : ${mailID}`);
+
+        const role = 'instructor';
+        const dynamicInstructorMail = `${name}.${role}.${mailID}@instuLearn.com`;
+        LoggerHelper.logInfo(`Register testi icin uretilen dinamikMailAdresi: ${dynamicInstructorMail}`);
+
+        await page.getByText('Instructor', {exact: true}).click();
+
+        await page.getByRole('textbox', {name: 'Email :'}).fill(dynamicInstructorMail);
+
+        await page.getByRole('textbox').nth(2).fill(name);
+
+
+        await page.getByRole('textbox', {name: 'Password:', exact: true}).fill(password);
+
+        await page.getByRole('textbox', {name: 'Retype Password:'}).fill(password);
+
+        await page.getByRole('checkbox', {name: 'I agree with terms & rules'}).check({force: true});
+        await page.getByRole('button', {name: 'Signup'}).click();
+
+        await expect(page.getByRole('link', {name: 'Create a new course'})).toBeVisible();
+        LoggerHelper.logInfo('Student kullanicisi "Create a new courser" butonu gorunurlugunu dogruar ');
+
+        AccountStorageHelper.saveAccount(
+            'instructor',
+            name,
+            dynamicInstructorMail,
+            password
+        );
+
+        return dynamicInstructorMail;
+
+    };
+
+
+    async stStudentRegister(name: string, password: string) {
+
+        const page = this.page;
+        await page.getByRole('link', {name: 'Register'}).click();
+
+        const mailID = Math.floor((Math.random() * (999999 - 111111)) + 111111);
+        LoggerHelper.logInfo(`Register testi için uretilen mailID : ${mailID}`);
+
+        const role = 'student';
+        const dynamicStudentMail = `${name}.${role}.${mailID}@instuLearn.com`;
+        LoggerHelper.logInfo(`Register testi icin uretilen dinamikMailAdresi: ${dynamicStudentMail}`);
+
+
+        await page.getByRole('textbox', {name: 'Email :'}).fill(dynamicStudentMail);
+
+        await page.getByRole('textbox').nth(2).fill(name);
+
+
+        await page.getByRole('textbox', {name: 'Password:', exact: true}).fill(password);
+
+        await page.getByRole('textbox', {name: 'Retype Password:'}).fill(password);
+
+        await page.getByRole('checkbox', {name: 'I agree with terms & rules'}).check({force: true});
+        await page.getByRole('button', {name: 'Signup'}).click();
+
+        await expect(page.getByRole('link', {name: 'Become instructor'})).toBeVisible();
+        LoggerHelper.logInfo('Student kullanicisi "Became instructor" butonu gorunurlugunu dogruar ');
+
+
+        return dynamicStudentMail;
+
+
+    };
+
+    async stNegativeStudentRegister(name: string, password: string) {
+
+        const page = this.page;
+
+        await page.getByRole('link', {name: 'Register'}).click();
+
+        const mailID = Math.floor((Math.random() * (999999 - 111111)) + 111111);
+        LoggerHelper.logInfo(`Register testi için uretilen mailID : ${mailID}`);
+
+        const role = 'student';
+        const hataliMail = `${name}.${role}.${mailID}instuLearn.com`;
+        LoggerHelper.logInfo(`Register testi icin uretilen dinamikMailAdresi: ${hataliMail}`);
+
+
+        await page.getByRole('textbox', {name: 'Email :'}).fill(hataliMail);
+
+        await page.getByRole('textbox').nth(2).fill(name);
+
+
+        await page.getByRole('textbox', {name: 'Password:', exact: true}).fill(password);
+
+        await page.getByRole('textbox', {name: 'Retype Password:'}).fill(password);
+
+        await page.getByRole('checkbox', {name: 'I agree with terms & rules'}).check({force: true});
+        await page.getByRole('button', {name: 'Signup'}).click();
+
+        await expect(page.getByText('The email must be a valid')).toBeVisible();
+        const errorEmailMesaj = 'The email must be a valid';
+        LoggerHelper.logInfo(`Student kullancisi "${errorEmailMesaj}" gornurlugu ile hatali mail adresi ile kayt olunamadıgını dogrular`)
+    };
+
+    async stNegativeRegisterPassword(name: string, password: string) {
+        const page = this.page;
+
+        await page.getByRole('link', {name: 'Register'}).click();
+
+        const mailID = Math.floor((Math.random() * (999999 - 111111)) + 111111);
+        LoggerHelper.logInfo(`Register testi için uretilen mailID : ${mailID}`);
+
+        const role = 'student';
+        const dynamicStudentMail = `${name}.${role}.${mailID}@instuLearn.com`;
+        LoggerHelper.logInfo(`Register testi icin uretilen dinamikMailAdresi: ${dynamicStudentMail}`);
+
+
+        await page.getByRole('textbox', {name: 'Email :'}).fill(dynamicStudentMail);
+
+        await page.getByRole('textbox').nth(2).fill(name);
+
+
+        await page.getByRole('textbox', {name: 'Password:', exact: true}).fill(password);
+
+        await page.getByRole('textbox', {name: 'Retype Password:'}).fill(password);
+
+        await page.getByRole('checkbox', {name: 'I agree with terms & rules'}).check({force: true});
+        await page.getByRole('button', {name: 'Signup'}).click();
+    };
+
+    async stNegativeLoginTest(mail: string, password: string) {
+        const page = this.page;
+
+        await page.getByRole('link', {name: 'Login'}).click();
+
+        await page.getByRole('textbox', {name: 'Email:'}).click();
+        await page.getByRole('textbox', {name: 'Email:'}).fill(mail);
+
+        await page.getByRole('textbox', {name: 'Password:'}).fill(password);
+        await page.getByRole('button', {name: 'Login'}).click();
+        //
+
+    };
+
+    async forgotPasswordVisibleTest(element1: string, element2: string, element3: string, element4: string, element5: string) {
+
+        const page = this.page;
+
+        await page.getByRole('link', {name: 'Login'}).click();
+        await expect(page.getByRole('link', {name: 'Forgot your password?'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element1}" elementinin gorunurlugunu dogrular `);
+
+
+        const page1Promise = page.waitForEvent('popup');
+        await page.getByRole('link', {name: 'Forgot your password?'}).click();
+        const page1 = await page1Promise;
+        await expect(page1.getByRole('heading', {name: 'Password Recovery'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element2}" elementinin gorunurlugunu dogrular `);
+
+        await expect(page1.getByRole('textbox', {name: 'Email:'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element3}" elementinin gorunurlugunu dogrular `);
+        await page1.getByRole('textbox', {name: 'Email:'}).click();
+        await page1.getByRole('textbox', {name: 'Email:'}).fill('ahmet.student.976933@instuLearn.com');
+        await expect(page1.getByRole('button', {name: 'Reset Password'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element4}" elementinin gorunurlugunu dogrular `);
+        await page1.getByRole('button', {name: 'Reset Password'}).click();
+
+        await expect(page1.getByText('Request done successfully!')).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element5}" elementinin gorunurlugunu dogrular `);
+
+
+    };
+
+    async forgotPasswordNavigateTest() {
+
+        const page = this.page;
+
+        await page.getByRole('link', {name: 'Login'}).click();
+        await expect(page.getByRole('link', {name: 'site logo'})).toBeVisible();
+        const page1Promise = page.waitForEvent('popup');
+        await page.getByRole('link', {name: 'Forgot your password?'}).click();
+        const page1 = await page1Promise;
+        await page1.getByRole('link', {name: 'Login'}).nth(1).click();
+        await expect(page1).toHaveURL(/login/);
+        LoggerHelper.logInfo('Student kullanicisi "login" sayfsinda oldugunu dogrular');
+
     }
 
 
+}
+
+export async function showCenterDot(locator: Locator, durationMs = 20): Promise<void> {
+    await locator.evaluate((el, duration) => {
+        const rect = el.getBoundingClientRect();
+        const dot = document.createElement('div');
+
+        Object.assign(dot.style, {
+            position: 'fixed',
+            top: `${rect.top + rect.height / 2}px`,
+            left: `${rect.left + rect.width / 2}px`,
+            width: '12px',
+            height: '12px',
+            background: 'red',
+            borderRadius: '50%',
+            transform: 'translate(-50%, -50%)',
+            pointerEvents: 'none',
+            zIndex: '9999',
+        });
+
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), duration);
+    }, durationMs);
 }
