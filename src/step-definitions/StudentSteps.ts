@@ -331,3 +331,18 @@ Given(/^Student kullanicisi anaSayfada "([^"]*)" butona tiklar ve "([^"]*)" buto
     await studentPage.stHomePageLogout(elementName1, elementName2);
 
 });
+Given(/^Student kullanicisi body bolumunde "([^"]*)" ve "([^"]*)" ve "([^"]*)" ve "([^"]*)" elementlerinin gorunurlugunu dogrular$/,
+    async function (elementName1: string, elementName2: string, elementName3: string, elementName4: string) {
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stBodyBecomeInstructorVisibleTest(elementName1, elementName2, elementName3, elementName4);
+
+});
+Given(/^Student kullanicisi "([^"]*)" butonu bulur ve tiklar "([^"]*)" sayfasinda oldugunu dogrular$/,
+    async function (elementName:string, expectedUrl: string) {
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stBodyBecomeInstructorNavigateTest(elementName, expectedUrl);
+
+
+});

@@ -45,7 +45,7 @@ export class StudentPage extends BasePage {
             'login password box': page.getByRole('textbox', {name: 'Password:'}),
             'forgot your password': page.getByRole('link', {name: 'Forgot your password?'}),
             'all products': page.getByRole('link', {name: 'All Products'}),
-            'my profile':page.getByRole('listitem').filter({ hasText: 'My Profile' })
+            'my profile': page.getByRole('listitem').filter({hasText: 'My Profile'})
 
 
         };
@@ -68,39 +68,71 @@ export class StudentPage extends BasePage {
         return locator;
     };
 
-    async stHomePageLogout(element1:string, element2:string) {
+    async stBodyBecomeInstructorNavigateTest(elementName: string, expectedUrl: string) {
 
-        const page=this.page;
-        await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
-        await page.getByRole('link', { name: 'Home' }).click();
+        const page = this.page;
+
+        const bodyBecomeInstructorButton = page.getByRole('link', {name: elementName});
+
+        await bodyBecomeInstructorButton.hover();
+        await bodyBecomeInstructorButton.highlight();
+
+        await expect(page.getByRole('link', {name: elementName})).toBeVisible();
+        await page.getByRole('link', {name: 'Become an Instructor'}).click();
+        await expect(page).toHaveURL(new RegExp(expectedUrl));
+        LoggerHelper.logInfo('Student kullanicisi "Became Instructor" butonun "login" sayfasina yonlenlendirdigini dogrular');
+
+    };
+
+    async stBodyBecomeInstructorVisibleTest(element1: string, element2: string, element3: string, element4: string) {
+
+        const page = this.page;
+        const becameInstructorTextElement = page.getByRole('heading', {name: 'Become an instructor'});
+
+        await becameInstructorTextElement.scrollIntoViewIfNeeded();
+        await becameInstructorTextElement.highlight();
+
+        await expect(page.getByRole('heading', {name: 'Become an instructor'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element1}" yazi elementinin gorunur oldugunu dogrular`); // 1
+        await expect(page.getByText('Are you interested to be a')).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element2}" yazi elementinin gorunur oldugunu dogrular`) // 2
+        await expect(page.getByRole('link', {name: 'Become an Instructor'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element3}" butonunun gorunur oldugunu dogrular`); // 3
+        await expect(page.getByRole('img', {name: 'Become an instructor'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element4}" resim elementinin gorunur oldugunu dogrular`); // 4
+    }
+
+    async stHomePageLogout(element1: string, element2: string) {
+
+        const page = this.page;
+        await expect(page.getByRole('link', {name: 'Home'})).toBeVisible();
+        await page.getByRole('link', {name: 'Home'}).click();
 
 
-        const profileIcon=page.locator('.custom-dropdown-toggle');
+        const profileIcon = page.locator('.custom-dropdown-toggle');
         await profileIcon.hover();
         await expect(page.locator('.custom-dropdown-toggle')).toBeVisible();
         LoggerHelper.logInfo(`Student kullanicisi "${element1}" butonun gorunurlugunu dogrular`);
-        await expect(page.getByRole('link', { name: 'Logout' })).toBeVisible();
+        await expect(page.getByRole('link', {name: 'Logout'})).toBeVisible();
 
 
-        await page.getByRole('link', { name: 'Logout' }).click();
+        await page.getByRole('link', {name: 'Logout'}).click();
 
-        await expect(page.getByRole('link', { name: 'Start learning' })).toBeVisible();
+        await expect(page.getByRole('link', {name: 'Start learning'})).toBeVisible();
         LoggerHelper.logInfo(`Student kullanicisi "${element2}" butonunun gorunurlugu ile cıkıs yapıldıgını dogrular`);
 
     }
 
-    async stdDashboardLogout(element1:string, element2:string){
+    async stdDashboardLogout(element1: string, element2: string) {
 
-        const page=this.page;
-        await page.getByRole('link', { name: 'Log out' }).click();
+        const page = this.page;
+        await page.getByRole('link', {name: 'Log out'}).click();
         LoggerHelper.logInfo(`Student kullanicisi "${element1}" elementin gorunurlugunu dogrular`);
 
-        await expect(page.getByRole('link', { name: 'Start learning' })).toBeVisible();
+        await expect(page.getByRole('link', {name: 'Start learning'})).toBeVisible();
         LoggerHelper.logInfo(`Student kullanicisi "${element2}" butonunun gorunurlugu ile cıkıs yapıldıgını dogrular`);
 
     }
-
-
 
 
     async stProfilePageVerifyElements(element1: string, element2: string, element3: string, element4: string, element5: string) {
