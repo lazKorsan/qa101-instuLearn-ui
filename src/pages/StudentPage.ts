@@ -2,6 +2,8 @@ import {BasePage} from "./BasePage";
 import {expect, Locator, Page} from "@playwright/test";
 import {LoggerHelper} from "../utils/LoggerHelper";
 import {AccountStorageHelper} from "../utils/AccountStorageHelper";
+import {ReusableMethods} from "../utils/ReusableMethods";
+import path from "path";
 
 export class StudentPage extends BasePage {
     private elementMap: Record<string, Locator>;
@@ -67,6 +69,85 @@ export class StudentPage extends BasePage {
         }
         return locator;
     };
+
+    async stBecomeInstructorTest() {
+
+        const page = this.page;
+        await page.waitForTimeout(3000);
+
+        await expect(page.getByRole('link', {name: 'Become instructor'})).toBeVisible();
+        await page.getByRole('link', {name: 'Become instructor'}).click();
+
+        const methods = new ReusableMethods(page);
+        // fixme url dogrulaması konulacak
+        await methods.verifyUrl('become-instructor');
+        LoggerHelper.logInfo('Student kullanicisi "become-instructor" sayfasinda oldugunu dogrular');
+
+        await expect(page.locator('label').filter({hasText: 'Web Design'})).toBeVisible();
+        await page.locator('label').filter({hasText: 'Web Design'}).click({force: true});
+
+        await expect(page.locator('label').filter({hasText: 'Health Coaching'})).toBeVisible();
+        await page.locator('label').filter({hasText: 'Health Coaching'}).click({force: true});
+
+        await page.locator('label').filter({hasText: 'Fitness Masterclass'}).click({force: true});
+
+
+        // fixme
+        const accounTypeTextElement = await page.getByText('Account type').first();
+
+        await accounTypeTextElement.scrollIntoViewIfNeeded();
+        await accounTypeTextElement.highlight();
+        await expect(page.getByText('Account type').first()).toBeVisible();
+
+        const page1Promise = page.waitForEvent('popup');
+        await page.getByRole('button').nth(3).dblclick();
+        const page1 = await page1Promise;
+        await page1.locator('.fab-button.fab-toggle').click();
+        await page1.locator('#upload').click();
+        await expect(page1.getByRole('dialog', {name: 'Upload File(s)'})).toBeVisible();
+        await page1.getByText('Choose File(s)').click();
+        const filePath1 = path.join(process.cwd(), 'assests', 'accountInfo.pdf');
+
+        await page1.locator('.dz-hidden-input').setInputFiles(filePath1);
+        await expect(page1.getByRole('img', {name: 'Check'})).toBeVisible();
+        await page1.locator('#uploadModal').getByText('Close').click();
+        await page1.locator('a').filter({hasText: 'accountInfo.pdf'}).click();
+        await page1.locator('#actions').getByText('Confirm').click();
+
+
+        await page.locator('select[name="bank_id"]').selectOption('5');
+        await expect(page.getByText('Account Holder')).toBeVisible();
+        await page.getByRole('textbox').nth(2).click();
+
+        await page.getByRole('textbox').nth(2).fill(process.env.NAME!);
+
+        const accounIdIndex = Math.floor(Math.random() * (999999 - 111111) + 1111111);
+        await page.getByRole('textbox').nth(3).fill(String(accounIdIndex));
+
+
+        const page2Promise = page.waitForEvent('popup');
+        await page.getByRole('button').nth(4).dblclick();
+        const page2 = await page2Promise;
+        await page2.locator('.fab-button.fab-toggle').click();
+        await page2.locator('#upload').click();
+        await expect(page2.getByRole('dialog', {name: 'Upload File(s)'})).toBeVisible();
+        await page2.getByText('Choose File(s)').click();
+        const filePath2 = path.join(process.cwd(), 'assests', 'idScan.pdf');
+        await page2.locator('.dz-hidden-input').setInputFiles(filePath2);
+        await expect(page2.getByRole('img', {name: 'Check'})).toBeVisible();
+        await page2.locator('#uploadModal').getByText('Close').click();
+        await page2.locator('a').filter({hasText: 'idScan.pdf'}).click();
+        await page2.locator('#actions').getByText('Confirm').click();
+
+
+        await page.locator('textarea[name="description"]').fill('test upLoad');
+        // fixme donen beklenmesi
+        await expect(page.getByRole('button', {name: 'Send request'})).toBeVisible();
+        await page.getByRole('button', {name: 'Send request'}).click();
+
+
+    };
+
 
     async stBodyBecomeInstructorNavigateTest(elementName: string, expectedUrl: string) {
 

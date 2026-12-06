@@ -3,6 +3,7 @@ import {expect} from "@playwright/test";
 import {StudentPage} from "../pages/StudentPage";
 import {LoggerHelper} from "../utils/LoggerHelper";
 import {AccountStorageHelper} from "../utils/AccountStorageHelper";
+import {ReusableMethods} from "../utils/ReusableMethods";
 
 Given(/^Student kullanicisi "([^"]*)" sayfasina gider$/, async function (baseUrlKey: string) {
 
@@ -78,7 +79,7 @@ Given(/^Student kullanicisi ziyaretci icin "([^"]*)" butonunun gorunur fakat pas
 Given(/^Student kullanicisi searchBox kutusunda "([^"]*)" aramasi yapar$/, async function (searchTerm: string) {
 
     const page = this.page;
-    await page.getByRole('textbox', {name: 'Search courses and'}).fill('Math');
+    await page.getByRole('textbox', {name: 'Search courses and'}).fill(searchTerm);
     await page.getByRole('button', {name: 'Search'}).click();
 
 });
@@ -316,33 +317,57 @@ Given(/^Student kullanicisi profile sayfasi "([^"]*)" ve "([^"]*)" ve "([^"]*)" 
 
     });
 Given(/^Student kullanicisi panel sayfasinda "([^"]*)" butona tiklar ve "([^"]*)" butonun gorunurlugu ile cikis yapildigini dogrular$/,
-    async function (elementName1: string, elementName2 :string) {
+    async function (elementName1: string, elementName2: string) {
 
-    const studentPage = new StudentPage(this.page);
-    await studentPage.stdDashboardLogout(elementName1, elementName2);
+        const studentPage = new StudentPage(this.page);
+        await studentPage.stdDashboardLogout(elementName1, elementName2);
 
 
-});
+    });
 Given(/^Student kullanicisi anaSayfada "([^"]*)" butona tiklar ve "([^"]*)" butonun gorunurlugu ile cikis yapildigini dogrular$/,
-    async function (elementName1: string, elementName2 :string) {
+    async function (elementName1: string, elementName2: string) {
 
-    const studentPage = new StudentPage(this.page);
+        const studentPage = new StudentPage(this.page);
 
-    await studentPage.stHomePageLogout(elementName1, elementName2);
+        await studentPage.stHomePageLogout(elementName1, elementName2);
 
-});
+    });
 Given(/^Student kullanicisi body bolumunde "([^"]*)" ve "([^"]*)" ve "([^"]*)" ve "([^"]*)" elementlerinin gorunurlugunu dogrular$/,
     async function (elementName1: string, elementName2: string, elementName3: string, elementName4: string) {
 
+        const studentPage = new StudentPage(this.page);
+        await studentPage.stBodyBecomeInstructorVisibleTest(elementName1, elementName2, elementName3, elementName4);
+
+    });
+Given(/^Student kullanicisi "([^"]*)" butonu bulur ve tiklar "([^"]*)" sayfasinda oldugunu dogrular$/,
+    async function (elementName: string, expectedUrl: string) {
+
+        const studentPage = new StudentPage(this.page);
+        await studentPage.stBodyBecomeInstructorNavigateTest(elementName, expectedUrl);
+
+
+    });
+
+
+Given(/^Student kullanicisi ogrenci hesabini instructor hesabina yukseltir$/, async function () {
+
     const studentPage = new StudentPage(this.page);
-    await studentPage.stBodyBecomeInstructorVisibleTest(elementName1, elementName2, elementName3, elementName4);
+    await studentPage.stBecomeInstructorTest();
 
 });
-Given(/^Student kullanicisi "([^"]*)" butonu bulur ve tiklar "([^"]*)" sayfasinda oldugunu dogrular$/,
-    async function (elementName:string, expectedUrl: string) {
+Given(/^Student kullanicisi role degisikligini "([^"]*)" butonu ve "([^"]*)" page uzantısı ile dogrular$/,async function (buttonName:string, expectedUrl:string) {
 
-    const studentPage = new StudentPage(this.page);
-    await studentPage.stBodyBecomeInstructorNavigateTest(elementName, expectedUrl);
+    const page=this.page;
+    const methods=new ReusableMethods(this.page);
+    await methods.verifyUrl(expectedUrl);
+    LoggerHelper.logInfo('Student kullanicisi "login" sayfasinda oldugunu dogrular');
 
+    await page.waitForTimeout(12000);
+
+    const createNewCourseButton= await page.getByRole('link', {name: 'Create a new course'});
+    await createNewCourseButton.first().waitFor();
+
+    await expect(page.getByRole('link', {name: 'Create a new course'})).toBeVisible();
+    LoggerHelper.logInfo(`Student kullanicisi "${buttonName}" butonun gorunurlugu ile role degisikligini onaylar `);
 
 });
