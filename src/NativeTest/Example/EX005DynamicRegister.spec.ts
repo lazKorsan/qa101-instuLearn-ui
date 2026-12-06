@@ -85,11 +85,11 @@ test('EX005DynamicRegister TC01', async ({page}) => {
     } else if (userTypeIndex <= 90) {
 
         await expect(page.getByRole('link', { name: 'Create a new course' })).toBeVisible();
-        console.log('Create a new course butonu gorunur')
+        console.log('Create a new course butonu gorunur');
 
     } else {
         await expect(page.getByRole('link', { name: 'Create a new course' })).toBeVisible();
-        console.log('Create a new course butonu gorunur')
+        console.log('Create a new course butonu gorunur');
     }
 
     // kayt onaylandıktan sonra hesap bilgileri deftere kayt edilir.
