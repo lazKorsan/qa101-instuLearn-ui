@@ -287,3 +287,31 @@ Given(/^Student kullanicisi "([^"]*)" sayfasindan "([^"]*)" sayfasina yonlendiri
     LoggerHelper.logInfo(`Student kullanicisi "${initialPage}" sayfasindan "${destinationPage}" sayfasina yonlendirildigini dogrular`);
 
 });
+Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" bilgileri ile Instructor hesabi olusturur$/, async function (nameKey: string, passwordKey: string) {
+
+    const name = process.env[nameKey]!;
+    const password = process.env[passwordKey]!;
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stInstructorRegisterMethod(
+        name,
+        password,
+    );
+
+
+});
+Given(/^Student kullanicisi profile sayfasi "([^"]*)" ve "([^"]*)" ve "([^"]*)" ve "([^"]*)" ve "([^"]*)" elementlerinin gorunurlugunu dogrular$/,
+    async function (elementName1: string, elementName2: string, elementName3: string, elementName4: string, elementName5: string) {
+
+        const studentPage = new StudentPage(this.page);
+
+        await studentPage.stProfilePageVerifyElements(
+            elementName1,
+            elementName2,
+            elementName3,
+            elementName4,
+            elementName5,
+        );
+
+
+    });
