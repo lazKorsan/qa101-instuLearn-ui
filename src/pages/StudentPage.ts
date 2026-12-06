@@ -68,6 +68,41 @@ export class StudentPage extends BasePage {
         return locator;
     };
 
+    async stHomePageLogout(element1:string, element2:string) {
+
+        const page=this.page;
+        await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
+        await page.getByRole('link', { name: 'Home' }).click();
+
+
+        const profileIcon=page.locator('.custom-dropdown-toggle');
+        await profileIcon.hover();
+        await expect(page.locator('.custom-dropdown-toggle')).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element1}" butonun gorunurlugunu dogrular`);
+        await expect(page.getByRole('link', { name: 'Logout' })).toBeVisible();
+
+
+        await page.getByRole('link', { name: 'Logout' }).click();
+
+        await expect(page.getByRole('link', { name: 'Start learning' })).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element2}" butonunun gorunurlugu ile cıkıs yapıldıgını dogrular`);
+
+    }
+
+    async stdDashboardLogout(element1:string, element2:string){
+
+        const page=this.page;
+        await page.getByRole('link', { name: 'Log out' }).click();
+        LoggerHelper.logInfo(`Student kullanicisi "${element1}" elementin gorunurlugunu dogrular`);
+
+        await expect(page.getByRole('link', { name: 'Start learning' })).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element2}" butonunun gorunurlugu ile cıkıs yapıldıgını dogrular`);
+
+    }
+
+
+
+
     async stProfilePageVerifyElements(element1: string, element2: string, element3: string, element4: string, element5: string) {
 
         const page = this.page;
@@ -95,7 +130,7 @@ export class StudentPage extends BasePage {
         LoggerHelper.logInfo(`Student kullanicisi "${element5}" elementinin gorunur oldugunu dogrular`);
 
 
-    }
+    };
 
 
     async stLoginWithMethod(mail: string, password: string) {
@@ -259,7 +294,7 @@ export class StudentPage extends BasePage {
         await page.getByRole('button', {name: 'Login'}).click();
         //
 
-    }
+    };
 
     async forgotPasswordVisibleTest(element1: string, element2: string, element3: string, element4: string, element5: string) {
 
@@ -288,7 +323,7 @@ export class StudentPage extends BasePage {
         LoggerHelper.logInfo(`Student kullanicisi "${element5}" elementinin gorunurlugunu dogrular `);
 
 
-    }
+    };
 
     async forgotPasswordNavigateTest() {
 

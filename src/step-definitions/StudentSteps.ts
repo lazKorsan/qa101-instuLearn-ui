@@ -315,3 +315,19 @@ Given(/^Student kullanicisi profile sayfasi "([^"]*)" ve "([^"]*)" ve "([^"]*)" 
 
 
     });
+Given(/^Student kullanicisi panel sayfasinda "([^"]*)" butona tiklar ve "([^"]*)" butonun gorunurlugu ile cikis yapildigini dogrular$/,
+    async function (elementName1: string, elementName2 :string) {
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stdDashboardLogout(elementName1, elementName2);
+
+
+});
+Given(/^Student kullanicisi anaSayfada "([^"]*)" butona tiklar ve "([^"]*)" butonun gorunurlugu ile cikis yapildigini dogrular$/,
+    async function (elementName1: string, elementName2 :string) {
+
+    const studentPage = new StudentPage(this.page);
+
+    await studentPage.stHomePageLogout(elementName1, elementName2);
+
+});
