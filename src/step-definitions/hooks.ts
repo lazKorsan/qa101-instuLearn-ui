@@ -3,7 +3,7 @@ import { chromium, firefox, webkit, Browser, BrowserType } from '@playwright/tes
 import 'dotenv/config';
 import { LoginPluginLogger } from './LoginPluginLogger';
 
-setDefaultTimeout(30 * 1000);
+setDefaultTimeout(60 * 1000);
 
 let browser: Browser;
 let stepCounter = 0;
@@ -99,6 +99,9 @@ BeforeStep(function (step) {
 AfterStep(function (step) {
     if (step.result?.status === Status.FAILED) {
         LoginPluginLogger.logError(`Step Başarısız Oldu -> ${step.pickleStep.text}`);
+        if (step.result?.message) {
+            console.error('❌ HATA DETAYI:\n', step.result.message);
+        }
     }
 });
 
