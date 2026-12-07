@@ -41,6 +41,15 @@ export class QuizPage extends BasePage {
         }
     }
 
+
+    // Genel: verilen isimlerdeki elementlerin pasif (disabled) oldugunu dogrular
+    async qzVerifyElementsDisabled(elementNames: string[]): Promise<void> {
+        for (const name of elementNames) {
+            await expect(this.getElementByName(name)).toBeDisabled();
+            LoggerHelper.logInfo(`Quiz kullanicisi "${name}" elementinin pasif (disabled) oldugunu dogrular`);
+        }
+    }
+
     // US002 - Ust bardaki linkler ve logo gorunur olmali
     async qzVerifyTopBarLinksVisible(): Promise<void> {
         await this.qzVerifyElementsVisible(['home', 'courses', 'instructors', 'store', 'blog', 'site logo']);

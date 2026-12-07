@@ -24,7 +24,9 @@ test('QZ002TopBar TC03', async ({ page }) => {
 
     await page.goto(process.env.BASE_URL!);
 
-    // US002 - Cart ve Notifications butonlari gorunur olmali
-    // Not: "aktif olmali" kriteri TL ile netlesecek (ziyaretci icin ikisi de pasif)
+    // US002 - Cart ve Notifications gorunur olmali
     await quizPage.qzVerifyElementsVisible(['cart', 'notifications']);
+
+    // Ziyaretci icin pasif olmali (TL teyidi: giris yaptiktan sonra aktif oluyor)
+    await quizPage.qzVerifyElementsDisabled(['cart', 'notifications']);
 });
