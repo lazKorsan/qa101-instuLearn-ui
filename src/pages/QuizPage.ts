@@ -18,6 +18,7 @@ export class QuizPage extends BasePage {
             'site logo': page.getByRole('link', { name: 'site logo' }),
             'cart': page.locator('#navbarShopingCart').filter({ visible: true }),
             'notifications': page.locator('#navbarNotification').filter({ visible: true }),
+            'top search box': page.getByRole('textbox', { name: 'Search', exact: true }),
         };
     }
 
@@ -40,7 +41,6 @@ export class QuizPage extends BasePage {
             LoggerHelper.logInfo(`Quiz kullanicisi "${name}" elementinin gorunur oldugunu dogrular`);
         }
     }
-
 
     // Genel: verilen isimlerdeki elementlerin pasif (disabled) oldugunu dogrular
     async qzVerifyElementsDisabled(elementNames: string[]): Promise<void> {
@@ -75,5 +75,17 @@ export class QuizPage extends BasePage {
         await this.getElementByName('site logo').click();
         await expect(this.page).toHaveURL(baseUrl);
         LoggerHelper.logInfo('Quiz kullanicisi logoya tiklayinca ana sayfaya dondugunu dogrular');
+    }
+
+    // US002 - Ust bardaki arama kutusu gorunur olmali ve arama yapilabilmeli
+    async qzSearchFromTopBar(searchTerm: string): Promise<void> {
+        const searchBox = this.getElementByName('top search box');
+
+        await expect(searchBox).toBeVisible();
+        await searchBox.fill(searchTerm);
+        await searchBox.press('Enter');
+
+        await expect(this.page.getByRole('heading', { name: `Results found for "${searchTerm}"` })).toBeVisible();
+        LoggerHelper.logInfo(`Quiz kullanicisi ust bardan "${searchTerm}" aramasi yapar ve sonuc basligini gorur`);
     }
 }

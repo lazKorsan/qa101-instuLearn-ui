@@ -30,3 +30,12 @@ test('QZ002TopBar TC03', async ({ page }) => {
     // Ziyaretci icin pasif olmali (TL teyidi: giris yaptiktan sonra aktif oluyor)
     await quizPage.qzVerifyElementsDisabled(['cart', 'notifications']);
 });
+
+test('QZ002TopBar TC04', async ({ page }) => {
+    const quizPage = new QuizPage(page);
+
+    await page.goto(process.env.BASE_URL!);
+
+    // US002 - Search text box gorunur olmali ve arama yapilabilmeli
+    await quizPage.qzSearchFromTopBar('Math');
+});
