@@ -371,3 +371,10 @@ Given(/^Student kullanicisi role degisikligini "([^"]*)" butonu ve "([^"]*)" pag
     LoggerHelper.logInfo(`Student kullanicisi "${buttonName}" butonun gorunurlugu ile role degisikligini onaylar `);
 
 });
+Given(/^Student kullanicisi "([^"]*)" course satin alir ve course satin alindigini dogrular$/, async function (courseName) {
+
+    const studentPage = new StudentPage(this.page);
+
+    await studentPage.stPurchasePythonCourse(courseName);
+
+});
