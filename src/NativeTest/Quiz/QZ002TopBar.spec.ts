@@ -9,3 +9,11 @@ test('QZ002TopBar TC01', async ({ page }) => {
     // US002 - Ust bar linkleri ve logo gorunur olmali
     await quizPage.qzVerifyTopBarLinksVisible();
 });
+
+test('QZ002TopBar TC02', async ({ page }) => {
+    test.setTimeout(60_000); // 5 sayfa gecisi var, site yavas: 60 sn
+    const quizPage = new QuizPage(page);
+
+    // US002 - Linkler ilgili sayfalara yonlendirmeli
+    await quizPage.qzVerifyTopBarNavigation(process.env.BASE_URL!);
+});
