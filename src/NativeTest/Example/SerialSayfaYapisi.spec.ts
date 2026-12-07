@@ -1,6 +1,7 @@
 import { test, expect, Page } from '@playwright/test';
+import {LoggerHelper} from "../../utils/LoggerHelper";
 
-test.describe.serial('Visitor', () => {
+test.describe.serial('ST033PurchaseCourse-Course Satin alma islemleri', () => {
     //
     let page: Page;
 
@@ -12,12 +13,28 @@ test.describe.serial('Visitor', () => {
         await page.close();
     });
 
-    test('testin adi', async () => {
+    test('TC01- anaSayfaya gidilmesi', async () => {
         await page.goto(process.env.BASE_URL!);
+
+
     });
 
-    test('testin register', async () => {
-        await expect(page.getByRole('link', { name: ' Sign Up' })).toBeVisible();
-        await page.getByRole('link', { name: ' Sign Up' }).click();
+    test('TC02- Courses Buton Gorunurluk Testi', async () => {
+        await expect(page.getByRole('link', { name: 'Courses', exact: true })).toBeVisible();
+
+
     });
+
+    test('TC03- Courses Buton Yonlendirme Testi', async () => {
+        await expect(page.getByRole('link', { name: 'Courses', exact: true })).toBeVisible();
+        await page.getByRole('link', { name: 'Courses', exact: true }).click();
+
+        await expect(page).toHaveURL(/newest/);
+        LoggerHelper.logInfo('Student kullanicisi "newest" sayfasinda oldugunu dogrular');
+
+    });
+
+
+
+
 });

@@ -81,7 +81,7 @@ export default defineConfig({
     ['html', { outputFolder: 'target/playwright-report', open: 'never' }],
 
     // Konsol listesi
-    ['list'],
+    //['list'], todo cift konsol problem odagi sprint sonrasi ['dot'] ve ['line'] ilgilen
 
     // Allure sonuçları -> target/allure-results (Cucumber ile aynı çatı)
     [
