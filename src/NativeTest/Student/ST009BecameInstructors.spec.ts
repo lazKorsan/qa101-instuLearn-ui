@@ -47,7 +47,7 @@ test('ST009BecameInstructorsTC03 - HomePage Body bolumu Became Instructor Butonu
 });
 
 test('ST009BecameInstructorsTC04 - HomePage Body bolumu Became Instructor Butonu Yonlendirme Testi', async ({page}) => {
-    await page.goto('https://qa.instulearn.com/');
+    await page.goto('https://qa.instulearn.com/'); //
 
 
 

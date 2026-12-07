@@ -1,5 +1,5 @@
 @Student
-Feature: Anasayfa body bölümünde  Become an instructor basligi ve elementlerini gorebilmeliyim
+Feature: Anasayfa body bölümünde  Become an instructor basligi ve elementlerini gorebilmeliyim.
 
   @ST009BecomeInstructorTC01
   Scenario Outline: Anasayfa body bölümünde  Become an instructor basligi ve elementlerini gorunurluk testi

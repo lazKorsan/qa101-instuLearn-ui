@@ -1,5 +1,5 @@
 @Student
-Feature: Kayıtlı bir kullanıcı olarak dashboardumda profil bilgilerimi görüntüleyebilecegim bir alan olmasını istiyorum
+Feature: Kayıtlı bir kullanıcı olarak dashboardumda profil bilgilerimi görüntüleyebilecegim bir alan olmasını istiyorum.
 
   @ST032ProfileElelemtsTC01
   Scenario: About,Courses,Instructors,Articles,Badges,Reserve a meeting  bilgileri görüntülenmelidir.

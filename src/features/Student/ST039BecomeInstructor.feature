@@ -1,5 +1,5 @@
 @Student
-Feature: Kayıtlı bir Kullanıcı olarak (Student) Bilgilerimi Instructor olarak degistirebilecegim bir sayfa istiyorum
+Feature: Kayıtlı bir Kullanıcı olarak (Student) Bilgilerimi Instructor olarak degistirebilecegim bir sayfa istiyorum.
 
   @ST039BecomeInstructorTC01
   Scenario: Gerekli form bilgileri doldurularak (Account type,Payout account,Identity scan) basarılı bir sekilde ınstructor olunabilmelidir.

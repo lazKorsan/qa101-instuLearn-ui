@@ -1,5 +1,5 @@
 @Student
-Feature: Bir kullanici olarak anasayfa body bölümünde  eğitimlerimle ilgili ürünleri inceleyip satın alabilecegim bir alan olmasını istiyorum
+Feature: Bir kullanici olarak anasayfa body bölümünde  eğitimlerimle ilgili ürünleri inceleyip satın alabilecegim bir alan olmasını istiyorum.
 
   @ST005ScrollTestTC01
   Scenario: Anasayfa body bölümünde Store Products baslıgı altında ürünlerin kartlari goruntulenebilmelidir

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import {LoggerHelper} from "../../utils/LoggerHelper";
 
 test('ST017ForgotPasswordTC01- Forgot Password Sayfasi Gorunurluk Testleri', async ({ page }) => {
-    await page.goto('https://qa.instulearn.com/');
+    await page.goto('https://qa.instulearn.com/'); //
     await expect(page.getByRole('link', { name: 'site logo' })).toBeVisible();
     await page.getByRole('link', { name: 'Login' }).click();
     await expect(page.getByRole('link', { name: 'Forgot your password?' })).toBeVisible();

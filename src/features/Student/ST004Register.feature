@@ -1,5 +1,5 @@
 @Student
-Feature: Bir kullanici olarak sitenin fonksiyonlarindan faydalanabilmek icin siteye kayit olabilmek istiyorum
+Feature: Bir kullanici olarak sitenin fonksiyonlarindan faydalanabilmek icin siteye kayit olabilmek istiyorum.
 
   @ST004RegisterTC01
   Scenario: Register sayfasinda registerForm elemntlerinin gorunur olmasini istiyorum

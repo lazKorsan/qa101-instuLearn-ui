@@ -1,5 +1,5 @@
 @Student
-Feature: Kayıtlı bir kullanıcı olarak siteden guvenli sekilde cıkıs yapmak istiyorum
+Feature: Kayıtlı bir kullanıcı olarak siteden guvenli sekilde cıkıs yapmak istiyorum.
 
   @ST038LogoutTC01V1
   Scenario: Dashboard sayfamda 'Logout' linke tikladigimda cikis yapabilmeliyim
