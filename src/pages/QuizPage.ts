@@ -16,6 +16,8 @@ export class QuizPage extends BasePage {
             'store': page.getByRole('link', { name: 'Store', exact: true }),
             'blog': page.getByRole('link', { name: 'Blog', exact: true }),
             'site logo': page.getByRole('link', { name: 'site logo' }),
+            'cart': page.locator('#navbarShopingCart').filter({ visible: true }),
+            'notifications': page.locator('#navbarNotification').filter({ visible: true }),
         };
     }
 
@@ -31,15 +33,19 @@ export class QuizPage extends BasePage {
         return locator;
     }
 
-    // US002 - Ust bardaki linkler ve logo gorunur olmali
-    async qzVerifyTopBarLinksVisible(): Promise<void> {
-        const topBarElements = ['home', 'courses', 'instructors', 'store', 'blog', 'site logo'];
-
-        for (const name of topBarElements) {
+    // Genel: verilen isimlerdeki elementlerin gorunur oldugunu dogrular
+    async qzVerifyElementsVisible(elementNames: string[]): Promise<void> {
+        for (const name of elementNames) {
             await expect(this.getElementByName(name)).toBeVisible();
             LoggerHelper.logInfo(`Quiz kullanicisi "${name}" elementinin gorunur oldugunu dogrular`);
         }
     }
+
+    // US002 - Ust bardaki linkler ve logo gorunur olmali
+    async qzVerifyTopBarLinksVisible(): Promise<void> {
+        await this.qzVerifyElementsVisible(['home', 'courses', 'instructors', 'store', 'blog', 'site logo']);
+    }
+
     // US002 - Ust bar linkleri ilgili sayfalara yonlendirmeli, logo ana sayfaya donmeli
     async qzVerifyTopBarNavigation(baseUrl: string): Promise<void> {
         const navigationMap: Record<string, RegExp> = {

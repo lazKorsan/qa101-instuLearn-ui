@@ -17,3 +17,14 @@ test('QZ002TopBar TC02', async ({ page }) => {
     // US002 - Linkler ilgili sayfalara yonlendirmeli
     await quizPage.qzVerifyTopBarNavigation(process.env.BASE_URL!);
 });
+
+
+test('QZ002TopBar TC03', async ({ page }) => {
+    const quizPage = new QuizPage(page);
+
+    await page.goto(process.env.BASE_URL!);
+
+    // US002 - Cart ve Notifications butonlari gorunur olmali
+    // Not: "aktif olmali" kriteri TL ile netlesecek (ziyaretci icin ikisi de pasif)
+    await quizPage.qzVerifyElementsVisible(['cart', 'notifications']);
+});
