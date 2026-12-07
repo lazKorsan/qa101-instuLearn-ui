@@ -10,7 +10,22 @@ src/Runners/Runner.ts @lazKorsan
 src/Runners/TestRunner.js @lazKorsan
 InstuLearn.bat @lazKorsan
 /.husky/ @lazKorsan
-src/Runners/Runner.ts @lazKorsan
-src/Runners/TestRunner.js @lazKorsan
+src/pages/StudentPage.ts @lazKorsan
+src/step-definitions/StudentSteps.ts @lazKorsan
+src/utils/AccountStorageHelper.ts @lazKorsan
+src/utils/ClickUtils.ts @lazKorsan
+src/utils/LoggerHelper.ts @lazKorsan
+src/utils/ReusableMethods.ts @lazKorsan
+src/utils/RobotUtils.ts @lazKorsan
+src/utils/SelectUtils.ts @lazKorsan
+src/utils/SendKeysUtils.ts @lazKorsan
+
+
+
+
+
+
+
+
 
 
