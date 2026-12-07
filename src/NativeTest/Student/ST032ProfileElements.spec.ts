@@ -5,7 +5,7 @@ import {LoggerHelper} from "../../utils/LoggerHelper";
 
 
 test('ST032ProfileElementsTC01 -Instructors Profil Elementleri Gornuruluk Testi', async ({page}) => {
-    await page.goto('https://qa.instulearn.com/');
+    await page.goto('https://qa.instulearn.com/'); //
 
     const studentPage = new StudentPage(page);
     const name = process.env.NAME!;

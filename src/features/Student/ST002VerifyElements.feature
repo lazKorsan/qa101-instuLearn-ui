@@ -2,7 +2,7 @@
 Feature: Site ziyaretcisi olarak genel yonledirme butonlarını gorebilmek sitiyorum
 
   @ST002VerifyElementsTC01
-  Scenario: Site ust barinda kolay linkler (Categories, Home, Courses, Instructors, Store,Blog) goruntulenmeli.
+  Scenario: Site ust barinda kolay linkler (Categories, Home, Courses, Instructors, Store,Blog) goruntulenmeli
     * Student kullanicisi "BASE_URL" sayfasina gider
     * Student kullanicisi "Home" butonunun gorunur ve aktif olduğunu doğrular
     * Student kullanicisi "Courses" butonunun gorunur ve aktif olduğunu doğrular

@@ -1,5 +1,5 @@
 @Student
-Feature: Bir kullanici olarak siteye kaydoldugum email ve password bilgilerimle login olabilmek istiyorum.
+Feature: Bir kullanici olarak siteye kaydoldugum email ve password bilgilerimle login olabilmek istiyorum
 
   @ST005LoginTestTC01
   Scenario: Login Page sayfasinda LoginForm elementlerinin gorunur olmasini istiyorum

@@ -4,7 +4,7 @@ import {showCenterDot} from "../../pages/StudentPage";
 import {LoggerHelper} from "../../utils/LoggerHelper";
 
 test('ST007ScrollTestTC01- Store Products alaninin gorunurluk testi', async ({page}) => {
-    await page.goto('https://qa.instulearn.com/');
+    await page.goto('https://qa.instulearn.com/'); //
 
     // titleSection locate
     const titleSection = page.getByText('Store Products Explore');

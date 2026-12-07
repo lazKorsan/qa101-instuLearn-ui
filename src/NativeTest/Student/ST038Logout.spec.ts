@@ -3,7 +3,7 @@ import {StudentPage} from "../../pages/StudentPage";
 import {LoggerHelper} from "../../utils/LoggerHelper";
 
 test('ST038LogoutTC01 - Logout Butona tıklandıgında basarılı sekilde cıkıs yapılabilmelidr', async ({ page }) => {
-    await page.goto(process.env.BASE_URL!);
+    await page.goto(process.env.BASE_URL!); //
     await expect(page.getByRole('link', { name: 'site logo' })).toBeVisible();
 
     const studentPage=new StudentPage(page);

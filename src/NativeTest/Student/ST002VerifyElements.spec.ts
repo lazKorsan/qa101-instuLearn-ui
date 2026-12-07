@@ -3,7 +3,7 @@ import {StudentPage} from "../../pages/StudentPage";
 
 test('ST002VerifyElements TC01 - Ust bar elementleri gorunur ve aktif olmali', async ({page}) => {
 
-    const studentPage = new StudentPage(page);
+    const studentPage = new StudentPage(page); //
     await page.goto(process.env.BASE_URL!);
 
     const elementsToVerify = ['Categories', 'Home', 'Courses', 'Instructors', 'Store', 'Blog'];

@@ -1,5 +1,5 @@
 @Student
-Feature: Kayitli bir kullanici olarak şifremi unuttugumda işlem yapabilecegim bir sayfa istiyorum
+Feature: Kayitli bir kullanici olarak şifremi unuttugumda işlem yapabilecegim bir sayfa istiyorum.
 
   @ST017ForgotPasswordTC01
   Scenario: Forgot your Password elementleri gorunurluk testi

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('ST001Title TC01', async ({ page }) => {
-    const url = process.env.BASE_URL!;
+    const url = process.env.BASE_URL!; //
     const expectedTitle = 'Home | InstuLearn';
 
     await page.goto(url);

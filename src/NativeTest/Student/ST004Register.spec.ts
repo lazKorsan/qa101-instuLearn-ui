@@ -4,7 +4,7 @@ import {ReusableMethods} from "../../utils/ReusableMethods";
 import {AccountStorageHelper} from "../../utils/AccountStorageHelper";
 
 test('ST004RegisterTC01- Register Form Elementlerinin gorunurluk testi', async ({page}) => {
-    await page.goto(process.env.BASE_URL!);
+    await page.goto(process.env.BASE_URL!); //
 
     await page.getByRole('link', {name: 'Register'}).click();
     await expect(page.getByRole('img', {name: 'Login'})).toBeVisible();

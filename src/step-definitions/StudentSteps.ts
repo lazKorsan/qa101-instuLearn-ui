@@ -7,7 +7,7 @@ import {ReusableMethods} from "../utils/ReusableMethods";
 
 Given(/^Student kullanicisi "([^"]*)" sayfasina gider$/, async function (baseUrlKey: string) {
 
-    const targetUrl = process.env[baseUrlKey];
+    const targetUrl = process.env[baseUrlKey]; //
 
     if (!targetUrl) {
         throw new Error(`.env dosyasinda "${baseUrlKey}" anahtari bulunamadi!`);

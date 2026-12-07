@@ -5,7 +5,7 @@ import {LoggerHelper} from "../../utils/LoggerHelper";
 test('ST004LoginTestTC01- Login Page Elementleri gorunurluk testi', async ({page}) => {
 
     LoggerHelper.logInfo('Student kullanicisi login sayfasina gider');
-    await page.goto(process.env.BASE_URL!);
+    await page.goto(process.env.BASE_URL!); //
 
     LoggerHelper.logInfo('Student kullanicisi site logo elementinin gorunurlugu dogrular');
     await expect(page.getByRole('link', {name: 'site logo'})).toBeVisible();

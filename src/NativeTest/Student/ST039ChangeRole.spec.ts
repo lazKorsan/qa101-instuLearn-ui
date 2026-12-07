@@ -6,7 +6,7 @@ import {join} from "node:path";
 import path from "path";
 
 test('ST039ChangeRoleTC01 - Role Degisikligi Testi ', async ({page}) => {
-    await page.goto('https://qa.instulearn.com/');
+    await page.goto('https://qa.instulearn.com/'); //
 
     const studentPage = new StudentPage(page);
 
