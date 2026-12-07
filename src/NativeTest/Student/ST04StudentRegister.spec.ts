@@ -1,0 +1,46 @@
+import {test, expect} from '@playwright/test';
+import {StudentPage} from "../../pages/StudentPage";
+import {LoggerHelper} from "../../utils/LoggerHelper";
+import {AccountStorageHelper} from "../../utils/AccountStorageHelper";
+
+
+test('Dashboard Elementleri Gorunurluk Testi', async ({page}) => {
+
+    const url = process.env.BASE_URL!;
+    await page.goto(url);
+
+    const role = 'student';
+    const name = process.env.NAME!;
+    const password = process.env.PASSWORD!;
+
+    const mailID = Math.floor(Math.random() * 999999 - 111111) + 111111;
+    LoggerHelper.logInfo(`mailID--> "${mailID}"` )
+    const mail = `${name}.${role}.${mailID}@instuLearn.com`;
+
+    await page.getByRole('link', {name: 'Register'}).click();
+
+    await page.getByRole('textbox', {name: 'Email :'}).fill(mail);
+    await page.locator('input[name="full_name"]').click();
+
+    await page.locator('input[name="full_name"]').fill(name);
+
+    await page.getByRole('textbox', {name: 'Password:', exact: true}).fill(password);
+
+    await page.getByRole('textbox', {name: 'Retype Password:'}).fill(password);
+
+    await page.getByRole('textbox', {name: 'Retype Password:'}).fill(password);
+   // await page.getByText('I agree with terms & rules').click({force: true});
+     await page.getByRole('checkbox', { name: 'I agree with terms & rules' }).check({force: true});
+    await page.getByRole('button', {name: 'Signup'}).click();
+
+    AccountStorageHelper.saveAccount(
+        role,
+        name,
+        mail,
+        password,
+    )
+
+    await page.pause();
+
+
+});
