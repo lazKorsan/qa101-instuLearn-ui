@@ -19,6 +19,9 @@ export class QuizPage extends BasePage {
             'cart': page.locator('#navbarShopingCart').filter({ visible: true }),
             'notifications': page.locator('#navbarNotification').filter({ visible: true }),
             'top search box': page.getByRole('textbox', { name: 'Search', exact: true }),
+            'start learning': page.getByRole('link', { name: 'Start learning', exact: true }),
+            'login': page.getByRole('link', { name: 'Login', exact: true }),
+            'register': page.getByRole('link', { name: 'Register', exact: true }),
         };
     }
 
@@ -50,6 +53,16 @@ export class QuizPage extends BasePage {
         }
     }
 
+    // Genel: verilen her linke ana sayfadan tiklar ve dogru adrese gittigini dogrular
+    async qzVerifyLinksNavigation(baseUrl: string, navigationMap: Record<string, RegExp>): Promise<void> {
+        for (const [name, expectedUrl] of Object.entries(navigationMap)) {
+            await this.page.goto(baseUrl);
+            await this.getElementByName(name).click();
+            await expect(this.page).toHaveURL(expectedUrl);
+            LoggerHelper.logInfo(`Quiz kullanicisi "${name}" linkine tiklayinca ilgili sayfaya yonlendirildigini dogrular`);
+        }
+    }
+
     // US002 - Ust bardaki linkler ve logo gorunur olmali
     async qzVerifyTopBarLinksVisible(): Promise<void> {
         await this.qzVerifyElementsVisible(['home', 'courses', 'instructors', 'store', 'blog', 'site logo']);
@@ -57,19 +70,12 @@ export class QuizPage extends BasePage {
 
     // US002 - Ust bar linkleri ilgili sayfalara yonlendirmeli, logo ana sayfaya donmeli
     async qzVerifyTopBarNavigation(baseUrl: string): Promise<void> {
-        const navigationMap: Record<string, RegExp> = {
+        await this.qzVerifyLinksNavigation(baseUrl, {
             'courses': /\/classes/,
             'instructors': /\/instructors/,
             'store': /\/products/,
             'blog': /\/blog/,
-        };
-
-        for (const [name, expectedUrl] of Object.entries(navigationMap)) {
-            await this.page.goto(baseUrl);
-            await this.getElementByName(name).click();
-            await expect(this.page).toHaveURL(expectedUrl);
-            LoggerHelper.logInfo(`Quiz kullanicisi "${name}" linkine tiklayinca ilgili sayfaya yonlendirildigini dogrular`);
-        }
+        });
 
         // Logo: herhangi bir sayfadan ana sayfaya donmeli
         await this.getElementByName('site logo').click();
