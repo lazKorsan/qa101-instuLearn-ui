@@ -22,6 +22,9 @@ export class QuizPage extends BasePage {
             'start learning': page.getByRole('link', { name: 'Start learning', exact: true }),
             'login': page.getByRole('link', { name: 'Login', exact: true }),
             'register': page.getByRole('link', { name: 'Register', exact: true }),
+            'body heading': page.getByRole('heading', { name: 'Transform Your Future with InstuLearn' }),
+            'body search box': page.getByRole('textbox', { name: 'Search courses and' }),
+            'body search button': page.getByRole('button', { name: 'Search', exact: true }),
         };
     }
 
@@ -50,6 +53,14 @@ export class QuizPage extends BasePage {
         for (const name of elementNames) {
             await expect(this.getElementByName(name)).toBeDisabled();
             LoggerHelper.logInfo(`Quiz kullanicisi "${name}" elementinin pasif (disabled) oldugunu dogrular`);
+        }
+    }
+
+    // Genel: verilen isimlerdeki elementlerin aktif (enabled) oldugunu dogrular
+    async qzVerifyElementsEnabled(elementNames: string[]): Promise<void> {
+        for (const name of elementNames) {
+            await expect(this.getElementByName(name)).toBeEnabled();
+            LoggerHelper.logInfo(`Quiz kullanicisi "${name}" elementinin aktif (enabled) oldugunu dogrular`);
         }
     }
 
