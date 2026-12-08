@@ -355,16 +355,16 @@ Given(/^Student kullanicisi ogrenci hesabini instructor hesabina yukseltir$/, as
     await studentPage.stBecomeInstructorTest();
 
 });
-Given(/^Student kullanicisi role degisikligini "([^"]*)" butonu ve "([^"]*)" page uzantısı ile dogrular$/,async function (buttonName:string, expectedUrl:string) {
+Given(/^Student kullanicisi role degisikligini "([^"]*)" butonu ve "([^"]*)" page uzantısı ile dogrular$/, async function (buttonName: string, expectedUrl: string) {
 
-    const page=this.page;
-    const methods=new ReusableMethods(this.page);
+    const page = this.page;
+    const methods = new ReusableMethods(this.page);
     await methods.verifyUrl(expectedUrl);
     LoggerHelper.logInfo('Student kullanicisi "login" sayfasinda oldugunu dogrular');
 
     await page.waitForTimeout(12000);
 
-    const createNewCourseButton= await page.getByRole('link', {name: 'Create a new course'});
+    const createNewCourseButton = await page.getByRole('link', {name: 'Create a new course'});
     await createNewCourseButton.first().waitFor();
 
     await expect(page.getByRole('link', {name: 'Create a new course'})).toBeVisible();
@@ -375,6 +375,30 @@ Given(/^Student kullanicisi "([^"]*)" course satin alir ve course satin alindigi
 
     const studentPage = new StudentPage(this.page);
 
-    await studentPage.stPurchasePythonCourse(courseName);
+    await studentPage.stPurchasePythonCourse(courseName, this.createdMail);
 
 });
+Given(/^Student kullanicisi Store sayfasi "([^"]*)" ve "([^"]*)" ve "([^"]*)" ve "([^"]*)" elementlerinin gorunurlugunu dogrular$/,
+    async function (elementName1: string, elementName2: string, elementName3: string, elementName4: string) {
+
+        const studentPage = new StudentPage(this.page);
+
+        await studentPage.stStoreVisibleTest(elementName1, elementName2, elementName3, elementName4);
+
+
+    });
+Given(/^Student kullanicisi store sayfasinda "([^"]*)" elemanlarinin islevlerini dogrular$/,
+    async function (filterItems: string) {
+
+        const itemName = filterItems.toLowerCase();
+        // const formattedParam = filterItems.trim().toLowerCase().replace(/\s+/g, '_'); // daha genis 'Free' -> 'free' | 'Free Shipping' -> 'free_shipping'
+        const urlParam = new RegExp(`${itemName}=on`);
+
+        const studentPage = new StudentPage(this.page);
+        await studentPage.stStorePageFilterItemTest(
+            filterItems,
+            urlParam
+        );
+
+
+    });

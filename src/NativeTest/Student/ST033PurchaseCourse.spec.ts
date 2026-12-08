@@ -1,9 +1,9 @@
 import {test, expect} from '@playwright/test';
-import {LoggerHelper} from "../../utils/LoggerHelper";
+
 import {StudentPage} from "../../pages/StudentPage";
 
 
-test('Dashboard Elementleri Gorunurluk Testi', async ({page}) => {
+test('ST033PurchaseCourseTC01- Course Satin alma islemleri', async ({page}) => {
     test.setTimeout(60000);
 
     const url = process.env.BASE_URL!;
