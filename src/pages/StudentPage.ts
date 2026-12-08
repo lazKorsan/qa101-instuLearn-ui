@@ -70,13 +70,78 @@ export class StudentPage extends BasePage {
         return locator;
     };
 
-    async stPurchasePythonCourse(courseName: string) {
+    async stStorePageFilterItemTest(itemName:string, urlParam: RegExp){
 
         const page=this.page;
 
+        await page.getByRole('link', { name: 'Store' }).click();
+
+        const badge = page.locator('.course-count-badge');
+
+        // 1. Filtreleme öncesi ilk ürün sayısını al
+        await expect(badge).toBeVisible();
+        await expect(badge).toHaveText(/^\d+\s+Products$/);
+
+        const initialCount = Number((await badge.innerText()).match(/\d+/)?.[0]);
+        LoggerHelper.logInfo(`[${itemName}] Filtreleme Öncesi Ürün Sayısı: ${initialCount}`);
+
+        // 2. Filtre checkbox'ını dinamik seç
+        // Not: Eğer input gizliyse getByLabel(item.elementName, { exact: true }).check() veya click() daha stabildir
+        const filterCheckbox = page.getByText(itemName, { exact: true });
+
+        await expect(filterCheckbox).toBeVisible();
+        await filterCheckbox.check({ force: true });
+
+        // NOT: Eğer Store sayfasında checkbox seçince sayfa hemen yenilenmiyorsa aşağıdaki satırı aktif et:
+        // await page.getByRole('button', { name: 'Filter' }).click();
+
+        // Sayfanın ilgili filtrelenmiş URL'ye geçmesini ve badge'in güncellenmesini bekle
+        await expect(page).toHaveURL(urlParam);
+        await expect(badge).toHaveText(/^\d+\s+Products$/);
+
+        // 3. Filtreleme sonrası ürün sayısını al
+        const filteredCount = Number((await badge.innerText()).match(/\d+/)?.[0]);
+        LoggerHelper.logInfo(`[${itemName}] Filtrelenmiş Ürün Sayısı: ${filteredCount}`);
+
+        // 4. Doğrulama ve Loglama
+        if (filteredCount < initialCount) {
+            LoggerHelper.logInfo(`"${itemName}" Filtreleme işlemi başarılı (${initialCount} -> ${filteredCount})`);
+        } else {
+            LoggerHelper.logError(`"${itemName}" Filtreleme işlemi başarısız! İlk sayı: ${initialCount}, Son sayı: ${filteredCount}`);
+        }
+
+        expect(filteredCount).toBeLessThan(initialCount);
+
+    }
+
+    async stStoreVisibleTest(element1: string, element2: string, element3: string, element4: string) {
+
+        const page = this.page;
+
+        await expect(page).toHaveURL(/panel/);
+        LoggerHelper.logInfo('Student kullanicisi "panel" sayfasinda oldugunu dogrular');
+
+        await page.getByRole('link', {name: 'Home'}).click();
+        await expect(page.getByRole('link', {name: 'Store'})).toBeVisible(); // 1
+        LoggerHelper.logInfo(`Student kullanicisi "${element1}" butonunun gorunur oldugunu dogrular `);// 2
+        await page.getByRole('link', {name: 'Store'}).click();
+        await expect(page.getByRole('heading', {name: 'Products'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element2}" yazi elementinin gorunur olddugunu dogrular `); // 3
+        await expect(page.getByRole('textbox', {name: 'Search in store'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanisi "${element3}" arama kutusunun gorurnur oldugunu dogrular `); // 4
+        await expect(page.getByRole('button', {name: 'Search'})).toBeVisible();
+        LoggerHelper.logInfo(`Student kullanicisi "${element4}" butonun gorunur oldugunu dogrular`);
+
+
+    }
+
+    async stPurchasePythonCourse(courseName: string, email: string) {
+
+        const page = this.page;
+
         // backend den donen yanitin gelmesini bekle
         await page.waitForTimeout(3000);
-        const cartNumber = '4242 4242 4242 42422';
+        const cartNumber = '4242 4242 4242 4242';
         const expirationDate = '12/35';
         const cvcNumber = '321';
 
@@ -121,7 +186,7 @@ export class StudentPage extends BasePage {
 
         // student kullanicisi "python" course satin alir
         // emailBox
-        await page.getByRole('textbox', {name: 'Email'}).fill(process.env.MAIL!);
+        await page.getByRole('textbox', {name: 'Email'}).fill(email);
         // cartNumber
         await page.getByRole('textbox', {name: 'Card number'}).fill(cartNumber); // todo ???
 

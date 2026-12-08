@@ -18,7 +18,6 @@ test('QZ002TopBar TC02', async ({ page }) => {
     await quizPage.qzVerifyTopBarNavigation(process.env.BASE_URL!);
 });
 
-
 test('QZ002TopBar TC03', async ({ page }) => {
     const quizPage = new QuizPage(page);
 
@@ -38,4 +37,20 @@ test('QZ002TopBar TC04', async ({ page }) => {
 
     // US002 - Search text box gorunur olmali ve arama yapilabilmeli
     await quizPage.qzSearchFromTopBar('Math');
+});
+
+test('QZ002TopBar TC05', async ({ page }) => {
+    const quizPage = new QuizPage(page);
+
+    await page.goto(process.env.BASE_URL!);
+
+    // US002 - Start learning, Login, Register gorunur olmali
+    await quizPage.qzVerifyElementsVisible(['start learning', 'login', 'register']);
+
+    // US002 - Tiklaninca ilgili sayfalara yonlendirmeli
+    await quizPage.qzVerifyLinksNavigation(process.env.BASE_URL!, {
+        'start learning': /\/login/,
+        'login': /\/login/,
+        'register': /\/register/,
+    });
 });
