@@ -1,0 +1,91 @@
+import { BasePage } from "./BasePage";
+import { expect, Locator, Page } from "@playwright/test";
+import { LoggerHelper } from "../utils/LoggerHelper";
+
+export class QuizPage extends BasePage {
+    private elementMap: Record<string, Locator>;
+
+    constructor(page: Page) {
+        super(page);
+
+        // Quiz kullanicisinin tum locator'lari tek yerde
+        this.elementMap = {
+            'home': page.getByRole('link', { name: 'Home', exact: true }),
+            'courses': page.getByRole('link', { name: 'Courses', exact: true }),
+            'instructors': page.getByRole('link', { name: 'Instructors', exact: true }),
+            'store': page.getByRole('link', { name: 'Store', exact: true }),
+            'blog': page.getByRole('link', { name: 'Blog', exact: true }),
+            'site logo': page.getByRole('link', { name: 'site logo' }),
+            'cart': page.locator('#navbarShopingCart').filter({ visible: true }),
+            'notifications': page.locator('#navbarNotification').filter({ visible: true }),
+            'top search box': page.getByRole('textbox', { name: 'Search', exact: true }),
+        };
+    }
+
+    getElementByName(elementName: string): Locator {
+        const key = elementName.trim().toLowerCase();
+        const locator = this.elementMap[key];
+        if (!locator) {
+            throw new Error(
+                `[HATA] '${elementName}' QuizPage icinde bulunamadi! ` +
+                `Gecerli degerler: ${Object.keys(this.elementMap).join(', ')}`
+            );
+        }
+        return locator;
+    }
+
+    // Genel: verilen isimlerdeki elementlerin gorunur oldugunu dogrular
+    async qzVerifyElementsVisible(elementNames: string[]): Promise<void> {
+        for (const name of elementNames) {
+            await expect(this.getElementByName(name)).toBeVisible();
+            LoggerHelper.logInfo(`Quiz kullanicisi "${name}" elementinin gorunur oldugunu dogrular`);
+        }
+    }
+
+    // Genel: verilen isimlerdeki elementlerin pasif (disabled) oldugunu dogrular
+    async qzVerifyElementsDisabled(elementNames: string[]): Promise<void> {
+        for (const name of elementNames) {
+            await expect(this.getElementByName(name)).toBeDisabled();
+            LoggerHelper.logInfo(`Quiz kullanicisi "${name}" elementinin pasif (disabled) oldugunu dogrular`);
+        }
+    }
+
+    // US002 - Ust bardaki linkler ve logo gorunur olmali
+    async qzVerifyTopBarLinksVisible(): Promise<void> {
+        await this.qzVerifyElementsVisible(['home', 'courses', 'instructors', 'store', 'blog', 'site logo']);
+    }
+
+    // US002 - Ust bar linkleri ilgili sayfalara yonlendirmeli, logo ana sayfaya donmeli
+    async qzVerifyTopBarNavigation(baseUrl: string): Promise<void> {
+        const navigationMap: Record<string, RegExp> = {
+            'courses': /\/classes/,
+            'instructors': /\/instructors/,
+            'store': /\/products/,
+            'blog': /\/blog/,
+        };
+
+        for (const [name, expectedUrl] of Object.entries(navigationMap)) {
+            await this.page.goto(baseUrl);
+            await this.getElementByName(name).click();
+            await expect(this.page).toHaveURL(expectedUrl);
+            LoggerHelper.logInfo(`Quiz kullanicisi "${name}" linkine tiklayinca ilgili sayfaya yonlendirildigini dogrular`);
+        }
+
+        // Logo: herhangi bir sayfadan ana sayfaya donmeli
+        await this.getElementByName('site logo').click();
+        await expect(this.page).toHaveURL(baseUrl);
+        LoggerHelper.logInfo('Quiz kullanicisi logoya tiklayinca ana sayfaya dondugunu dogrular');
+    }
+
+    // US002 - Ust bardaki arama kutusu gorunur olmali ve arama yapilabilmeli
+    async qzSearchFromTopBar(searchTerm: string): Promise<void> {
+        const searchBox = this.getElementByName('top search box');
+
+        await expect(searchBox).toBeVisible();
+        await searchBox.fill(searchTerm);
+        await searchBox.press('Enter');
+
+        await expect(this.page.getByRole('heading', { name: `Results found for "${searchTerm}"` })).toBeVisible();
+        LoggerHelper.logInfo(`Quiz kullanicisi ust bardan "${searchTerm}" aramasi yapar ve sonuc basligini gorur`);
+    }
+}

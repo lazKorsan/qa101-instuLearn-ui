@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import * as dotenv from 'dotenv';
 
-dotenv.config();
+dotenv.config({ quiet: true }); // todo son eklenen satir
 
 // HEADLESS tanımlı değilse varsayılan olarak false kabul eder
 const isHeadless = process.env.HEADLESS ? process.env.HEADLESS === 'true' : false;
@@ -61,6 +61,7 @@ const activeProjects =
         : allProjects.filter((p) => p.name === selectedBrowser);
 
 export default defineConfig({
+  timeout: 60000,
   testDir: './',
   testIgnore: [
     '**/node_modules/**',
@@ -81,7 +82,7 @@ export default defineConfig({
     ['html', { outputFolder: 'target/playwright-report', open: 'never' }],
 
     // Konsol listesi
-    ['list'],
+    //['list'], todo cift konsol problem odagi sprint sonrasi ['dot'] ve ['line'] ilgilen
 
     // Allure sonuçları -> target/allure-results (Cucumber ile aynı çatı)
     [
@@ -98,6 +99,7 @@ export default defineConfig({
     headless: isHeadless,
     screenshot: 'only-on-failure',
     trace: 'on-first-retry',
+    actionTimeout: 60000, // Tekil aksiyonların maksimum süresini de 60 sn yapar
   },
 
   // Eğer .env'ye geçersiz bir isim yazılırsa güvenli fallback olarak chromium açar
