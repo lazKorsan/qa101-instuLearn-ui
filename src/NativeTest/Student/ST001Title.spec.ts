@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import {stUrlLog} from "../../pages/StudentPage";
 
 test('ST001Title TC01', async ({ page }) => {
     const url = process.env.BASE_URL!; //
@@ -13,4 +14,5 @@ test('ST001Title TC01', async ({ page }) => {
     // Siteye girerken title'ın ' Home | InstuLearn ' olduğundan emin olunmalıdır.
     await expect(page).toHaveTitle(expectedTitle);
     console.log(`Student kullanicisi title degerinin "${expectedTitle}" oldugunu dogrular`);
+
 });

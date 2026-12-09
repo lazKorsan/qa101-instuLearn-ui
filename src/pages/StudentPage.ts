@@ -122,15 +122,19 @@ export class StudentPage extends BasePage {
         LoggerHelper.logInfo('Student kullanicisi "panel" sayfasinda oldugunu dogrular');
 
         await page.getByRole('link', {name: 'Home'}).click();
+
         await expect(page.getByRole('link', {name: 'Store'})).toBeVisible(); // 1
-        LoggerHelper.logInfo(`Student kullanicisi "${element1}" butonunun gorunur oldugunu dogrular `);// 2
+        stButtonLog(element1);// 2
         await page.getByRole('link', {name: 'Store'}).click();
+
         await expect(page.getByRole('heading', {name: 'Products'})).toBeVisible();
-        LoggerHelper.logInfo(`Student kullanicisi "${element2}" yazi elementinin gorunur olddugunu dogrular `); // 3
+        stTextLog(element2);
+
         await expect(page.getByRole('textbox', {name: 'Search in store'})).toBeVisible();
-        LoggerHelper.logInfo(`Student kullanisi "${element3}" arama kutusunun gorurnur oldugunu dogrular `); // 4
+        stBoxLog(element3); // 4
         await expect(page.getByRole('button', {name: 'Search'})).toBeVisible();
-        LoggerHelper.logInfo(`Student kullanicisi "${element4}" butonun gorunur oldugunu dogrular`);
+        stButtonLog(element4);
+
 
 
     }
@@ -622,4 +626,25 @@ export async function showCenterDot(locator: Locator, durationMs = 20): Promise<
         document.body.appendChild(dot);
         setTimeout(() => dot.remove(), duration);
     }, durationMs);
+}
+
+export async function stButtonLog(buttonName: string) {
+
+    LoggerHelper.logInfo(`Student kullanicisi "${buttonName}" butonun gorunurlugunu dogrular `);
+
+}
+
+export async function stBoxLog(boxName: string) {
+
+    LoggerHelper.logInfo(`Student kullanicisi "${boxName}" yazma alaninin gorunur oldugunu dogrular `);
+
+}
+export async function stTextLog(TextName: string) {
+
+    LoggerHelper.logInfo(`Student kullanicisi "${TextName}" yazi alaninin gorunur oldugunu dogrular `);
+}
+export async function stUrlLog(expectedUrl: string) {
+
+    LoggerHelper.logInfo('Student kullanicisi "" sayfasinda oldugunu dogrular ');
+
 }

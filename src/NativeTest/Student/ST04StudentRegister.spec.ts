@@ -19,6 +19,8 @@ test('Dashboard Elementleri Gorunurluk Testi', async ({page}) => {
 
     await page.getByRole('link', {name: 'Register'}).click();
 
+    await page.pause();
+
     await page.getByRole('textbox', {name: 'Email :'}).fill(mail);
     await page.locator('input[name="full_name"]').click();
 

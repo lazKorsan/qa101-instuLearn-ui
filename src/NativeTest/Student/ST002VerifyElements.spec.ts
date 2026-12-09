@@ -64,6 +64,7 @@ test('ST002VerifyElements TC03 -Courses filtre checkboxlari gorunur ve aktif olm
         await expect(item.locator).toBeVisible();
         await expect(item.locator).toBeEnabled();
         console.log(`${item.name} checkbox'i gorunur ve aktif.`);
+
     }
 });
 
