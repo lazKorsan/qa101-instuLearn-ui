@@ -1,6 +1,6 @@
 import {expect, test} from "@playwright/test";
 import {LoggerHelper} from "../../utils/LoggerHelper";
-import {stBoxLog, stButtonLog, StudentPage, stUrlLog} from "../../pages/StudentPage";
+import {stBoxLog, stButtonLog, stTextLog, StudentPage, stUrlLog} from "../../pages/StudentPage";
 
 const mail = 'ahmet.student.954718@instuLearn.com';
 const password = 'Query.2026!';
@@ -160,6 +160,18 @@ test('ST045StudentChargeAmountTestTC02-', async ({page}) => {
     await expect(page).toHaveURL(/panel/);
     stUrlLog('panel');
 
+    const totalAmountContainer = await page.locator('//*[@class="mt-5 d-block font-30 text-secondary"]');
+    const totalAmount = await totalAmountContainer.innerText();
+    console.dir(totalAmount);
+
+    const cleanedAmount = totalAmount.replace(/[^0-9]/g, '');
+
+    const numericAmount = Number(cleanedAmount);
+
+    expect(numericAmount).toBe(2000);
+
+    LoggerHelper.logInfo(`Student kullanicisi yatırlan tutarın "${chargeAmount}" oldugunu dogrular`);
+
 
 });
 
@@ -190,6 +202,29 @@ test('ST045StudentChargeAmountTestTC03-', async ({page}) => {
         cvc,
         holderName,
     );
+
+    await expect(page.getByRole('heading', {name: 'Congratulations!'})).toBeVisible();
+    stTextLog('Congratulations!');
+    await expect(page.getByRole('link', {name: 'My Panel'})).toBeVisible();
+    stButtonLog('My Panel');
+    await page.getByRole('link', {name: 'My Panel'}).click();
+
+    await expect(page).toHaveURL(/panel/);
+    stUrlLog('panel');
+
+    const totalAmountContainer = await page.locator('//*[@class="mt-5 d-block font-30 text-secondary"]');
+    const totalAmount = await totalAmountContainer.innerText();
+    console.dir(totalAmount);
+
+    const cleanedAmount = totalAmount.replace(/[^0-9]/g, '');
+
+    const numericAmount = Number(cleanedAmount);
+
+    expect(numericAmount).toBe(2000);
+
+    LoggerHelper.logInfo(`Student kullanicisi yatırlan tutarın "${chargeAmount}" oldugunu dogrular`);
+
+
 
 
 });
