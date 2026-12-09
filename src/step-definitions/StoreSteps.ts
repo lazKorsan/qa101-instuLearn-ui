@@ -200,3 +200,171 @@ Given(/^The visitor creates an account using "([^"]*)" and the invalid password 
     const storePage = new StorePage(this.page);
     await storePage.stNegativeRegisterPassword(name, password);
 });
+
+
+Given(/^The visitor logs in to the website using the "([^"]*)" and "([^"]*)" values$/, async function (mailKey: string, passwordKey: string) {
+
+
+    const mail = process.env[mailKey]!;
+    const password = process.env[passwordKey]!;
+    const studentPage = new StudentPage(this.page);
+
+    await studentPage.stLoginWithMethod(mail, password);
+
+});
+
+Given(/^The visitor verifies that the current page URL contains "([^"]*)"$/, async function (expectedUrlPart: string) {
+
+    const expectedFullUrl = expectedUrlPart === '/'
+        ? `${this.url}/`
+        : new RegExp(`${expectedUrlPart}$`);
+
+    await expect(this.page).toHaveURL(expectedFullUrl);
+
+    console.log(`The visitor verified that the current page URL contains "${expectedUrlPart}".`);
+
+});
+
+Given(/^The visitor attempts to log in to the website using the invalid email "([^"]*)" and the "([^"]*)" value$/,async function (mail: string, passwordKey: string) {
+
+
+    const password = process.env[passwordKey]!;
+    const storePage = new StorePage(this.page);
+
+    await storePage.stNegativeLoginTest(mail, password);
+});
+
+Given(/^The visitor verifies that login was unsuccessful by checking the visibility of the "([^"]*)" text element$/,async function (elementName: string) {
+
+    const page = this.page;
+    await expect(page.getByText(elementName)).toBeVisible();
+
+    LoggerHelper.logInfo(`The visitor verifies that login was unsuccessful by checking the visibility of the "${elementName}" text element.`);
+
+});
+Given(/^The visitor attempts to log in to the website using the "([^"]*)" and the invalid password "([^"]*)" values$/,async function (mailKey: string, password: string) {
+
+
+    const mail = process.env[mailKey]!;
+    const storePage = new StorePage(this.page);
+    await storePage.stNegativeLoginTest(mail, password);
+
+});
+
+
+Given(/^The visitor finds the "([^"]*)" text element and verifies that it is visible$/, async function (elementName: string) {
+
+
+    const page = this.page;
+    const titleSection = page.getByText(elementName);
+    await expect(titleSection).toBeVisible();
+    await titleSection.scrollIntoViewIfNeeded();
+    await titleSection.highlight();
+
+    LoggerHelper.logInfo(`The visitor verifies that the "${elementName}" text element is visible.`);
+});
+
+
+Given(/^The visitor prints the product details to the console$/, async function () {
+
+
+    const page = this.page;
+
+    const products = page.locator('figcaption.product-card-body');
+    await products.first().waitFor({state: 'visible'});
+
+    const count = await products.count();
+
+    for (let i = 0; i < count; i++) {
+        const productFeatures = await products.nth(i).innerText();
+        console.log(`--- ${i + 1}. Product Features ---\n${productFeatures}`);
+    }
+
+});
+
+Given(/^The visitor verifies the visibility of the "([^"]*)", "([^"]*)", "([^"]*)", and "([^"]*)" elements in the body section$/,
+    async function (elementName1: string, elementName2: string, elementName3: string, elementName4: string) {
+
+    const storePage = new StorePage(this.page);
+    await storePage.stBodyBecomeInstructorVisibleTest(elementName1, elementName2, elementName3, elementName4);
+
+});
+
+Given(/^The visitor finds and clicks the "([^"]*)" button and verifies that the current page URL contains "([^"]*)"$/, async function (elementName:string, expectedUrl: string) {
+    const storePage = new StorePage(this.page);
+    await storePage.stBodyBecomeInstructorNavigateTest(elementName, expectedUrl);
+
+});
+Given(/^The visitor verifies the visibility of the "([^"]*)", "([^"]*)", "([^"]*)", "([^"]*)", and "([^"]*)" elements$/,
+    async function (element1: string, element2: string, element3: string, element4: string, element5: string) {
+    const studentPage = new StudentPage(this.page);
+    await studentPage.forgotPasswordVisibleTest(element1, element2, element3, element4, element5);
+
+});
+Given(/^The visitor verifies that they are redirected from the "([^"]*)" page to the "([^"]*)" page$/,async function (initialPage: string, destinationPage: string) {
+
+
+    const storePage = new StorePage(this.page);
+
+    await storePage.forgotPasswordNavigateTest();
+
+    LoggerHelper.logInfo(`The visitor verifies that they are redirected from the "${initialPage}" page to the "${destinationPage}" page.`);
+});
+
+Given(/^The visitor creates an Instructor account using the "([^"]*)" and "([^"]*)" values$/,async function (nameKey: string, passwordKey: string) {
+
+    const name = process.env[nameKey]!;
+    const password = process.env[passwordKey]!;
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stInstructorRegisterMethod(
+        name,
+        password,
+    );
+
+});
+
+Given(/^The visitor verifies the visibility of the "([^"]*)", "([^"]*)", "([^"]*)", "([^"]*)", and "([^"]*)" elements on the Profile page$/,
+    async function (elementName1: string, elementName2: string, elementName3: string, elementName4: string, elementName5: string) {
+    const storePage = new StorePage(this.page);
+    await storePage.stProfilePageVerifyElements(
+        elementName1,
+        elementName2,
+        elementName3,
+        elementName4,
+        elementName5,
+    );
+
+});
+
+Given(/^The visitor clicks the "([^"]*)" button and verifies that they are on the "([^"]*)" page$/,
+    async function (elementName: string, expectedUrlPart: string) {
+
+        const storePage = new StorePage(this.page);
+        const element = storePage.getElementByName(elementName);
+        await element.click();
+        console.dir(`The visitor clicks the "${elementName}" button`);
+
+        const expectedFullUrl = expectedUrlPart === '/'
+            ? `${this.url}/`
+            : new RegExp(`${expectedUrlPart}$`);
+
+        await expect(this.page).toHaveURL(expectedFullUrl);
+        console.dir(`The visitor clicks the "${elementName}" button and verifies that they are on the "${expectedUrlPart}" page.`);
+
+});
+
+Given(/^The visitor clicks the "([^"]*)" button on the Dashboard page and verifies that they have logged out by checking the visibility of the "([^"]*)" button$/,
+    async function (elementName1: string, elementName2 :string) {
+    const storePage = new StorePage(this.page);
+    await storePage.stdDashboardLogout(elementName1, elementName2);
+
+
+});
+Given(/^The visitor clicks the "([^"]*)" button on the Home page and verifies that they have logged out by checking the visibility of the "([^"]*)" button$/,
+    async function (elementName1: string, elementName2 :string) {
+    const storePage = new StorePage(this.page);
+    await storePage.stHomePageLogout(elementName1, elementName2);
+});
+
+
