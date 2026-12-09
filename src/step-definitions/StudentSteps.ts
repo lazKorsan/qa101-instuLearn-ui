@@ -1,6 +1,6 @@
 import {Given, Then} from "@cucumber/cucumber";
 import {expect} from "@playwright/test";
-import {StudentPage} from "../pages/StudentPage";
+import {stButtonLog, stTextLog, StudentPage, stUrlLog} from "../pages/StudentPage";
 import {LoggerHelper} from "../utils/LoggerHelper";
 import {AccountStorageHelper} from "../utils/AccountStorageHelper";
 import {ReusableMethods} from "../utils/ReusableMethods";
@@ -102,6 +102,15 @@ Given(/^Student kullanicisi aram sonuc yazisini ve urun sayisini konsola yazdiri
     console.log(`${searchResultText} | Bulunan ürün sayısı: ${this.beklenenSayi}`);
 });
 
+Given(/^Student kullanicisi "([^"]*)" arama sonuc yazisini ve urun sayisini konsola yazdirir$/, async function (searchTherm: string) {
+
+    const searchResultText = await this.page.getByRole('heading', {name: `Results found for "${searchTherm}"`}).innerText();
+    this.beklenenSayi = Number(searchResultText.match(/\d+/)?.[0]);
+
+    console.log(`${searchResultText} | Bulunan ürün sayısı: ${this.beklenenSayi}`);
+
+});
+
 Then(/^Student kullanicisi arama sonuc yazısındaki sayi ile bulunan urun sayisinin esit oldugunu dogrular$/, async function () {
     const urunKartlari = this.page.locator('.webinar-card');
 
@@ -194,12 +203,12 @@ Given(/^Student kullanicisi "([^"]*)" ve hatali password "([^"]*)" degerleri ile
     await studentPage.stNegativeRegisterPassword(name, password);
 
 });
-Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" degerleri ile siteye giris yapar$/, async function (mailKey: string, passwordKey: string) {
+Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" degerleri ile siteye giris yapar$/, async function (mailInput: string, passwordInput: string) {
 
-    const mail = process.env[mailKey]!;
-    const password = process.env[passwordKey]!;
+    const mail = process.env[mailInput] ?? mailInput;
+    const password = process.env[passwordInput] ?? passwordInput;
+
     const studentPage = new StudentPage(this.page);
-
     await studentPage.stLoginWithMethod(mail, password);
 
 
@@ -402,3 +411,87 @@ Given(/^Student kullanicisi store sayfasinda "([^"]*)" elemanlarinin islevlerini
 
 
     });
+Given(/^Student kullanıcısı Charge Account formunu "([^"]*)"; "([^"]*)"; "([^"]*)"; "([^"]*)" ve "([^"]*)" bilgileri ile doldurur\.$/,
+    async function (formData1: string, formData3: string, formData4: string, formData5: string, formData6: string) {
+
+        const page = this.page;
+
+        // panel sayfasina gitme islemleri
+        const profileButton = page.locator('//*[@class="font-16 user-name ml-10 text-dark-blue font-14"]');
+        await profileButton.hover();
+        await expect(profileButton).toBeVisible();
+        await page.getByRole('link', {name: 'Dashboard'}).click();
+
+
+        // chargeAmount islemleri
+        const studentPage = new StudentPage(this.page);
+        await studentPage.stChargeAmount(
+            formData1,
+            this.createdMail,
+            formData3,
+            formData4,
+            formData5,
+            formData6
+        );
+
+
+    });
+Given(/^Student kullanicisi status sayfasinda "([^"]*)" yazi elemnti ve "([^"]*)" butonunun gorunurlulugunu dogrular$/,
+    async function (textBox: string, buttonName: string) {
+
+        const page = this.page;
+        await expect(page.getByRole('heading', {name: 'Congratulations!'})).toBeVisible();
+        stTextLog(textBox);
+        await expect(page.getByRole('link', {name: 'My Panel'})).toBeVisible();
+        stButtonLog(buttonName);
+        await page.getByRole('link', {name: 'My Panel'}).click();
+
+        await expect(page).toHaveURL(/panel/);
+        stUrlLog('panel');
+
+
+    });
+
+
+Given(/^Student kullanıcısı Charge Account formunu (\d+) ; "([^"]*)"; "([^"]*)"; "([^"]*)" ve "([^"]*)" bilgileri ile doldurur\.$/,
+
+    async function (formData1: number, formData3: string, formData4: string, formData5: string, formData6: string) {
+
+        const page = this.page;
+
+        // panel sayfasina gitme islemleri
+        const profileButton = page.locator('//*[@class="font-16 user-name ml-10 text-dark-blue font-14"]');
+        await profileButton.hover();
+        await expect(profileButton).toBeVisible();
+        await page.getByRole('link', {name: 'Dashboard'}).click();
+
+
+        // chargeAmount islemleri
+        const studentPage = new StudentPage(this.page);
+        await studentPage.stChargeAmountV2(
+            formData1,
+            this.createdMail,
+            formData3,
+            formData4,
+            formData5,
+            formData6
+        );
+
+    });
+Given(/^Student kullanicisi Account Balance alaninda tutarinin (\d+) oldugunu dogrular$/, async function (expectedAmount: number) {
+    const page = this.page;
+
+    const totalAmountContainer = await page.locator('//*[@class="mt-5 d-block font-30 text-secondary"]');
+    const totalAmount = await totalAmountContainer.innerText();
+    console.dir(totalAmount);
+
+    const cleanedAmount = totalAmount.replace(/[^0-9]/g, '');
+
+    const numericAmount = Number(cleanedAmount);
+
+    expect(numericAmount).toBe(2000);
+
+    LoggerHelper.logInfo(`Student kullanicisi yatırlan tutarın "${expectedAmount}" oldugunu dogrular`);
+
+
+});

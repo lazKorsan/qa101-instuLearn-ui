@@ -1,10 +1,10 @@
 import {test, expect} from '@playwright/test';
-import {StudentPage} from "../../pages/StudentPage";
+
 import {LoggerHelper} from "../../utils/LoggerHelper";
 import {AccountStorageHelper} from "../../utils/AccountStorageHelper";
 
 
-test('Dashboard Elementleri Gorunurluk Testi', async ({page}) => {
+test('ST004StudentRegister Testi Yalin Gunluk Kullanım icin', async ({page}) => {
 
     const url = process.env.BASE_URL!;
     await page.goto(url);
@@ -19,7 +19,7 @@ test('Dashboard Elementleri Gorunurluk Testi', async ({page}) => {
 
     await page.getByRole('link', {name: 'Register'}).click();
 
-    await page.pause();
+
 
     await page.getByRole('textbox', {name: 'Email :'}).fill(mail);
     await page.locator('input[name="full_name"]').click();
@@ -35,6 +35,8 @@ test('Dashboard Elementleri Gorunurluk Testi', async ({page}) => {
      await page.getByRole('checkbox', { name: 'I agree with terms & rules' }).check({force: true});
     await page.getByRole('button', {name: 'Signup'}).click();
 
+
+
     AccountStorageHelper.saveAccount(
         role,
         name,
@@ -46,3 +48,30 @@ test('Dashboard Elementleri Gorunurluk Testi', async ({page}) => {
 
 
 });
+
+
+
+test('Dashboard Elementleri Gorunurluk Testi', async ({page}) => {
+
+    const url = process.env.BASE_URL!;
+    await page.goto(url);
+
+    await page.getByRole('link', { name: 'Login' }).click();
+    await expect(page.getByRole('link', { name: 'site logo' })).toBeVisible();
+
+    await page.getByRole('textbox', { name: 'Email:' }).fill('ahmet.student.954718@instuLearn.com');
+    await page.getByRole('textbox', { name: 'Password:' }).click();
+
+    await page.getByRole('textbox', { name: 'Password:' }).fill('Query.2026!');
+    await page.getByRole('button', { name: 'Login' }).click();
+
+
+
+    await page.pause();
+
+
+
+
+
+});
+

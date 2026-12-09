@@ -43,6 +43,14 @@ Feature: Site ziyaretcisi olarak genel yonledirme butonlarını gorebilmek sitiy
     * Student kullanicisi aram sonuc yazisini ve urun sayisini konsola yazdirir
     * Student kullanicisi arama sonuc yazısındaki sayi ile bulunan urun sayisinin esit oldugunu dogrular
 
+  @ST002VerifyElementsTC05v2
+  Scenario: Search Text Box goruntulenmeli ve arama yapilabilmeli.
+    * Student kullanicisi "BASE_URL" sayfasina gider
+    * Student kullanicisi searchBox kutusunda "Python" aramasi yapar
+    * Student kullanicisi "Python" arama sayfasinda oldugunu dogrular
+    * Student kullanicisi "Python" arama sonuc yazisini ve urun sayisini konsola yazdirir
+    * Student kullanicisi arama sonuc yazısındaki sayi ile bulunan urun sayisinin esit oldugunu dogrular
+
   @ST002VerifyElementsTC06
   Scenario: Start learning ikonu görünür olmalı ve tıklandıgında ilgili sayfaya yonlendirmeli
     * Student kullanicisi "BASE_URL" sayfasina gider

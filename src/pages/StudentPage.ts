@@ -1,5 +1,5 @@
 import {BasePage} from "./BasePage";
-import {expect, Locator, Page} from "@playwright/test";
+import {expect, Locator, Page, test} from "@playwright/test";
 import {LoggerHelper} from "../utils/LoggerHelper";
 import {AccountStorageHelper} from "../utils/AccountStorageHelper";
 import {ReusableMethods} from "../utils/ReusableMethods";
@@ -70,11 +70,109 @@ export class StudentPage extends BasePage {
         return locator;
     };
 
-    async stStorePageFilterItemTest(itemName:string, urlParam: RegExp){
-
+    async stChargeAmountV2(chargeAmount:number, mail: string , cardNumber:string, expireDate: string, cvc:string, holderName: string ) {
         const page=this.page;
 
-        await page.getByRole('link', { name: 'Store' }).click();
+        await expect(page.getByRole('button', {name: 'Financial'})).toBeVisible();
+        stButtonLog('Financial')
+        await page.getByRole('button', {name: 'Financial'}).click();
+        await expect(page.locator('#financialCollapse').getByRole('link', {name: 'Charge account'})).toBeVisible();
+        stButtonLog('Charge account');
+        await page.locator('#financialCollapse').getByRole('link', {name: 'Charge account'}).click();
+
+
+        await expect(page.locator('.rounded-sm > img').first()).toBeVisible();
+
+        await page.locator('label').filter({hasText: 'Pay with Stripe'}).check({force: true});
+
+        await expect(page.getByRole('spinbutton', {name: 'Only numbers...'})).toBeVisible();
+        stBoxLog('Only numbers...');
+        await page.getByRole('spinbutton', {name: 'Only numbers...'}).fill(String(chargeAmount));  // todo 1 miktar
+
+        await expect(page.getByRole('button', {name: 'Pay'})).toBeVisible();
+        stButtonLog('Pay');
+        await page.getByRole('button', {name: 'Pay'}).click();
+
+
+        await page.getByRole('textbox', {name: 'Email'}).fill(mail);  // todo 2 form mail
+
+        await page.getByRole('textbox', {name: 'Card number'}).fill(cardNumber); //todo 3 form cardNumber
+
+        await page.getByRole('textbox', {name: 'Expiration'}).fill(expireDate);//  todo 4 son kullanım
+
+        await page.getByRole('textbox', {name: 'Credit or debit card CVC/CVV'}).fill(cvc); // todo 5 cvc number
+
+        await page.getByRole('textbox', {name: 'Cardholder name'}).fill(holderName);  //todo 6 holderName
+
+        await page.getByTestId('hosted-payment-submit-button').click();
+
+        // donen yaniti bekle
+        await page.waitForURL(
+            '**/payments/status',
+            {timeout: 20000}
+        );
+
+
+
+
+    };
+
+
+    async stChargeAmount(chargeAmount:string, mail: string , cardNumber:string, expireDate: string, cvc:string, holderName: string ) {
+      const page=this.page;
+
+        await expect(page.getByRole('button', {name: 'Financial'})).toBeVisible();
+        stButtonLog('Financial')
+        await page.getByRole('button', {name: 'Financial'}).click();
+        await expect(page.locator('#financialCollapse').getByRole('link', {name: 'Charge account'})).toBeVisible();
+        stButtonLog('Charge account');
+        await page.locator('#financialCollapse').getByRole('link', {name: 'Charge account'}).click();
+
+
+        await expect(page.locator('.rounded-sm > img').first()).toBeVisible();
+
+        await page.locator('label').filter({hasText: 'Pay with Stripe'}).check({force: true});
+
+        await expect(page.getByRole('spinbutton', {name: 'Only numbers...'})).toBeVisible();
+        stBoxLog('Only numbers...');
+        await page.getByRole('spinbutton', {name: 'Only numbers...'}).fill(chargeAmount);  // todo 1 miktar
+
+        await expect(page.getByRole('button', {name: 'Pay'})).toBeVisible();
+        stButtonLog('Pay');
+        await page.getByRole('button', {name: 'Pay'}).click();
+
+
+        await page.getByRole('textbox', {name: 'Email'}).fill(mail);  // todo 2 form mail
+
+        await page.getByRole('textbox', {name: 'Card number'}).fill(cardNumber); //todo 3 form cardNumber
+
+        await page.getByRole('textbox', {name: 'Expiration'}).fill(expireDate);//  todo 4 son kullanım
+
+        await page.getByRole('textbox', {name: 'Credit or debit card CVC/CVV'}).fill(cvc); // todo 5 cvc number
+
+        await page.getByRole('textbox', {name: 'Cardholder name'}).fill(holderName);  //todo 6 holderName
+
+        await page.getByTestId('hosted-payment-submit-button').click();
+
+        // donen yaniti bekle
+        await page.waitForURL(
+            '**/payments/status',
+            {timeout: 20000}
+        );
+
+
+
+
+    };
+
+
+
+
+    async stStorePageFilterItemTest(itemName: string, urlParam: RegExp) {
+
+        const page = this.page;
+
+        await page.getByRole('link', {name: 'Store'}).click();
 
         const badge = page.locator('.course-count-badge');
 
@@ -87,10 +185,10 @@ export class StudentPage extends BasePage {
 
         // 2. Filtre checkbox'ını dinamik seç
         // Not: Eğer input gizliyse getByLabel(item.elementName, { exact: true }).check() veya click() daha stabildir
-        const filterCheckbox = page.getByText(itemName, { exact: true });
+        const filterCheckbox = page.getByText(itemName, {exact: true});
 
         await expect(filterCheckbox).toBeVisible();
-        await filterCheckbox.check({ force: true });
+        await filterCheckbox.check({force: true});
 
         // NOT: Eğer Store sayfasında checkbox seçince sayfa hemen yenilenmiyorsa aşağıdaki satırı aktif et:
         // await page.getByRole('button', { name: 'Filter' }).click();
@@ -134,7 +232,6 @@ export class StudentPage extends BasePage {
         stBoxLog(element3); // 4
         await expect(page.getByRole('button', {name: 'Search'})).toBeVisible();
         stButtonLog(element4);
-
 
 
     }
@@ -356,8 +453,11 @@ export class StudentPage extends BasePage {
     async stdDashboardLogout(element1: string, element2: string) {
 
         const page = this.page;
-        await page.getByRole('link', {name: 'Log out'}).click();
+
+        await expect(page.getByRole('link', {name: 'Log out'})).toBeVisible();
         LoggerHelper.logInfo(`Student kullanicisi "${element1}" elementin gorunurlugunu dogrular`);
+        await page.getByRole('link', {name: 'Log out'}).click();
+
 
         await expect(page.getByRole('link', {name: 'Start learning'})).toBeVisible();
         LoggerHelper.logInfo(`Student kullanicisi "${element2}" butonunun gorunurlugu ile cıkıs yapıldıgını dogrular`);
@@ -639,12 +739,14 @@ export async function stBoxLog(boxName: string) {
     LoggerHelper.logInfo(`Student kullanicisi "${boxName}" yazma alaninin gorunur oldugunu dogrular `);
 
 }
+
 export async function stTextLog(TextName: string) {
 
     LoggerHelper.logInfo(`Student kullanicisi "${TextName}" yazi alaninin gorunur oldugunu dogrular `);
 }
+
 export async function stUrlLog(expectedUrl: string) {
 
-    LoggerHelper.logInfo('Student kullanicisi "" sayfasinda oldugunu dogrular ');
+    LoggerHelper.logInfo(`Student kullanicisi "${expectedUrl}" sayfasinda oldugunu dogrular `);
 
 }
