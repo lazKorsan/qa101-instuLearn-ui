@@ -53,13 +53,13 @@ Feature: Website Navigation Buttons Visibility
     * The visitor verifies that the number in the search results text matches the number of products found
 
 
-  @ST002VerifyElementsTC06
+  @STR002VerifyElementsTC06
   Scenario: Verify that the Start Learning button is visible and redirects to the appropriate page when clicked
     * The visitor navigates to "BASE_URL"
     * The visitor clicks the "Start learning" button and verifies that the current page URL contains "login"
 
 
-  @ST002VerifyElementsTC07
+  @STR002VerifyElementsTC07
   Scenario Outline: Verify that the quick links navigate to the correct pages
     * The visitor navigates to "BASE_URL"
     * The visitor clicks the "<elementName>" button and verifies that the current page URL contains "<expectedUrl>"

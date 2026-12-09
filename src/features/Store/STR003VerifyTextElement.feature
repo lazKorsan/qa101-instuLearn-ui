@@ -1,7 +1,7 @@
-@Student
+@Visitor
 Feature: As a visitor, I should be able to see the website slogan
 
-  @ST003VerifyTextElementTC01
+  @STR003VerifyTextElementTC01
   Scenario: Verify that the "Transform Your Future with InstuLearn..." heading is visible in the homepage body section
     * The visitor navigates to "BASE_URL"
     * The visitor verifies that the "Transform Your Future with InstuLearn..." text element is visible
