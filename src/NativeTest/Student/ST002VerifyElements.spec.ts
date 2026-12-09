@@ -1,6 +1,81 @@
 import {test, expect} from '@playwright/test';
 import {StudentPage} from "../../pages/StudentPage";
 
+
+const searchTerm='Math';
+
+test('ST002VerifyElements TC09- SearchBox Testi', async ({page}) => {
+    await page.goto(process.env.BASE_URL!);
+
+
+    await page.getByRole('textbox', {name: 'Search courses and'}).fill(searchTerm);
+    await page.getByRole('button', {name: 'Search'}).click();
+
+    // aram sonucunu yazisi gorunur mu ?
+    await expect(page.getByRole('heading', {name: `Results found for "${searchTerm}"`})).toBeVisible();
+
+    // doenen aram sonucu yazısı 111 Results found for "Math"  bundan 111 neticesini cıkarıyoruz
+    await expect(page.locator('h1')).toContainText(`Results found for "${searchTerm}"`);
+
+    const searchResultText = await page.getByRole('heading', {name: `Results found for "${searchTerm}"`}).innerText();
+
+    console.log(searchResultText);
+
+    const urunSayisi = searchResultText.match(/\d+/)?.[0];
+
+    console.log(`Bulunan ürün sayısı ${urunSayisi} dir`);
+
+    await page.locator('xpath=//*[@class="webinar-card"]').first().waitFor();
+
+    const sayfadakiUrunSayisi = await page.locator('xpath=//*[@class="webinar-card"]').count();
+
+    console.log(`Sayfadaki ürün sayısı ${sayfadakiUrunSayisi} dir`);
+
+    expect(sayfadakiUrunSayisi).toBe(Number(urunSayisi));
+
+    const beklenenSayi = Number(urunSayisi);
+
+    console.log(`✅ Doğrulama Başarılı: Sayfadaki ${sayfadakiUrunSayisi} ürün ile arama sonucu (${beklenenSayi}) birebir eşleşiyor.`);
+
+
+});
+
+const searchKeywords = ['Math', 'Python', 'Design', 'Web'];
+
+for (const keyword of searchKeywords) {
+    test(`ST002VerifyElements TC08 - SearchBox Testi (${keyword})`, async ({ page }) => {
+        await page.goto(process.env.BASE_URL!);
+
+        await page.getByRole('textbox', { name: 'Search courses and' }).fill(keyword);
+        await page.getByRole('button', { name: 'Search' }).click();
+
+        // Dinamik başlık doğrulaması
+        const headingLocator = page.getByRole('heading', { name: `Results found for "${keyword}"` });
+        await expect(headingLocator).toBeVisible();
+        await expect(page.locator('h1')).toContainText(`Results found for "${keyword}"`);
+
+        const searchResultText = await headingLocator.innerText();
+        console.log(searchResultText);
+
+        const urunSayisi = Number(searchResultText.match(/\d+/)?.[0] ?? 0);
+        console.log(`[${keyword}] Bulunan ürün sayısı: ${urunSayisi}`);
+
+        // Eğer sonuç 0'dan büyükse kartları bekle ve say (0 sonuç dönen kelimelerde timeout yememek için)
+        const cards = page.locator('xpath=//*[@class="webinar-card"]');
+        if (urunSayisi > 0) {
+            await cards.first().waitFor();
+        }
+
+        const sayfadakiUrunSayisi = await cards.count();
+        console.log(`[${keyword}] Sayfadaki ürün sayısı: ${sayfadakiUrunSayisi}`);
+
+        expect(sayfadakiUrunSayisi).toBe(urunSayisi);
+        console.log(`✅ Doğrulama Başarılı (${keyword}): Sayfadaki ${sayfadakiUrunSayisi} ürün ile arama sonucu (${urunSayisi}) birebir eşleşiyor.`);
+    });
+}
+
+
+
 test('ST002VerifyElements TC01 - Ust bar elementleri gorunur ve aktif olmali', async ({page}) => {
 
     const studentPage = new StudentPage(page); //
@@ -156,6 +231,10 @@ test('ST002VerifyElements TC07- Login | Register butonlarinin gorunurluk ve yonl
     await expect(page).toHaveURL(/register/);
     console.log('Student kullanicisi "Register" sayfasinda oldugunu dogrular');
 });
+
+
+
+
 
 
 
