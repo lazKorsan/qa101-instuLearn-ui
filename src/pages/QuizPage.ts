@@ -31,6 +31,7 @@ export class QuizPage extends BasePage {
             'login button': page.getByRole('button', { name: 'Login', exact: true }),
             'forgot password': page.getByRole('link', { name: 'Forgot your password' }),
             'login form text': page.getByText('Log in to your account'),
+            'invalid email error': page.getByText('The selected email is invalid'),
         };
     }
 

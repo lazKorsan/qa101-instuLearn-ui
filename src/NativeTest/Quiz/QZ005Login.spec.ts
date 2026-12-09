@@ -30,3 +30,18 @@ test('QZ005Login TC02', async ({ page }) => {
     // US005 - Sisteme giris yapildigi dogrulanir
     await quizPage.qzVerifyLoggedIn();
 });
+
+test('QZ005Login TC03', async ({ page }) => {
+    const quizPage = new QuizPage(page);
+
+    await page.goto(process.env.BASE_URL!);
+
+    // US005 - Login sayfasina gidilir
+    await quizPage.qzGoToLoginPage();
+
+    // US005 - Gecersiz bilgilerle giris denenir
+    await quizPage.qzLogin('yanlis.kullanici@instulearn.com', 'YanlisSifre123');
+
+    // US005 - Gecersiz bilgilerle giriste hata mesaji gorunmeli
+    await quizPage.qzVerifyElementsVisible(['invalid email error']);
+});
