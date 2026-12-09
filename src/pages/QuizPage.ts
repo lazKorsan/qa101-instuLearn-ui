@@ -25,6 +25,13 @@ export class QuizPage extends BasePage {
             'body heading': page.getByRole('heading', { name: 'Transform Your Future with InstuLearn' }),
             'body search box': page.getByRole('textbox', { name: 'Search courses and' }),
             'body search button': page.getByRole('button', { name: 'Search', exact: true }),
+            'login image': page.getByRole('img', { name: 'Login' }),
+            'email box': page.getByRole('textbox', { name: 'Email:', exact: true }),
+            'password box': page.getByRole('textbox', { name: 'Password:' }),
+            'login button': page.getByRole('button', { name: 'Login', exact: true }),
+            'forgot password': page.getByRole('link', { name: 'Forgot your password' }),
+            'login form text': page.getByText('Log in to your account'),
+            'invalid email error': page.getByText('The selected email is invalid'),
         };
     }
 
@@ -104,5 +111,26 @@ export class QuizPage extends BasePage {
 
         await expect(this.page.getByRole('heading', { name: `Results found for "${searchTerm}"` })).toBeVisible();
         LoggerHelper.logInfo(`Quiz kullanicisi ust bardan "${searchTerm}" aramasi yapar ve sonuc basligini gorur`);
+    }
+
+    // Ust bardaki Login linkine tiklar ve login sayfasina gidildigini dogrular
+    async qzGoToLoginPage(): Promise<void> {
+        await this.getElementByName('login').click();
+        await expect(this.page).toHaveURL(/\/login/);
+        LoggerHelper.logInfo('Quiz kullanicisi Login linkine tiklar ve login sayfasina gider');
+    }
+
+    // Login formuna verilen email ve sifreyi girer, Login butonuna tiklar
+    async qzLogin(email: string, password: string): Promise<void> {
+        await this.getElementByName('email box').fill(email);
+        await this.getElementByName('password box').fill(password);
+        await this.getElementByName('login button').click();
+        LoggerHelper.logInfo('Quiz kullanicisi email ve sifresini girer, Login butonuna tiklar');
+    }
+
+    // Giris yapildigini (panel sayfasina yonlendirildigini) dogrular
+    async qzVerifyLoggedIn(): Promise<void> {
+        await expect(this.page).toHaveURL(/\/panel/);
+        LoggerHelper.logInfo('Quiz kullanicisi basariyla giris yaptigini (panel sayfasinda oldugunu) dogrular');
     }
 }
