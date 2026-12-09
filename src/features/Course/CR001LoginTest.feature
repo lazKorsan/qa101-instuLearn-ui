@@ -3,6 +3,7 @@ Feature: Kullanici anasayfaya giris yapabilmeli
 
   @CR001LoginTestTC001
   Scenario: URL girildiğinde ana sayfa erişilebilir olmalıdır.
+
     * Course kullanicisi "BASE_URL" sayfasina gider ve erisilebilir oldugunu goruntuler
 
   @CR001LoginTestTC002
