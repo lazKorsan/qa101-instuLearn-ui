@@ -33,7 +33,7 @@ Feature: As a user, I want to be able to register on the website so that I can u
     * The visitor creates an account using an invalid email with the "NAME" and "PASSWORD" values
     * The visitor verifies that registration was unsuccessful by checking the visibility of the "The email must be a valid" text element
 
-  @ST004RegisterTC04
+  @STR004RegisterTC04
   Scenario: Negative Visitor Registration with an Invalid Password
     * The visitor navigates to "BASE_URL"
     * The visitor creates an account using "ahmet" and the invalid password "insti"
