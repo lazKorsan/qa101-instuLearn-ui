@@ -10,5 +10,5 @@ Feature: Kullanici anasayfaya giris yapabilmeli
   Scenario: Siteye girerken title'ın ' Home | InstuLearn ' olduğundan emin olunmalıdır.
 
     * Course kullanicisi "BASE_URL" sayfasina gider
-    * Course kullanicisi sayfa basliginin "Home | Instulearn" oldugunu dogrular
+    * Course kullanicisi sayfa basliginin "Home | InstuLearn" oldugunu dogrular
 

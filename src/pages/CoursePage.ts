@@ -37,7 +37,35 @@ export class CoursePage extends BasePage {
             'account type': page.getByText('Account type'),
             'student': page.getByText('Student', { exact: true }),
             'instructor': page.getByText('Instructor', { exact: true }),
-            'organization': page.getByText('Organization')
+            'organization': page.getByText('Organization'),
+
+            // Login, Logout & Forgot Password
+            'login email': page.getByRole('textbox', { name: 'Email:' }),
+            'login password': page.getByRole('textbox', { name: 'Password:' }),
+            'login button': page.getByRole('button', { name: 'Login' }),
+            'logout': page.getByRole('link', { name: 'Logout' }),
+            'log out': page.getByRole('link', { name: 'Log out' }),
+            'reset password button': page.getByRole('button', { name: 'Reset Password' }),
+            'reset success message': page.getByText('×Request done successfully!'),
+
+               // Courses & Store Filtreleri
+            'upcoming': page.getByText('Upcoming'),
+            'free': page.getByText('Free', { exact: true }),
+            'discount': page.getByText('Discount'),
+            'download': page.getByText('Download'),
+            'sort by': page.getByRole('combobox'),
+            'type': page.getByRole('heading', { name: 'Type' }),
+            'more options': page.getByRole('heading', { name: 'More options' }),
+
+            // Register Sayfasi Input ve Butonlari
+            'register email': page.getByRole('textbox', { name: 'Email :' }),
+            'full name': page.locator('input[name="full_name"]'),
+            'register password': page.getByRole('textbox', { name: 'Password:', exact: true }),
+            'retype password': page.getByRole('textbox', { name: 'Retype Password:' }),
+            'timezone': page.getByRole('combobox', { name: 'America/New_York' }),
+            'terms checkbox': page.getByRole('checkbox', { name: 'I agree with terms & rules' }),
+            'signup button': page.getByRole('button', { name: 'Signup' }),
+
         };
 
     }
