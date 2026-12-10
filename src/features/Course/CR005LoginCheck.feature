@@ -40,8 +40,8 @@
 
       * Course kullanicisi "BASE_URL" sayfasina giris yapar
       * Course kullanicisi "login" linkini tiklar
-      * Course kullanicisi 'Forgot your password' yazisini goruntuler ve tiklar
-      * Course kullanicisi 'Password Recovery' yazisini goruntuler
+      * Course kullanicisi "Forgot your password" yazisini goruntuler ve tiklar
+      * Course kullanicisi "Password Recovery" yazisini goruntuler
 
     @CR005LoginCheckTC07
   Scenario: Login sayfasindan Register sayfasina gecis yapilabilmeli.
@@ -56,15 +56,15 @@
 
       * Course kullanicisi "BASE_URL" sayfasina giris yapar
       * Course kullanicisi "login" linkini tiklar
-      * Course kullanicisi "gecersizMail" ve gecersizPassword" bilgilerini girer
-      * Course kullanicisi "login2" butonuna tiklar
-      * Course kullanicisi 'The email field is required.' ve 'The email field is required.' hata mesajlarini goruntuler
+      * Course kullanicisi "gecersiz_Mail" ve "gecersiz_Password" bilgilerini girer
+      * Course kullanicisi "login button" butonuna tiklar
+      * Course kullanicisi 'The selected email is invalid.' ve 'The password field is required.' hata mesajlarini goruntuler
 
     @CR005LoginCheckTC09
   Scenario: Login formuna gecerli bilgiler girilip Login butonuna tiklandiginda sisteme giris yapilabilmeli.
 
       * Course kullanicisi "BASE_URL" sayfasina giris yapar
       * Course kullanicisi "login" linkini tiklar
-      * Course kullanicisi "gecerliMail" ve gecerliPassword" bilgilerini girer
-      * Course kullanicisi "login2" butonuna tiklar
-      * Course kullanicisi dashboard yazisini goruntuler
+      * Course kullanicisi "GECERLI_MAIL" ve "GECERLI_PASSWORD" bilgilerini girer
+      * Course kullanicisi "login button" butonuna tiklar
+      * Course kullanicisi "dashboard" yazisini goruntuler

@@ -38,7 +38,7 @@ Given('Course kullanicisi anasayfada Categories,Home,Courses,Instructors,Store,B
     }
 });
 
-Given('Course kullanicisi {string} linkine tiklar', async function (linkName: string) {
+Given('Course kullanicisi {string} linkini tiklar', async function (linkName: string) {
     if (linkName.toLowerCase() === 'categories') {
         await this.page.getByText('Categories').first().click();
     } else {
@@ -245,16 +245,29 @@ Given('Course kullanicisi login formunun alt kisminda login butonunun gorunur ve
     await expect(loginBtn).toBeVisible();
     await expect(loginBtn).toBeEnabled();
 });
-Given('Course kullanicisi {string} yazisini goruntuler ve tiklar', async function (yazi: string) {
-    const el = this.page.getByText(yazi).first();
-    await expect(el).toBeVisible();
-    await el.click();
+Given('Course kullanicisi {string} yazisini goruntuler ve tiklar', async function (linkName: string) {
+    //const el = this.page.getByText(yazi).first();
+   // await expect(el).toBeVisible();
+   // await el.click();
+
+    const link = this.page.getByRole('link', { name: linkName }).first();
+    await expect(link).toBeVisible();
+
+    const [newPage] = await Promise.all([
+        this.page.context().waitForEvent('page').catch(() => null),
+        link.click()
+    ]);
+
+
+    if (newPage) {
+        await newPage.waitForLoadState();
+        this.page = newPage;
+    }
 });
 Given('Course kullanicisi {string} yazisini goruntuler', async function (yazi: string) {
     await expect(this.page.getByText(yazi).first()).toBeVisible();
-});
-// ==================== EK LOGIN, ŞİFRE SIFIRLAMA VE DASHBOARD ADIMLARI ====================
 
+});
 Given('Course kullanicisi login formunun alt kisminda {string} linkini goruntuler ve tiklar', async function (linkName: string) {
     const link = this.page.getByRole('link', { name: linkName }).first();
     await expect(link).toBeVisible();
@@ -266,13 +279,6 @@ Given('Course kullanicisi signup formunu goruntuler', async function () {
     await expect(coursePage.getElementByName('signup heading')).toBeVisible();
 });
 
-// Not: Feature dosyanızda tırnak işareti eksik kalmış ("{string} ve gecersizPassword""), Cucumber bunu böyle üretmiş
-Given('Course kullanicisi {string} ve gecersizPassword" bilgilerini girer', async function (emailKey: string) {
-    const coursePage = new CoursePage(this.page);
-    const email = process.env[emailKey] || emailKey;
-    await coursePage.getElementByName('login email').fill(email);
-    await coursePage.getElementByName('login password').fill('YanlisSifre123!');
-});
 
 Given('Course kullanicisi {string} ve {string} hata mesajlarini goruntuler', async function (msg1: string, msg2: string) {
     if (msg1) await expect(this.page.getByText(msg1).first()).toBeVisible();
@@ -287,9 +293,6 @@ Given('Course kullanicisi {string} ve {string} bilgilerini girer', async functio
     await coursePage.getElementByName('login password').fill(password);
 });
 
-Given('Course kullanicisi dashboard yazisini goruntuler', async function () {
-    await expect(this.page.getByText('Dashboard').first()).toBeVisible();
-});
 
 Given('Course kullanicisi {string} yazisinin gorunur oldugunu dogrular', async function (yazi: string) {
     await expect(this.page.getByText(yazi).first()).toBeVisible();
