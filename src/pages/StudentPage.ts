@@ -70,8 +70,259 @@ export class StudentPage extends BasePage {
         return locator;
     };
 
-    async stChargeAmountV2(chargeAmount:number, mail: string , cardNumber:string, expireDate: string, cvc:string, holderName: string ) {
+    async subscribePlan(type1: string, type2: string, type3: string): Promise<void>{
+
         const page=this.page;
+        const profileButton = page.locator('//*[@class="font-16 user-name ml-10 text-dark-blue font-14"]');
+        await profileButton.hover();
+        await expect(profileButton).toBeVisible();
+
+        await page.locator('//img[@src="/assets/default/img/icons/user_menu/dashboard.svg"]').click();
+
+        await page.getByRole('button', {name: 'Financial'}).click();
+
+        await page.getByRole('link', {name: 'Subscribe'}).click();
+
+
+        await expect(page.getByRole('heading', {name: 'You don\'t have any active'})).toBeVisible();
+
+
+        const subscriptionsPlans = [
+            'Bronze',
+            'Gold',
+            'Silver'
+        ];
+
+
+
+        const randomIndex = Math.floor(Math.random() * subscriptionsPlans.length)+1;
+        LoggerHelper.logInfo('Uretilen baglayici sayi degeri: ' + randomIndex);
+
+        if (randomIndex == 1) {
+            LoggerHelper.logInfo('Secilecek uyelik turu "Bronze"');
+            await expect(page.locator('(//button[@class="btn btn-primary btn-block"])[1]')).toBeVisible();
+            await page.locator('(//button[@class="btn btn-primary btn-block"])[1]').click();
+            await expect(page.getByText('$22 for 1 items')).toBeVisible();
+            LoggerHelper.logInfo(`Student kullanicisi "$22 for 1 items" yazi elementinin gorunurlugu ile "${type1}" secenegini dogrular`)
+
+        } else if (randomIndex == 2) {
+            LoggerHelper.logInfo('Secilecek uyelik turu "Gold" ');
+            await expect(page.locator('(//button[@class="btn btn-primary btn-block"])[2]')).toBeVisible();
+            await page.locator('(//button[@class="btn btn-primary btn-block"])[2]').click();
+            await expect(page.getByText('$110 for 1 items')).toBeVisible();
+            LoggerHelper.logInfo(`Student kullanicisi "$110 for 1 items" yazi elementinin gornurlugu ile "${type2}" secimi dogrular`)
+
+        } else if (randomIndex == 3) {
+            LoggerHelper.logInfo('Secilecek uyelik turu "Silver" ');
+            await expect(page.locator('(//button[@class="btn btn-primary btn-block"])[3]')).toBeVisible();
+            await page.locator('(//button[@class="btn btn-primary btn-block"])[3]').click();
+            await expect(page.getByText('$55 for 1 items')).toBeVisible();
+            LoggerHelper.logInfo(`Student kullanicisi "$55 for 1 items" yazi elementinin gornurlugu ile "${type3}" secimi dogrular`)
+
+        }
+
+
+        await page.locator('label').filter({ hasText: 'Pay with Stripe' }).check({force: true});
+
+        await page.getByRole('button', { name: 'Start Payment' }).click({force: true});
+
+
+
+        await page.getByRole('textbox', { name: 'Email' }).fill('ahmet486@instuLearn.com');
+
+        await page.getByRole('textbox', { name: 'Card number' }).fill('4242 4242 4242 42424');
+
+        await page.getByRole('textbox', { name: 'Expiration' }).fill('12 / 35');
+
+        await page.getByRole('textbox', { name: 'Credit or debit card CVC/CVV' }).fill('321');
+
+        await page.getByRole('textbox', { name: 'Cardholder name' }).fill('Nihat');
+        await page.getByTestId('hosted-payment-submit-button').click();
+
+        await page.waitForURL(
+            '**/payments/status',
+            {timeout: 30000}
+        );
+
+        await expect(page.getByRole('heading', { name: 'Congratulations!' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'My Panel' })).toBeVisible();
+        await page.getByRole('link', { name: 'My Panel' }).click();
+        await expect(page.getByRole('button', { name: '3' })).toBeVisible();
+        await page.getByRole('button', { name: 'Financial' }).click();
+
+        await page.getByRole('link', { name: 'Subscribe' }).click();
+
+
+
+
+
+
+    }
+
+
+    async stFinancialSummary(): Promise<void> {
+
+        const page = this.page;
+
+        await page.getByRole('button', {name: 'Financial'}).click();
+
+        await page.getByRole('link', {name: 'Financial summary'}).click();
+
+        await expect(page).toHaveURL(/summary/);
+        stUrlLog('summary');
+
+
+        const table = page.locator('div').filter({hasText: 'Title Description Amount ($)'}).nth(3);
+        const headers = await table.getByRole('columnheader').allInnerTexts();
+
+        const rows = await table.getByRole('row').all();
+        const tableSummary: Record<string, string>[] = [];
+
+        for (const row of rows.slice(1)) {
+            const cells = await row.getByRole('cell').allInnerTexts();
+
+            if (cells.length > 0) {
+                // 1. Tip tanımını döngünün DIŞINDA yapıyoruz
+                const rowData: Record<string, string> = {};
+
+                headers.forEach((header, index) => {
+                    // 2. Döngünün İÇİNDE ise nesneye veriyi atıyoruz
+                    rowData[header.trim()] = cells[index]?.replace(/\n/g, ' ').trim() || '';
+                });
+
+                tableSummary.push(rowData);
+            }
+        }
+
+        console.table(tableSummary);
+
+
+    };
+
+    async stDeleteAccount(): Promise<void> {
+        const page = this.page;
+        const profileButton = page.locator('//*[@class="font-16 user-name ml-10 text-dark-blue font-14"]');
+        await profileButton.hover();
+        await expect(profileButton).toBeVisible();
+        await profileButton.highlight();
+        await page.locator('//img[@src="/assets/default/img/icons/user_menu/dashboard.svg"]').click();
+
+        await page.getByRole('button', {name: 'Financial'}).click();
+        await expect(page.getByRole('link', {name: 'Payout'})).toBeVisible();
+        stButtonLog('Payout');
+        await page.getByRole('link', {name: 'Payout'}).click();
+
+        await page.getByRole('link', { name: 'settings', exact: true }).click();
+        await expect(page.getByRole('link', { name: 'Delete account' })).toBeVisible();
+        await page.getByRole('link', { name: 'Delete account' }).click();
+        await expect(page.getByRole('button', { name: 'Yes, I confirm!' })).toBeVisible({timeout:15000});
+        await page.getByRole('button', { name: 'Yes, I confirm!' }).click();
+
+    }
+
+
+    async stIdentityAndFinancialForm(): Promise<void> {
+        const page = this.page;
+        const profileButton = page.locator('//*[@class="font-16 user-name ml-10 text-dark-blue font-14"]');
+        await profileButton.hover();
+        await expect(profileButton).toBeVisible();
+        await profileButton.highlight();
+        await page.locator('//img[@src="/assets/default/img/icons/user_menu/dashboard.svg"]').click();
+
+        await page.getByRole('button', {name: 'Financial'}).click();
+        await expect(page.getByRole('link', {name: 'Payout'})).toBeVisible();
+        stButtonLog('Payout');
+        await page.getByRole('link', {name: 'Payout'}).click();
+        await expect(page.getByText('Your identity and financial')).toBeVisible();
+        stTextLog('Your identity and financial');
+        await page.getByRole('link', {name: 'settings', exact: true}).click();
+        await page.getByRole('combobox').selectOption('5');
+
+
+        const page1Promise = page.waitForEvent('popup');
+        await page.locator('.input-group-text').first().dblclick();
+        const page1 = await page1Promise;
+        await page1.locator('.fab-button.fab-toggle').click();
+        await page1.locator('#upload').click();
+        await expect(page1.getByRole('dialog', {name: 'Upload File(s)'})).toBeVisible();
+        await page1.getByText('Choose File(s)').click();
+
+        const idScann = path.join(process.cwd(), 'assests', 'idScan.pdf');
+
+        await page1.locator('input[type="file"]').setInputFiles(idScann);
+        await expect(page1.getByRole('img', {name: 'Check'})).toBeVisible();
+        await page1.locator('#uploadModal').getByText('Close').click();
+        await page1.locator('a').filter({hasText: 'idScan.pdf'}).click();
+        await page1.locator('#actions').getByText('Confirm').click();
+        const page2Promise = page.waitForEvent('popup');
+        await page.locator('div:nth-child(4) > .input-group > .input-group-prepend > .input-group-text').dblclick();
+        const page2 = await page2Promise;
+        await page2.locator('.fab-button.fab-toggle').click();
+        await page2.locator('#upload').click();
+        await expect(page2.getByRole('dialog', {name: 'Upload File(s)'})).toBeVisible();
+        await page2.getByText('Choose File(s)').click();
+
+        const accountInfo = path.join(process.cwd(), 'assests', 'accountInfo.pdf');
+
+        await page2.locator('input[type="file"]').setInputFiles(accountInfo);
+        await expect(page2.getByRole('img', {name: 'Check'})).toBeVisible();
+        await page2.locator('#uploadModal').getByText('Close').click();
+        await page2.locator('a').filter({hasText: 'accountInfo.pdf'}).click();
+        await page2.locator('#actions').getByText('Confirm').click();
+        await page.locator('input[name="address"]').click();
+        await page.locator('input[name="address"]').fill('moon');
+        await expect(page.getByRole('button', {name: 'Save'})).toBeVisible();
+        stButtonLog('Save');
+        await page.getByRole('button', {name: 'Save'}).click();
+
+
+    }
+
+
+    async stFinancialVisibilitTest(finacialButton: string, financialSummaryButton: string, payOutButton: string, chargeAccountButton: string, subscribeButton: string): Promise<void> {
+
+        const page = this.page;
+        const profileButton = page.locator('//*[@class="font-16 user-name ml-10 text-dark-blue font-14"]');
+        await profileButton.hover();
+        await expect(profileButton).toBeVisible();
+        await profileButton.highlight();
+        await page.locator('//img[@src="/assets/default/img/icons/user_menu/dashboard.svg"]').click();
+
+        await page.getByRole('button', {name: 'Financial'}).highlight();
+        await expect(page.getByRole('button', {name: 'Financial'})).toBeVisible();
+        await expect(page.getByRole('button', {name: 'Financial'})).toBeEnabled();
+        stButtonLog(finacialButton);
+        await page.getByRole('button', {name: 'Financial'}).click();
+        await page.getByRole('button', {name: 'Financial'}).hideHighlight();
+
+        await page.getByRole('link', {name: 'Financial summary'}).highlight();
+        await expect(page.getByRole('link', {name: 'Financial summary'})).toBeVisible();
+        await expect(page.getByRole('link', {name: 'Financial summary'})).toBeEnabled();
+        stButtonLog(financialSummaryButton);
+        await page.getByRole('link', {name: 'Financial summary'}).hideHighlight();
+
+        await page.getByRole('link', {name: 'Payout'}).highlight();
+        await expect(page.getByRole('link', {name: 'Payout'})).toBeVisible();
+        await expect(page.getByRole('link', {name: 'Payout'})).toBeEnabled();
+        stButtonLog(payOutButton);
+        await page.getByRole('link', {name: 'Payout'}).hideHighlight();
+
+        await page.locator('#financialCollapse').getByRole('link', {name: 'Charge account'}).highlight();
+        await expect(page.locator('#financialCollapse').getByRole('link', {name: 'Charge account'})).toBeVisible();
+        await expect(page.locator('#financialCollapse').getByRole('link', {name: 'Charge account'})).toBeEnabled();
+        stButtonLog(chargeAccountButton);
+        await page.locator('#financialCollapse').getByRole('link', {name: 'Charge account'}).hideHighlight();
+
+        await page.getByRole('link', {name: 'Subscribe'}).highlight();
+        await expect(page.getByRole('link', {name: 'Subscribe'})).toBeVisible();
+        await expect(page.getByRole('link', {name: 'Subscribe'})).toBeEnabled();
+        stButtonLog(subscribeButton);
+        await page.getByRole('link', {name: 'Subscribe'}).hideHighlight();
+    };
+
+
+    async stChargeAmountV2(chargeAmount: number, mail: string, cardNumber: string, expireDate: string, cvc: string, holderName: string) {
+        const page = this.page;
 
         await expect(page.getByRole('button', {name: 'Financial'})).toBeVisible();
         stButtonLog('Financial')
@@ -113,13 +364,11 @@ export class StudentPage extends BasePage {
         );
 
 
-
-
     };
 
 
-    async stChargeAmount(chargeAmount:string, mail: string , cardNumber:string, expireDate: string, cvc:string, holderName: string ) {
-      const page=this.page;
+    async stChargeAmount(chargeAmount: string, mail: string, cardNumber: string, expireDate: string, cvc: string, holderName: string) {
+        const page = this.page;
 
         await expect(page.getByRole('button', {name: 'Financial'})).toBeVisible();
         stButtonLog('Financial')
@@ -161,11 +410,7 @@ export class StudentPage extends BasePage {
         );
 
 
-
-
     };
-
-
 
 
     async stStorePageFilterItemTest(itemName: string, urlParam: RegExp) {

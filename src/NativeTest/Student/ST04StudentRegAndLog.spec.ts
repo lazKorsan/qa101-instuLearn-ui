@@ -47,6 +47,8 @@ test('ST004StudentRegister Testi Yalin Gunluk Kullanım icin', async ({page}) =>
     await page.pause();
 
 
+
+
 });
 
 
@@ -67,11 +69,19 @@ test('Dashboard Elementleri Gorunurluk Testi', async ({page}) => {
 
 
 
-    await page.pause();
+
 
 
 
 
 
 });
+
+//  await page.getByRole('link', { name: 'Dashboard' }).click();
+//   await expect(page.getByRole('button', { name: 'Financial' })).toBeVisible();
+//   await page.getByRole('button', { name: 'Financial' }).click();
+//   await expect(page.getByRole('link', { name: 'Financial summary' })).toBeVisible();
+//   await expect(page.getByRole('link', { name: 'Payout' })).toBeVisible();
+//   await expect(page.locator('#financialCollapse').getByRole('link', { name: 'Charge account' })).toBeVisible();
+//   await expect(page.getByRole('link', { name: 'Subscribe' })).toBeVisible();
 

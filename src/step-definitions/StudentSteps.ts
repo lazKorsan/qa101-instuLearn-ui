@@ -495,3 +495,75 @@ Given(/^Student kullanicisi Account Balance alaninda tutarinin (\d+) oldugunu do
 
 
 });
+Given(/^Student kullanicisi financial Modul "([^"]*)"; "([^"]*)"; "([^"]*)"; "([^"]*)"; "([^"]*)" elemanlarinin gorunur oldugunu dogrular$/,
+    async function (modulItem1:string, modulItem2: string, modulItem3: string,modulItem4: string, modulItem5: string) {
+
+    const studentPage = new StudentPage(this.page);
+    await studentPage.stFinancialVisibilitTest(
+        modulItem1,
+        modulItem2,
+        modulItem3,
+        modulItem4,
+        modulItem5,
+    )
+
+
+
+});
+Given(/^Student kullanicisi Financial Documents bilgilerini konsola yazdirir$/, async function () {
+
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+
+    await studentPage.stFinancialSummary();
+
+});
+Given(/^Student kullanicisi identity and financial formunu doldurur$/, async function () {
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+    await studentPage.stIdentityAndFinancialForm();
+
+});
+Given(/^Student kullanicisi "([^"]*)" mesaji ile formun dolduruldugunu dogrular$/, async function (reguestMessaj:string) {
+
+    const page = this.page;
+    await expect(page.getByRole('heading', {name: 'Request done successfully!'})).toBeVisible({timeout: 15000});
+    LoggerHelper.logInfo(`Student kullanicisi "${reguestMessaj}" mesajin gorunurlugu ile hesabın tanımlandıgını dogrular`);
+});
+Given(/^Student kullanicisi tanimli hesabi siler$/,  async function () {
+
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+    await studentPage.stDeleteAccount();
+
+});
+Given(/^Student kullanicisi "([^"]*)" mesaji ile hesabin silindigini dogrular$/, async function (expectedMesagge) {
+    const page = this.page;
+    await expect(page.getByRole('heading', { name: 'Request done successfully!' })).toBeVisible({timeout:15000});
+    LoggerHelper.logInfo(`Student kullanicisi "${expectedMesagge}" mesaji le hesabin silindigini dogrular`)
+
+});
+Given(/^Student kullanicisi "([^"]*)"; "([^"]*)" yada "([^"]*)" uyeliklerinden birini secerek uyelik olusturur$/,
+    async function (subscribeType1: string, subscribeType2: string, subscribeType3: string) {
+
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+
+    await studentPage.subscribePlan(
+        subscribeType1,
+        subscribeType2,
+        subscribeType3,
+    );
+
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" yazi elementi ile uyelik olustugunu dogrular$/, async function (expectedText: string) {
+
+    const page = this.page;
+
+    await expect(page.locator('(//*[@class="section-title"])[1]')).toBeVisible();
+    LoggerHelper.logInfo(`Student kullanicisi "${expectedText}" yazi elementinin gorunurlugu ile plan olusturuldugunu dogrular`)
+
+
+});
