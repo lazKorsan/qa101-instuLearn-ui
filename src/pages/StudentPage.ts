@@ -70,9 +70,23 @@ export class StudentPage extends BasePage {
         return locator;
     };
 
-    async subscribePlan(type1: string, type2: string, type3: string): Promise<void>{
 
-        const page=this.page;
+    async afterRegisterNavigatePanelPage(): Promise<void> {
+
+        const page = this.page;
+
+        const profileButton = page.locator('//*[@class="font-16 user-name ml-10 text-dark-blue font-14"]');
+        await profileButton.hover();
+        await expect(profileButton).toBeVisible();
+
+        await page.locator('//img[@src="/assets/default/img/icons/user_menu/dashboard.svg"]').click();
+
+
+    }
+
+    async subscribePlan(type1: string, type2: string, type3: string): Promise<void> {
+
+        const page = this.page;
         const profileButton = page.locator('//*[@class="font-16 user-name ml-10 text-dark-blue font-14"]');
         await profileButton.hover();
         await expect(profileButton).toBeVisible();
@@ -94,8 +108,7 @@ export class StudentPage extends BasePage {
         ];
 
 
-
-        const randomIndex = Math.floor(Math.random() * subscriptionsPlans.length)+1;
+        const randomIndex = Math.floor(Math.random() * subscriptionsPlans.length) + 1;
         LoggerHelper.logInfo('Uretilen baglayici sayi degeri: ' + randomIndex);
 
         if (randomIndex == 1) {
@@ -122,21 +135,20 @@ export class StudentPage extends BasePage {
         }
 
 
-        await page.locator('label').filter({ hasText: 'Pay with Stripe' }).check({force: true});
+        await page.locator('label').filter({hasText: 'Pay with Stripe'}).check({force: true});
 
-        await page.getByRole('button', { name: 'Start Payment' }).click({force: true});
+        await page.getByRole('button', {name: 'Start Payment'}).click({force: true});
 
 
+        await page.getByRole('textbox', {name: 'Email'}).fill('ahmet486@instuLearn.com');
 
-        await page.getByRole('textbox', { name: 'Email' }).fill('ahmet486@instuLearn.com');
+        await page.getByRole('textbox', {name: 'Card number'}).fill('4242 4242 4242 42424');
 
-        await page.getByRole('textbox', { name: 'Card number' }).fill('4242 4242 4242 42424');
+        await page.getByRole('textbox', {name: 'Expiration'}).fill('12 / 35');
 
-        await page.getByRole('textbox', { name: 'Expiration' }).fill('12 / 35');
+        await page.getByRole('textbox', {name: 'Credit or debit card CVC/CVV'}).fill('321');
 
-        await page.getByRole('textbox', { name: 'Credit or debit card CVC/CVV' }).fill('321');
-
-        await page.getByRole('textbox', { name: 'Cardholder name' }).fill('Nihat');
+        await page.getByRole('textbox', {name: 'Cardholder name'}).fill('Nihat');
         await page.getByTestId('hosted-payment-submit-button').click();
 
         await page.waitForURL(
@@ -144,20 +156,15 @@ export class StudentPage extends BasePage {
             {timeout: 30000}
         );
 
-        await expect(page.getByRole('heading', { name: 'Congratulations!' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'My Panel' })).toBeVisible();
-        await page.getByRole('link', { name: 'My Panel' }).click();
-        await expect(page.getByRole('button', { name: '3' })).toBeVisible();
-        await page.getByRole('button', { name: 'Financial' }).click();
+        await expect(page.getByRole('heading', {name: 'Congratulations!'})).toBeVisible();
+        await expect(page.getByRole('link', {name: 'My Panel'})).toBeVisible();
+        await page.getByRole('link', {name: 'My Panel'}).click();
+        await expect(page.getByRole('button', {name: '3'})).toBeVisible();
+        await page.getByRole('button', {name: 'Financial'}).click();
 
-        await page.getByRole('link', { name: 'Subscribe' }).click();
+        await page.getByRole('link', {name: 'Subscribe'}).click();
 
-
-
-
-
-
-    }
+    };
 
 
     async stFinancialSummary(): Promise<void> {
@@ -212,11 +219,11 @@ export class StudentPage extends BasePage {
         stButtonLog('Payout');
         await page.getByRole('link', {name: 'Payout'}).click();
 
-        await page.getByRole('link', { name: 'settings', exact: true }).click();
-        await expect(page.getByRole('link', { name: 'Delete account' })).toBeVisible();
-        await page.getByRole('link', { name: 'Delete account' }).click();
-        await expect(page.getByRole('button', { name: 'Yes, I confirm!' })).toBeVisible({timeout:15000});
-        await page.getByRole('button', { name: 'Yes, I confirm!' }).click();
+        await page.getByRole('link', {name: 'settings', exact: true}).click();
+        await expect(page.getByRole('link', {name: 'Delete account'})).toBeVisible();
+        await page.getByRole('link', {name: 'Delete account'}).click();
+        await expect(page.getByRole('button', {name: 'Yes, I confirm!'})).toBeVisible({timeout: 15000});
+        await page.getByRole('button', {name: 'Yes, I confirm!'}).click();
 
     }
 
@@ -276,7 +283,7 @@ export class StudentPage extends BasePage {
         await page.getByRole('button', {name: 'Save'}).click();
 
 
-    }
+    };
 
 
     async stFinancialVisibilitTest(finacialButton: string, financialSummaryButton: string, payOutButton: string, chargeAccountButton: string, subscribeButton: string): Promise<void> {
