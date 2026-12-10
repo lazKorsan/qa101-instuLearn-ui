@@ -71,6 +71,36 @@ export class StudentPage extends BasePage {
     };
 
 
+
+    async stPaymentForm(){
+
+        const page=this.page;
+
+        await page.getByRole('textbox', { name: 'Email' }).fill('ahmet486@instuLearn.com');
+
+        await page.getByRole('textbox', { name: 'Card number' }).fill('4242 4242 4242 42424');
+
+        await page.getByRole('textbox', { name: 'Expiration' }).fill('12 / 35');
+
+        await page.getByRole('textbox', { name: 'Credit or debit card CVC/CVV' }).fill('321');
+
+        await page.getByRole('textbox', { name: 'Cardholder name' }).fill('Nihat');
+        await page.getByTestId('hosted-payment-submit-button').click();
+
+        await page.waitForURL(
+            '**/payments/status',
+            {timeout: 30000}
+        );
+    }
+
+    async navigatePanelPageAfterPayment(){
+        const page = this.page;
+        await expect(page.getByRole('heading', { name: 'Congratulations!' })).toBeVisible();
+        await expect(page.getByRole('link', { name: 'My Panel' })).toBeVisible();
+        await page.getByRole('link', { name: 'My Panel' }).click();
+    };
+
+
     async afterRegisterNavigatePanelPage(): Promise<void> {
 
         const page = this.page;
@@ -939,6 +969,8 @@ export class StudentPage extends BasePage {
 
     };
 
+
+
     async forgotPasswordNavigateTest() {
 
         const page = this.page;
@@ -1002,3 +1034,6 @@ export async function stUrlLog(expectedUrl: string) {
     LoggerHelper.logInfo(`Student kullanicisi "${expectedUrl}" sayfasinda oldugunu dogrular `);
 
 }
+
+
+
