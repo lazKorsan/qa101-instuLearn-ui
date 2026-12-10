@@ -56,6 +56,9 @@ export class CoursePage extends BasePage {
             'sort by': page.getByRole('combobox'),
             'type': page.getByRole('heading', { name: 'Type' }),
             'more options': page.getByRole('heading', { name: 'More options' }),
+            'newest': page.getByRole('combobox').filter({ hasText: 'Newest' }).first(),
+
+
 
             // Register Sayfasi Input ve Butonlari
             'register email': page.getByRole('textbox', { name: 'Email :' }),

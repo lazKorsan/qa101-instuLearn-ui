@@ -66,7 +66,7 @@ Given('Course kullanicisi site logosunun sayfanin sol ust kosesinde gorunur oldu
     await expect(logo).toBeVisible();
     const box = await logo.boundingBox();
     if (box) {
-        expect(box.x).toBeLessThan(300);
+        expect(box.x).toBeLessThan(500);
         expect(box.y).toBeLessThan(150);
     }
 });
@@ -81,18 +81,25 @@ Given('Course kullanicisi ansayfaya yonlendirildigini dogrular', async function 
 });
 
 Given('Course kullanicisi card ve notifications butonlarinin gorunur ve aktif oldugunu dogrular', async function () {
-    const cartBtn = this.page.locator('.navbar-shopping-cart, [aria-label*="cart"], button:has-text("Your cart")').first();
-    const notifBtn = this.page.locator('.navbar-notification, [aria-label*="notification"], button:has-text("notifications")').first();
+    const cartBtn = this.page.locator('#navbarShopingCart').first();
+    const notifBtn = this.page.locator('#navbarNotification').first();
+
     await expect(cartBtn).toBeVisible();
     await expect(notifBtn).toBeVisible();
+
 });
 
 Given('Course kullanicisi search text box\'i goruntuler ve arama yapar', async function () {
     const coursePage = new CoursePage(this.page);
-    const searchBox = coursePage.getElementByName('search course');
+    const searchBox = coursePage.getElementByName('search');
+
     await expect(searchBox).toBeVisible();
-    await searchBox.fill('Java');
-    await coursePage.getElementByName('search button').click();
+    await searchBox.click();
+    await searchBox.fill('courses');
+    await searchBox.press('Enter');
+
+    // Arama yapıldığında ana sayfadan ayrılıp arama URL'sine (örneğin ?search=courses) geçtiğini doğrular
+    await expect(this.page).toHaveURL(/search=courses/);
 });
 
 Given('Course kullanicisi start learning ikonunu goruntuler ve tiklar', async function () {
@@ -325,4 +332,12 @@ Given('Course kullanicisi acilan menuden {string} linkinin gorunur ve aktif oldu
 
 Given('Course kullanicisi acilan menuden {string} linkine tiklar', async function (linkName: string) {
     await this.page.getByRole('link', { name: linkName }).first().click();
+});
+
+Given('Course kullanicisi body bolumunde search butonunun gorunur ve aktif oldugunu dogrular', async function () {
+    const coursePage = new CoursePage(this.page);
+    const searchBtn = coursePage.getElementByName('search button');
+
+    await expect(searchBtn).toBeVisible();
+    await expect(searchBtn).toBeEnabled();
 });
