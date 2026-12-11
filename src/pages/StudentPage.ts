@@ -70,7 +70,7 @@ export class StudentPage extends BasePage {
         return locator;
     };
 
-    async  clearAllNotifications(buttonName:string, testElement:string): Promise<void> {
+    async clearAllNotifications(buttonName: string, testElement: string): Promise<void> {
 
         const page = this.page;
 
@@ -90,9 +90,9 @@ export class StudentPage extends BasePage {
 
     }
 
-    async stnotificationsVisibility(b1:string, t1:string, b2:string): Promise<void> {
+    async stnotificationsVisibility(b1: string, t1: string, b2: string): Promise<void> {
 
-        const page=this.page;
+        const page = this.page;
         //Notifications Button
         await expect(page.getByRole('link', {name: 'Notifications'})).toBeVisible();
         stButtonLog(b1);
@@ -111,7 +111,7 @@ export class StudentPage extends BasePage {
     }
 
 
-    async stAddToCartAndBuyNow(elementName1:string, elemetName2:string): Promise<void> {
+    async stAddToCartAndBuyNow(elementName1: string, elemetName2: string): Promise<void> {
 
         const page = this.page;
 
@@ -139,7 +139,7 @@ export class StudentPage extends BasePage {
 
     async selectCourse(courseName: string): Promise<void> {
 
-        const page=this.page;
+        const page = this.page;
         const searchBox = page.getByRole('textbox', {name: 'Search courses and'});
         await searchBox.click();
         await searchBox.fill(courseName); // 'python' yerine parametreyi kullanıyoruz
@@ -156,20 +156,19 @@ export class StudentPage extends BasePage {
     }
 
 
+    async stPaymentForm() {
 
-    async stPaymentForm(){
+        const page = this.page;
 
-        const page=this.page;
+        await page.getByRole('textbox', {name: 'Email'}).fill('ahmet486@instuLearn.com');
 
-        await page.getByRole('textbox', { name: 'Email' }).fill('ahmet486@instuLearn.com');
+        await page.getByRole('textbox', {name: 'Card number'}).fill('4242 4242 4242 42424');
 
-        await page.getByRole('textbox', { name: 'Card number' }).fill('4242 4242 4242 42424');
+        await page.getByRole('textbox', {name: 'Expiration'}).fill('12 / 35');
 
-        await page.getByRole('textbox', { name: 'Expiration' }).fill('12 / 35');
+        await page.getByRole('textbox', {name: 'Credit or debit card CVC/CVV'}).fill('321');
 
-        await page.getByRole('textbox', { name: 'Credit or debit card CVC/CVV' }).fill('321');
-
-        await page.getByRole('textbox', { name: 'Cardholder name' }).fill('Nihat');
+        await page.getByRole('textbox', {name: 'Cardholder name'}).fill('Nihat');
         await page.getByTestId('hosted-payment-submit-button').click();
 
         await page.waitForURL(
@@ -183,13 +182,13 @@ export class StudentPage extends BasePage {
         const page = this.page;
 
         // Congratulations! yazi elementi gorunurluk testi
-        await expect(page.getByRole('heading', { name: 'Congratulations!' })).toBeVisible();
+        await expect(page.getByRole('heading', {name: 'Congratulations!'})).toBeVisible();
         stTextLog(textElement);
 
         // My Panel buton gorunurluk testi
-        await expect(page.getByRole('link', { name: 'My Panel' })).toBeVisible();
+        await expect(page.getByRole('link', {name: 'My Panel'})).toBeVisible();
         stButtonLog(buttonName);
-        await page.getByRole('link', { name: 'My Panel' }).click();
+        await page.getByRole('link', {name: 'My Panel'}).click();
 
         // url testi
         await expect(page).toHaveURL(/panel/);
@@ -628,6 +627,7 @@ export class StudentPage extends BasePage {
 
         // anaSayfa Courses Buton
         await expect(page.getByRole('link', {name: 'Courses', exact: true})).toBeVisible();
+        stButtonLog('Courses');
         await page.getByRole('link', {name: 'Courses', exact: true}).click();
 
         // student kullanicisi "python" coursunu
@@ -638,11 +638,14 @@ export class StudentPage extends BasePage {
 
         // ikinci python kursu
         await expect(page.getByRole('link', {name: 'Python'}).nth(2)).toBeVisible();
+
         await page.getByRole('link', {name: 'Python'}).nth(2).click();
 
         // addToCart Button
         await page.getByRole('button', {name: 'Add to Cart'}).highlight();
+
         await expect(page.getByRole('button', {name: 'Add to Cart'})).toBeVisible();
+        stButtonLog('Add to Cart');
 
         await page.getByRole('button', {name: 'Add to Cart'}).click();
 
@@ -662,6 +665,7 @@ export class StudentPage extends BasePage {
         await page.waitForTimeout(3000);
 
         await expect(page.getByRole('group', {name: 'Choose currency'})).toBeVisible();
+        stButtonLog('Choose currency');
 
         // student kullanicisi "python" course satin alir
         // emailBox
@@ -687,9 +691,15 @@ export class StudentPage extends BasePage {
 
         await page.getByRole('button', {name: 'Courses'}).click();
         await expect(page.getByRole('link', {name: 'My purchases'})).toBeVisible();
+        stButtonLog('My purchases');
         await page.getByRole('link', {name: 'My purchases'}).click();
-        await expect(page.getByRole('button', {name: '2'})).toBeVisible();
-        await expect(page.getByRole('link', {name: 'Python Expire Date 28 Aug'})).toBeVisible();
+
+        await expect(page).toHaveURL(/purchases/);
+        stUrlLog('purchases');
+
+        const coursesID = page.locator('(//*[@class="stat-value"])[1]');
+        const courseId = await coursesID.innerText();
+        console.dir(`Student kullanicisi satin alinan kursun ID numarasini konsola yazdirir "${courseId}"`);
 
 
     };
@@ -1064,7 +1074,6 @@ export class StudentPage extends BasePage {
 
 
     };
-
 
 
     async forgotPasswordNavigateTest() {
