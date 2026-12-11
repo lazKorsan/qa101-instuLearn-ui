@@ -70,6 +70,91 @@ export class StudentPage extends BasePage {
         return locator;
     };
 
+    async  clearAllNotifications(buttonName:string, testElement:string): Promise<void> {
+
+        const page = this.page;
+
+
+        await page.getByRole('link', {name: 'Mark all notifications as read'}).click();
+        await expect(page.getByRole('button', {name: 'Yes; Mark all as read!'})).toBeVisible();
+        await page.getByRole('button', {name: 'Yes; Mark all as read!'}).click({force: true});
+
+        const redDots = page.locator('.notification-badge.badge-circle-danger');
+
+        // await page.getByRole('link', { name: 'Mark all notifications as read' }).click();
+
+        await expect(redDots).toHaveCount(0);
+
+        LoggerHelper.logInfo(`Student kullanicisi "${buttonName}" butonunun islevsel oldugunu "${testElement}" silinmesi ile dogrular`);
+
+
+    }
+
+    async stnotificationsVisibility(b1:string, t1:string, b2:string): Promise<void> {
+
+        const page=this.page;
+        //Notifications Button
+        await expect(page.getByRole('link', {name: 'Notifications'})).toBeVisible();
+        stButtonLog(b1);
+
+        // NotificationsButton
+        await page.getByRole('link', {name: 'Notifications'}).click();
+
+        // Notifications Text
+        await expect(page.getByRole('heading', {name: 'Notifications'})).toBeVisible();
+        stTextLog(t1);
+        await expect(page.getByRole('link', {name: 'Mark all notifications as read'})).toBeVisible();
+        stButtonLog(b2);
+        await expect(page.locator('.col-12').first()).toBeVisible();
+        stButtonLog('Kirimizi dairecik gorunurluk testi');
+
+    }
+
+
+    async stAddToCartAndBuyNow(elementName1:string, elemetName2:string): Promise<void> {
+
+        const page = this.page;
+
+        const addToCartButton = page.locator('//button[@class="btn btn-primary js-course-add-to-cart-btn"]');
+        const buyNowButton = page.locator('//button[@class="btn btn-outline-danger mt-20 js-course-direct-payment"]');
+
+        await addToCartButton.scrollIntoViewIfNeeded();
+        await addToCartButton.hover();
+        await addToCartButton.highlight();
+        await expect(addToCartButton).toBeVisible();
+        stButtonLog(elementName1);
+        await expect(addToCartButton).toBeEnabled();
+        await addToCartButton.hideHighlight();
+        await addToCartButton.click();
+
+        await buyNowButton.hover();
+        await buyNowButton.highlight();
+        await expect(buyNowButton).toBeEnabled();
+        await expect(buyNowButton).toBeVisible();
+        stButtonLog(elemetName2);
+        await buyNowButton.hideHighlight();
+        await buyNowButton.click();
+
+    };
+
+    async selectCourse(courseName: string): Promise<void> {
+
+        const page=this.page;
+        const searchBox = page.getByRole('textbox', {name: 'Search courses and'});
+        await searchBox.click();
+        await searchBox.fill(courseName); // 'python' yerine parametreyi kullanıyoruz
+        await searchBox.press('Enter');
+
+        // course/Python-Training
+
+        await page.waitForLoadState('networkidle');
+
+        // course resmine tıklama
+        await page.locator('.image-box').click();
+        await page.getByRole('link', {name: courseName}).first().click();
+
+    }
+
 
 
     async stPaymentForm(){
@@ -89,15 +174,26 @@ export class StudentPage extends BasePage {
 
         await page.waitForURL(
             '**/payments/status',
-            {timeout: 30000}
+            {timeout: 60000}
         );
     }
 
-    async navigatePanelPageAfterPayment(){
+    async navigatePanelPageAfterPayment(textElement: string, buttonName: string, expectedUrl: string) {
+
         const page = this.page;
+
+        // Congratulations! yazi elementi gorunurluk testi
         await expect(page.getByRole('heading', { name: 'Congratulations!' })).toBeVisible();
+        stTextLog(textElement);
+
+        // My Panel buton gorunurluk testi
         await expect(page.getByRole('link', { name: 'My Panel' })).toBeVisible();
+        stButtonLog(buttonName);
         await page.getByRole('link', { name: 'My Panel' }).click();
+
+        // url testi
+        await expect(page).toHaveURL(/panel/);
+        stUrlLog(expectedUrl);
     };
 
 

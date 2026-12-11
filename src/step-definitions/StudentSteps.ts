@@ -496,20 +496,19 @@ Given(/^Student kullanicisi Account Balance alaninda tutarinin (\d+) oldugunu do
 
 });
 Given(/^Student kullanicisi financial Modul "([^"]*)"; "([^"]*)"; "([^"]*)"; "([^"]*)"; "([^"]*)" elemanlarinin gorunur oldugunu dogrular$/,
-    async function (modulItem1:string, modulItem2: string, modulItem3: string,modulItem4: string, modulItem5: string) {
+    async function (modulItem1: string, modulItem2: string, modulItem3: string, modulItem4: string, modulItem5: string) {
 
-    const studentPage = new StudentPage(this.page);
-    await studentPage.stFinancialVisibilitTest(
-        modulItem1,
-        modulItem2,
-        modulItem3,
-        modulItem4,
-        modulItem5,
-    )
+        const studentPage = new StudentPage(this.page);
+        await studentPage.stFinancialVisibilitTest(
+            modulItem1,
+            modulItem2,
+            modulItem3,
+            modulItem4,
+            modulItem5,
+        )
 
 
-
-});
+    });
 Given(/^Student kullanicisi Financial Documents bilgilerini konsola yazdirir$/, async function () {
 
     const page = this.page;
@@ -524,13 +523,13 @@ Given(/^Student kullanicisi identity and financial formunu doldurur$/, async fun
     await studentPage.stIdentityAndFinancialForm();
 
 });
-Given(/^Student kullanicisi "([^"]*)" mesaji ile formun dolduruldugunu dogrular$/, async function (reguestMessaj:string) {
+Given(/^Student kullanicisi "([^"]*)" mesaji ile formun dolduruldugunu dogrular$/, async function (reguestMessaj: string) {
 
     const page = this.page;
     await expect(page.getByRole('heading', {name: 'Request done successfully!'})).toBeVisible({timeout: 15000});
     LoggerHelper.logInfo(`Student kullanicisi "${reguestMessaj}" mesajin gorunurlugu ile hesabın tanımlandıgını dogrular`);
 });
-Given(/^Student kullanicisi tanimli hesabi siler$/,  async function () {
+Given(/^Student kullanicisi tanimli hesabi siler$/, async function () {
 
     const page = this.page;
     const studentPage = new StudentPage(page);
@@ -539,25 +538,24 @@ Given(/^Student kullanicisi tanimli hesabi siler$/,  async function () {
 });
 Given(/^Student kullanicisi "([^"]*)" mesaji ile hesabin silindigini dogrular$/, async function (expectedMesagge) {
     const page = this.page;
-    await expect(page.getByRole('heading', { name: 'Request done successfully!' })).toBeVisible({timeout:15000});
+    await expect(page.getByRole('heading', {name: 'Request done successfully!'})).toBeVisible({timeout: 15000});
     LoggerHelper.logInfo(`Student kullanicisi "${expectedMesagge}" mesaji le hesabin silindigini dogrular`)
 
 });
 Given(/^Student kullanicisi "([^"]*)"; "([^"]*)" yada "([^"]*)" uyeliklerinden birini secerek uyelik olusturur$/,
     async function (subscribeType1: string, subscribeType2: string, subscribeType3: string) {
 
-    const page = this.page;
-    const studentPage = new StudentPage(page);
+        const page = this.page;
+        const studentPage = new StudentPage(page);
 
-    await studentPage.subscribePlan(
-        subscribeType1,
-        subscribeType2,
-        subscribeType3,
-    );
+        await studentPage.subscribePlan(
+            subscribeType1,
+            subscribeType2,
+            subscribeType3,
+        );
 
 
-
-});
+    });
 Given(/^Student kullanicisi "([^"]*)" yazi elementi ile uyelik olustugunu dogrular$/, async function (expectedText: string) {
 
     const page = this.page;
@@ -565,5 +563,97 @@ Given(/^Student kullanicisi "([^"]*)" yazi elementi ile uyelik olustugunu dogrul
     await expect(page.locator('(//*[@class="section-title"])[1]')).toBeVisible();
     LoggerHelper.logInfo(`Student kullanicisi "${expectedText}" yazi elementinin gorunurlugu ile plan olusturuldugunu dogrular`)
 
+
+});
+Given(/^Student kullanicisi "([^"]*)" kurs secer$/, async function (courseName: string) {
+
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+    await studentPage.selectCourse(courseName);
+
+});
+Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" butonlarına tiklar$/, async function (buttonName1: string, buttonName2: string) {
+
+
+    const page = this.page;
+    await page.waitForTimeout(2000);
+
+    const studentPage = new StudentPage(page);
+    await studentPage.stAddToCartAndBuyNow(buttonName1, buttonName2);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" odeme methodunu secer$/, async function (paymentMethod: string) {
+
+    const page = this.page;
+    await expect(page.getByRole('heading', {name: 'Checkout'})).toBeVisible();
+    stTextLog('Checkout')
+
+    await expect(page.getByRole('heading', {name: 'Select a payment gateway'})).toBeVisible();
+    stTextLog('Select a payment gateway');
+
+    // stripe odeme turu secme methodlari
+    await expect(page.locator('.rounded-sm > img').first()).toBeVisible();
+    await page.locator('.rounded-sm > img').first().click();
+    await page.getByLabel('Pay with Stripe').check();
+    await expect(page.getByRole('button', {name: 'Start Payment'})).toBeVisible();
+    stButtonLog('Pay with Stripe');
+
+
+    // yukarıdaki kod blogunu bozmuyoruz.
+    // startPaymentButtonun aktif hale gelmesi için dinamik bir yontem
+    const startPaymentBtn = page.getByRole('button', {name: 'Start Payment'});
+
+
+    // once gorunur olmasını bekle
+    await expect(startPaymentBtn).toBeVisible();
+    LoggerHelper.logInfo(`Student kullanicisi "${startPaymentBtn}" butonun gornur oldugunu dogrular`);
+    //Once aktif olmasını bekleyen test
+    await expect(startPaymentBtn).toBeEnabled({timeout: 5000});
+    LoggerHelper.logInfo(`Student kullanicisi "${startPaymentBtn}" butonun aktif oldugunu dogrular`);
+
+    // aktif olduktan sonra tıklayabilirsin.
+    await startPaymentBtn.click();
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" odeme formunu doldurur$/, async function (formName: string) {
+
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+    await studentPage.stPaymentForm();
+    LoggerHelper.logInfo(`Student kullanicisi "${formName}" formunu doldurur`);
+
+
+});
+Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" butonlarinin gorunrlugunu dogrular "([^"]*)" sayfasina gider$/,
+    async function (textElement: string, buttonName: string, expectedUrl: string) {
+
+        const page = this.page;
+        const studentPage = new StudentPage(page);
+        await studentPage.navigatePanelPageAfterPayment(textElement, buttonName, expectedUrl);
+
+
+    });
+Given(/^Student kullanicisi "([^"]*)" buton "([^"]*)" yazi elementi ve "([^"]*)" butonunun gorunurlugunu dogrular$/,
+    async function (buttonName1: string, textElement: string, buttonName2: string) {
+
+        const page = this.page;
+        const studentPage = new StudentPage(page);
+        await studentPage.stnotificationsVisibility(
+            buttonName1,
+            textElement,
+            buttonName2
+        );
+
+    });
+Given(/^Student kullanicisi "([^"]*)" butonunun aktivesini "([^"]*)" elementinin silinmesi ile dogrular$/,
+    async function (buttonName1:string, testElement: string) {
+        const page = this.page;
+        const studentPage = new StudentPage(page);
+        await studentPage.clearAllNotifications(
+            buttonName1,
+            testElement
+        );
 
 });
