@@ -3,6 +3,36 @@ import {stButtonLog, stTextLog, StudentPage, stUrlLog} from "../../pages/Student
 import {Page} from '@playwright/test';
 
 
+test('ST045InformationTC01- InformaitonPage Visibilitiy Test', async ({page}) => {
+
+    // student kullanicisi anaSayfaya gider
+    const url = process.env.BASE_URL!;
+    await page.goto(url);
+
+    // student kullanicisi ogrenci hesabi olusturur
+    const studentPage = new StudentPage(page);
+    await studentPage.stStudentRegister(
+        process.env.NAME!,
+        process.env.PASSWORD!,
+    );
+
+    // student kullanicisi python course secer
+    await selectionCourse(page, 'Python');
+
+    // student kullanicis odeme icin Stripe secer
+    await selectStripe(page);
+
+    // student kullancisi odeme formunu dolsurur
+    await studentPage.stPaymentForm();
+    // student kullanicisi panel sayfasina gider
+    await studentPage.navigatePanelPageAfterPayment();
+
+    // student kullanicisi Notifications icin "Notification" buton, "Notifications" text ; "Mark all notifications as read" ve "Kirmizi dairecik" gorunurluk testlerini yapar
+    await notificationsVisibility(page);
+
+
+});
+
 test('Dashboard Elementleri Gorunurluk Testi', async ({page}) => {
 
     const url = process.env.BASE_URL!;
@@ -130,41 +160,7 @@ async function notificationsVisibility(page: Page): Promise<void> {
     stButtonLog('Kirimizi dairecik borunurluk testi');
 }
 
-test('fromMethod', async ({page}) => {
-
-    // student kullanicisi anaSayfaya gider
-    const url = process.env.BASE_URL!;
-    await page.goto(url);
-
-    // student kullanicisi ogrenci hesabi olusturur
-    const studentPage = new StudentPage(page);
-    await studentPage.stStudentRegister(
-        process.env.NAME!,
-        process.env.PASSWORD!,
-    );
-
-    // student kullanicisi python course secer
-    await selectionCourse(page, 'Python');
-
-    // student kullanicis odeme icin Stripe secer
-    await selectStripe(page);
-
-    // student kullancisi odeme formunu dolsurur
-    await studentPage.stPaymentForm();
-    // student kullanicisi panel sayfasina gider
-    await studentPage.navigatePanelPageAfterPayment();
-
-    // student kullanicisi Notifications icin "Notification" buton, "Notifications" text ; "Mark all notifications as read" ve "Kirmizi dairecik" gorunurluk testlerini yapar
-    await notificationsVisibility(page);
 
 
-});
 
-// export async function stSelectStripe(page:Page): Promise<void> {
-//
-//
-//     await page.locator('label').filter({hasText: 'Pay with Stripe'}).click();
-//     await page.locator('label').filter({hasText: 'Pay with Stripe'}).check();
-//     await page.getByRole('button', {name: 'Start Payment'}).click();
-// }
 
