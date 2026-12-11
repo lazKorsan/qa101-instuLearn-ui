@@ -579,7 +579,10 @@ Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" butonlarına tiklar$/, async 
     await page.waitForTimeout(2000);
 
     const studentPage = new StudentPage(page);
-    await studentPage.stAddToCartAndBuyNow(buttonName1, buttonName2);
+    await studentPage.stAddToCartAndBuyNow(
+        buttonName1,
+        buttonName2
+    );
 
 
 });
@@ -631,7 +634,11 @@ Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" butonlarinin gorunrlugunu dog
 
         const page = this.page;
         const studentPage = new StudentPage(page);
-        await studentPage.navigatePanelPageAfterPayment(textElement, buttonName, expectedUrl);
+        await studentPage.navigatePanelPageAfterPayment(
+            textElement,
+            buttonName,
+            expectedUrl
+        );
 
 
     });
@@ -655,5 +662,27 @@ Given(/^Student kullanicisi "([^"]*)" butonunun aktivesini "([^"]*)" elementinin
             buttonName1,
             testElement
         );
+
+});
+Given(/^Student kullanicisi "([^"]*)" butonu ve "([^"]*)" yazi elementinin gorunurlugu ile faturaya ulasilabildigini dogrular$/,
+    async function (buttonName1:string, testElement: string) {
+
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+    await studentPage.stOrderSummary(
+        buttonName1,
+        testElement,
+    );
+
+});
+Given(/^Student kullanicisi "([^"]*)" butonun gorunurlugu ve "([^"]*)" uzantısı ile videolara erisilebildigini dogrular$/,
+    async function (butonName:string, expectedUrl: string) {
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+    await studentPage.stVideoPage(
+        expectedUrl,
+        butonName
+    );
+
 
 });

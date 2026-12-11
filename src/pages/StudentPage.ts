@@ -70,6 +70,52 @@ export class StudentPage extends BasePage {
         return locator;
     };
 
+    async stVideoPage(expectedUrl: string, buttonName1: string): Promise<void> {
+
+        const page=this.page;
+        // Courses Button
+        await page.getByRole('button', { name: 'Courses' }).click();
+        await page.getByRole('link', { name: 'My purchases' }).click();
+        await expect(page.locator('div:nth-child(3) > .col-12 > .webinar-card > .webinar-card-body > div > .btn-group > .btn-transparent')).toBeVisible();
+        await page.locator('div:nth-child(3) > .col-12 > .webinar-card > .webinar-card-body > div > .btn-group > .btn-transparent').click();
+        const page1Promise = page.waitForEvent('popup');
+        await page.getByRole('link', { name: 'Learning page' }).click();
+        const page1 = await page1Promise;
+        await expect(page1.getByRole('link', { name: 'Course Page' })).toBeVisible();
+        stButtonLog(buttonName1);
+
+        await expect(page1).toHaveURL(/Python-Training/);
+        LoggerHelper.logInfo(`Student kullanicisi "${expectedUrl}" uzantısı ile videolara erisilebildigini dogrular`);
+
+
+    }
+
+
+    async stOrderSummary(buttonName1: string, textElement: string): Promise<void> {
+
+         const page=this.page;
+
+        await expect(page.getByRole('button', {name: 'Courses'})).toBeVisible();
+        await page.getByRole('button', {name: 'Courses'}).click();
+        await expect(page.getByRole('link', {name: 'My purchases'})).toBeVisible();
+        stButtonLog(buttonName1);
+        await expect(page.getByRole('link', {name: 'My comments'})).toBeVisible();
+        await expect(page.getByRole('link', {name: 'Favorites'})).toBeVisible();
+        await page.getByRole('link', {name: 'My purchases'}).click();
+        await expect(page.locator('.btn-group > .btn-transparent').first()).toBeVisible();
+        await expect(page.locator('.btn-group > .btn-transparent').first()).toBeVisible();
+        await page.locator('.btn-group > .btn-transparent').first().click();
+        await expect(page.getByRole('link', {name: 'Learning page'})).toBeVisible();
+        const page1Promise = page.waitForEvent('popup');
+        await page.getByRole('link', {name: 'Invoice'}).click();
+
+        const page1 = await page1Promise;
+        await expect(page1.getByText('Order Summary')).toBeVisible();
+        stTextLog(textElement);
+        LoggerHelper.logInfo('Student kullanicisi "Order Summary" yazi elementi ile faturaya ulasilabildigini dogrular')
+
+    }
+
     async clearAllNotifications(buttonName: string, testElement: string): Promise<void> {
 
         const page = this.page;
