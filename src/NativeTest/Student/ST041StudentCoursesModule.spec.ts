@@ -2,6 +2,111 @@ import {test, expect, Page} from '@playwright/test';
 import {stButtonLog, stTextLog, StudentPage} from "../../pages/StudentPage";
 import {LoggerHelper} from "../../utils/LoggerHelper";
 
+test.describe.serial('ST041StudentCoursesModuleTC06--> Favori Couse List ', () => {
+    //
+    let page: Page;
+
+    test.beforeAll(async ({browser}) => {
+        page = await browser.newPage();
+    });
+
+    test.afterAll(async () => {
+        await page.close();
+    });
+
+    test('ST041CoursesModuleTC01-->Student', async () => {
+        await page.goto(process.env.BASE_URL!);
+
+
+    });
+
+    test('Student Login', async () => {
+
+        const studentPage = new StudentPage(page);
+        await studentPage.stLoginWithMethod(
+            process.env.STUDENT_MAIL!,
+            process.env.PASSWORD!
+        );
+    });
+
+    test('Favori Course Listesi', async () => {
+
+        await page.getByRole('button', { name: 'Courses' }).click();
+        await expect(page.getByRole('link', { name: 'Favorites' })).toBeVisible();
+        await page.getByRole('link', { name: 'Favorites' }).click();
+        await expect(page.getByText('Favorite courses Web')).toBeVisible();
+        await expect(page.locator('div').filter({ hasText: 'Favorite courses Web' }).nth(2)).toBeVisible();
+
+       // todo ===============
+
+        await expect(page.getByRole('heading', { name: 'Favorite courses' })).toBeVisible();
+
+
+        const courseCards = page.locator('.webinar-card');
+        await expect(courseCards.first()).toBeVisible();
+
+        const cardCount = await courseCards.count();
+        const coursesSummary: Record<string, string>[] = [];
+
+        for (let i = 0; i < cardCount; i++) {
+            const card = courseCards.nth(i);
+
+
+            const image = card.locator('.image-box .img-cover');
+            const titleLocator = card.locator('h3');
+            const priceLocator = card.locator('.webinar-price-box .real, .webinar-price-box');
+
+            await expect(image).toBeVisible();
+            await expect(titleLocator).toBeVisible();
+            await expect(priceLocator.first()).toBeVisible();
+
+            const title = (await titleLocator.innerText()).trim();
+            const price = (await priceLocator.first().innerText()).trim();
+
+
+            const courseData: Record<string, string> = {
+                Title: title,
+                Price: price,
+            };
+
+
+            const statBlocks = card.locator('.d-flex.align-items-start.flex-column');
+            const statCount = await statBlocks.count();
+
+            for (let j = 0; j < statCount; j++) {
+                const block = statBlocks.nth(j);
+                const label = (await block.locator('.stat-title').innerText()).replace(':', '').trim();
+                const valueLocator = block.locator('.stat-value');
+
+
+                await expect(block.locator('.stat-title')).toBeVisible();
+
+                const value = (await valueLocator.innerText()).trim();
+
+
+                if (value.length > 0) {
+                    await expect(valueLocator).toBeVisible();
+                }
+
+                courseData[label] = value || '-';
+            }
+
+            coursesSummary.push(courseData);
+        }
+
+
+        console.table(coursesSummary);
+
+
+
+
+
+
+
+    });
+
+});
+
 
 // todo begin
 test.describe.serial('ST041StudentCoursesModuleTC05--> Naivgate Video Page ', () => {
