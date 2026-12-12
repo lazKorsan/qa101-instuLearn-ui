@@ -151,7 +151,7 @@ export class StudentPage extends BasePage {
         await page.getByRole('button', { name: 'Courses' }).click();
         await page.getByRole('link', { name: 'My purchases' }).click();
         await expect(page.locator('div:nth-child(3) > .col-12 > .webinar-card > .webinar-card-body > div > .btn-group > .btn-transparent')).toBeVisible();
-        await page.locator('div:nth-child(3) > .col-12 > .webinar-card > .webinar-card-body > div > .btn-group > .btn-transparent').click();
+        await page.locator('div:nth-child(4) > .col-12 > .webinar-card > .webinar-card-body > div > .btn-group > .btn-transparent').click();
         const page1Promise = page.waitForEvent('popup');
         await page.getByRole('link', { name: 'Learning page' }).click();
         const page1 = await page1Promise;
