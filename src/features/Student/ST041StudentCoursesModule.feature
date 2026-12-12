@@ -19,3 +19,8 @@ Feature: Kayıtlı bir kullanıcı (Student) olarak kurslarımı gorup yonetebil
       | btn         | url             |
       | Course Page | Python-Training |
 
+  @STO41StudentCoursesModulETC03
+  Scenario: Kurs videolarına erisim saglanabilmeli
+    * Student kullanicisi "BASE_URL" sayfasina gider
+    * Student kullanicisi "STUDENT_MAIL" ve "PASSWORD" degerleri ile siteye giris yapar
+    * Student kullanicisi Favorites sayfasinda favori kurslari listelere

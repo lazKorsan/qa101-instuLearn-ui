@@ -686,3 +686,10 @@ Given(/^Student kullanicisi "([^"]*)" butonun gorunurlugu ve "([^"]*)" uzantÄ±sÄ
 
 
 });
+Given(/^Student kullanicisi Favorites sayfasinda favori kurslari listelere$/, async function () {
+
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+    await studentPage.stfavoriCourseList();
+
+});

@@ -70,6 +70,80 @@ export class StudentPage extends BasePage {
         return locator;
     };
 
+    async stfavoriCourseList(){
+
+      const page=this.page;
+        await page.getByRole('button', { name: 'Courses' }).click();
+        await expect(page.getByRole('link', { name: 'Favorites' })).toBeVisible();
+        await page.getByRole('link', { name: 'Favorites' }).click();
+        await expect(page.getByText('Favorite courses Web')).toBeVisible();
+        await expect(page.locator('div').filter({ hasText: 'Favorite courses Web' }).nth(2)).toBeVisible();
+
+        // todo ===============
+
+        await expect(page.getByRole('heading', { name: 'Favorite courses' })).toBeVisible();
+
+
+        const courseCards = page.locator('.webinar-card');
+        await expect(courseCards.first()).toBeVisible();
+
+        const cardCount = await courseCards.count();
+        const coursesSummary: Record<string, string>[] = [];
+
+        for (let i = 0; i < cardCount; i++) {
+            const card = courseCards.nth(i);
+
+
+            const image = card.locator('.image-box .img-cover');
+            const titleLocator = card.locator('h3');
+            const priceLocator = card.locator('.webinar-price-box .real, .webinar-price-box');
+
+            await expect(image).toBeVisible();
+            await expect(titleLocator).toBeVisible();
+            await expect(priceLocator.first()).toBeVisible();
+
+            const title = (await titleLocator.innerText()).trim();
+            const price = (await priceLocator.first().innerText()).trim();
+
+
+            const courseData: Record<string, string> = {
+                Title: title,
+                Price: price,
+            };
+
+
+            const statBlocks = card.locator('.d-flex.align-items-start.flex-column');
+            const statCount = await statBlocks.count();
+
+            for (let j = 0; j < statCount; j++) {
+                const block = statBlocks.nth(j);
+                const label = (await block.locator('.stat-title').innerText()).replace(':', '').trim();
+                const valueLocator = block.locator('.stat-value');
+
+
+                await expect(block.locator('.stat-title')).toBeVisible();
+
+                const value = (await valueLocator.innerText()).trim();
+
+
+                if (value.length > 0) {
+                    await expect(valueLocator).toBeVisible();
+                }
+
+                courseData[label] = value || '-';
+            }
+
+            coursesSummary.push(courseData);
+        }
+
+
+        console.table(coursesSummary);
+
+
+
+
+    };
+
     async stVideoPage(expectedUrl: string, buttonName1: string): Promise<void> {
 
         const page=this.page;
