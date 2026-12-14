@@ -276,10 +276,10 @@ export class StorePage extends BasePage {
         LoggerHelper.logInfo(`Generated email ID for registration test: ${mailID}`);
 
         const role = 'visitor';
-        const dynamicStudentMail = `${name}.${role}.${mailID}@instuLearn.com`;
-        LoggerHelper.logInfo(`Generated dynamic email address for registration test: ${dynamicStudentMail}`);
+        const dynamicVisitorMail = `${name}.${role}.${mailID}@instuLearn.com`;
+        LoggerHelper.logInfo(`Generated dynamic email address for registration test: ${dynamicVisitorMail}`);
 
-        await page.getByRole('textbox', {name: 'Email :'}).fill(dynamicStudentMail);
+        await page.getByRole('textbox', {name: 'Email :'}).fill(dynamicVisitorMail);
 
         await page.getByRole('textbox').nth(2).fill(name);
 
