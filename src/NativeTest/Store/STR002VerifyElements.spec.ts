@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import {StorePage} from "../../pages/StorePage";
 import {ReusableMethods} from "../../utils/ReusableMethods";
 
-test('ST002VerifyElements TC01 - Verify that the top bar elements are visible and enabled', async ({ page }) => {
+test('STR002VerifyElements TC01 - Verify that the top bar elements are visible and enabled', async ({ page }) => {
 
     const storePage = new StorePage(page);
     await page.goto(process.env.BASE_URL!);
@@ -27,7 +27,7 @@ const menuItems = [
 ];
 
 for (const item of menuItems) {
-    test(`ST002VerifyElements TC02 - Menu navigation test: ${item.elementName}`, async ({ page }) => {
+    test(`STR002VerifyElements TC02 - Menu navigation test: ${item.elementName}`, async ({ page }) => {
         const reusableMethods = new ReusableMethods(page);
         const storePage = new StorePage(page);
 
@@ -47,7 +47,7 @@ for (const item of menuItems) {
     });
 }
 
-test('ST002VerifyElements TC03 - Courses filter checkboxes should be visible and enabled', async ({ page }) => {
+test('STR002VerifyElements TC03 - Courses filter checkboxes should be visible and enabled', async ({ page }) => {
     const storePage = new StorePage(page);
     const reusableMethods = new ReusableMethods(page);
 
