@@ -32,6 +32,7 @@ export class QuizPage extends BasePage {
             'forgot password': page.getByRole('link', { name: 'Forgot your password' }),
             'login form text': page.getByText('Log in to your account'),
             'invalid email error': page.getByText('The selected email is invalid'),
+            'logout': page.getByRole('link', { name: 'Log out', exact: true }),
         };
     }
 
@@ -132,5 +133,9 @@ export class QuizPage extends BasePage {
     async qzVerifyLoggedIn(): Promise<void> {
         await expect(this.page).toHaveURL(/\/panel/);
         LoggerHelper.logInfo('Quiz kullanicisi basariyla giris yaptigini (panel sayfasinda oldugunu) dogrular');
+    }
+    async qzLogout() {
+        await this.getElementByName('logout').click();
+        LoggerHelper.logInfo('Quiz kullanicisi Log out linkine tiklar');
     }
 }
