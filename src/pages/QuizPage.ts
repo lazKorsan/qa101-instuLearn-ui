@@ -33,6 +33,7 @@ export class QuizPage extends BasePage {
             'login form text': page.getByText('Log in to your account'),
             'invalid email error': page.getByText('The selected email is invalid'),
             'logout': page.getByRole('link', { name: 'Log out', exact: true }),
+            'signup': page.getByRole('link', { name: 'Signup', exact: true }),
         };
     }
 
@@ -137,5 +138,13 @@ export class QuizPage extends BasePage {
     async qzLogout() {
         await this.getElementByName('logout').click();
         LoggerHelper.logInfo('Quiz kullanicisi Log out linkine tiklar');
+    }
+    async qzVerifyLinkOpensInNewTab(elementName: string, expectedUrl: RegExp) {
+        const newTabPromise = this.page.waitForEvent('popup');   // 1. yeni sekmeyi beklemeye basla
+        await this.getElementByName(elementName).click();               // 2. linke tikla
+        const newTab = await newTabPromise;                      // 3. acilan sekmeyi yakala
+        await expect(newTab).toHaveURL(expectedUrl);                    // 4. yeni sekmenin adresini dogrula
+        LoggerHelper.logInfo(`Quiz kullanicisi "${elementName}" linkine tiklar ve yeni sekmede dogru sayfanin acildigini dogrular`);
+        await newTab.close();                                    // 5. yeni sekmeyi kapat
     }
 }
