@@ -34,6 +34,10 @@ export class QuizPage extends BasePage {
             'invalid email error': page.getByText('The selected email is invalid'),
             'logout': page.getByRole('link', { name: 'Log out', exact: true }),
             'signup': page.getByRole('link', { name: 'Signup', exact: true }),
+            'password recovery heading': page.getByRole('heading', { name: 'Password Recovery', exact: true }),
+            'reset password button': page.getByRole('button', { name: 'Reset Password', exact: true }),
+            'forget password login': page.getByRole('link', { name: 'Login', exact: true }).nth(1),   // ikinci Login linki (ust bardaki degil) - kirilgan, ileride iyilestir
+            'email reset message': page.getByText('Request done successfully!'),
         };
     }
 
@@ -146,5 +150,10 @@ export class QuizPage extends BasePage {
         await expect(newTab).toHaveURL(expectedUrl);                    // 4. yeni sekmenin adresini dogrula
         LoggerHelper.logInfo(`Quiz kullanicisi "${elementName}" linkine tiklar ve yeni sekmede dogru sayfanin acildigini dogrular`);
         await newTab.close();                                    // 5. yeni sekmeyi kapat
+    }
+    async qzRequestPasswordReset(email: string) {
+        await this.getElementByName('email box').fill(email);      // mail kutusuna yaz
+        await this.getElementByName('reset password button').click();          // Reset Password butonuna tikla
+        LoggerHelper.logInfo('Quiz kullanicisi mailini girer ve Reset Password butonuna tiklar');
     }
 }
