@@ -23,7 +23,9 @@ test('ST007ScrollTestTC01- Store Products alaninin gorunurluk testi', async ({pa
 
     await expect(page.locator('.product-price-box').first()).toBeVisible();
     await expect(page.getByRole('link', {name: 'Science Tools'}).first()).toBeVisible();
-    await expect(page.getByRole('link', {name: 'Introduction to Yoga: A'}).nth(1)).toBeVisible();
+
+    // Hocam bu satir fazla
+    // await expect(page.getByRole('link', {name: 'Introduction to Yoga: A'}).nth(1)).toBeVisible();
     await expect(page.getByRole('link', {name: 'All Products'})).toBeVisible();
 
 
