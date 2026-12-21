@@ -36,8 +36,10 @@ export class QuizPage extends BasePage {
             'signup': page.getByRole('link', { name: 'Signup', exact: true }),
             'password recovery heading': page.getByRole('heading', { name: 'Password Recovery', exact: true }),
             'reset password button': page.getByRole('button', { name: 'Reset Password', exact: true }),
-            'forget password login': page.getByRole('link', { name: 'Login', exact: true }).nth(1),   // ikinci Login linki (ust bardaki degil) - kirilgan, ileride iyilestir
+            'form login link': page.getByRole('link', { name: 'Login', exact: true }).nth(1),   // ikinci Login linki (ust bardaki degil) - kirilgan, ileride iyilestir
             'email reset message': page.getByText('Request done successfully!'),
+            'register page signup heading': page.getByRole('heading', { name: 'Signup', exact: true }),
+            'register page signup button': page.getByRole('button', { name: 'Signup', exact: true }),
         };
     }
 

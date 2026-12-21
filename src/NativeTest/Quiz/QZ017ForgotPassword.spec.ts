@@ -32,6 +32,6 @@ test('QZ017 TC04 - Forget password sayfasindan Login sayfasina gecis yapilabilme
     const quizPage = new QuizPage(page);
 
     await quizPage.qzVerifyLinksNavigation(`${process.env.BASE_URL}forget-password`, {
-        'forget password login': /\/login/,
+        'form login link': /\/login/,
     });
 });
