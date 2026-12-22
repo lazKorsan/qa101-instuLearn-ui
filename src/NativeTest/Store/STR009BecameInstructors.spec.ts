@@ -1,5 +1,6 @@
 import {expect, test} from "@playwright/test";
 import {LoggerHelper} from "../../utils/LoggerHelper";
+import {StorePage} from "../../pages/StorePage";
 
 
 test('ST009BecameInstructorsTC01 - Home Page Body Become Instructor Visibility Test', async ({ page }) => {
@@ -23,5 +24,62 @@ test('ST009BecameInstructorsTC01 - Home Page Body Become Instructor Visibility T
     LoggerHelper.logInfo('The visitor verifies that the "Become an instructor" image element is visible.'); // 4
 });
 
+test('ST009BecameInstructorsTC02 - Home Page Body Become Instructor Visibility Test', async ({ page }) => {
+
+    await page.goto(process.env.BASE_URL!);
+
+    const storePage = new StorePage(page);
+
+    await storePage.stBodyBecomeInstructorVisibleTest(
+        'Become an instructor',
+        'Are you interested to be a',
+        'Become an Instructor',
+        'Become an instructor'
+    );
+});
+
+
+test('ST009BecameInstructorsTC03 - Home Page Body Become Instructor Button Navigation Test', async ({ page }) => {
+    await page.goto(process.env.BASE_URL!);
+
+    await expect(page.getByRole('link', { name: 'Become an Instructor' })).toBeVisible();
+
+    await page.getByRole('link', { name: 'Become an Instructor' }).click();
+
+    await expect(page).toHaveURL(/login/);
+
+    LoggerHelper.logInfo('The visitor verifies that clicking the "Become an Instructor" button redirects to the Login page.');
+});
+
+
+test('ST009BecameInstructorsTC04 - Home Page Body Become Instructor Button Navigation Test', async ({ page }) => {
+    await page.goto(process.env.BASE_URL!);
+
+    const elementName = "Become an instructor";
+    const expectedUrl = 'login';
+
+    const bodyBecomeInstructorButton = page.getByRole('link', { name: elementName });
+
+    await bodyBecomeInstructorButton.hover();
+    await bodyBecomeInstructorButton.highlight();
+
+    await expect(page.getByRole('link', { name: elementName })).toBeVisible();
+
+    await page.getByRole('link', { name: 'Become an Instructor' }).click();
+
+    await expect(page).toHaveURL(new RegExp(expectedUrl));
+
+    LoggerHelper.logInfo('The visitor verifies that clicking the "Become an Instructor" button redirects to the Login page.');
+});
+
+test('ST009BecameInstructorsTC05 - Home Page Body Become Instructor Button Navigation Test', async ({ page }) => {
+
+    await page.goto(process.env.BASE_URL!);
+
+    const storePage = new StorePage(page);
+
+    await storePage.stBodyBecomeInstructorNavigateTest('Become an Instructor', 'login');
+
+});
 
 
