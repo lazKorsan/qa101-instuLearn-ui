@@ -40,6 +40,21 @@ export class QuizPage extends BasePage {
             'email reset message': page.getByText('Request done successfully!'),
             'register page signup heading': page.getByRole('heading', { name: 'Signup', exact: true }),
             'register page signup button': page.getByRole('button', { name: 'Signup', exact: true }),
+            'student account button': page.getByText('Student', { exact: true }),
+            'instructor account button': page.getByText('Instructor', { exact: true }),
+            'organization account button': page.getByText('Organization', { exact: true }),
+            'email error message': page.getByText('The email field is required.'),
+            'full name error message': page.getByText('The full name field is'),
+            'password error message': page.getByText('The password field is'),
+            'retype password error message': page.getByText('The password confirmation'),
+            'full name box': page.locator('input[name="full_name"]'),
+            'register email box': page.getByRole('textbox', { name: 'Email :', exact: true }),
+            'register password box': page.getByRole('textbox', { name: 'Password:', exact: true }),
+            'register retype password box': page.getByRole('textbox', { name: 'Retype Password:', exact: true }),
+            'term error message': page.getByText('The term field is required.').filter({ visible: true }),
+            'terms checkbox': page.getByRole('checkbox', { name: 'I agree with terms & rules' }),
+            'email format error message': page.getByText('The email must be a valid email address.'),
+            'password length error message': page.getByText('The password must be at least 6 characters.'),
         };
     }
 
@@ -157,5 +172,30 @@ export class QuizPage extends BasePage {
         await this.getElementByName('email box').fill(email);      // mail kutusuna yaz
         await this.getElementByName('reset password button').click();          // Reset Password butonuna tikla
         LoggerHelper.logInfo('Quiz kullanicisi mailini girer ve Reset Password butonuna tiklar');
+    }
+    async qzClickElement(elementName: string) {
+        await this.getElementByName(elementName).click();
+        LoggerHelper.logInfo(`Quiz kullanicisi "${elementName}" elementine tiklar`);
+    }
+    async qzFillElement(elementName: string, text: string) {
+        await this.getElementByName(elementName).fill(text);
+        LoggerHelper.logInfo(`Quiz kullanicisi "${elementName}" alanina "${text}" yazar`);
+    }
+    async qzCheckElement(elementName: string) {
+        await this.getElementByName(elementName).check();
+        LoggerHelper.logInfo(`Quiz kullanicisi "${elementName}" secenegini secer`);
+    }
+    async qzForceCheckElement(elementName: string) {
+        // Ozel tasarim onay kutusu: input'un ustunde label, label'in icinde link var.
+        // Normal check() tiklayamiyor, bu yuzden force kullaniliyor.
+        await this.getElementByName(elementName).check({ force: true });
+        LoggerHelper.logInfo(`Quiz kullanicisi "${elementName}" kutusunu isaretler (force)`);
+    }
+
+    async qzVerifyElementsChecked(elementNames: string[]) {
+        for (const name of elementNames) {
+            await expect(this.getElementByName(name)).toBeChecked();
+            LoggerHelper.logInfo(`Quiz kullanicisi "${name}" seceneginin secili oldugunu dogrular`);
+        }
     }
 }
