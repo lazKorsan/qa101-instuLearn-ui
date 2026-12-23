@@ -55,6 +55,7 @@ export class QuizPage extends BasePage {
             'terms checkbox': page.getByRole('checkbox', { name: 'I agree with terms & rules' }),
             'email format error message': page.getByText('The email must be a valid email address.'),
             'password length error message': page.getByText('The password must be at least 6 characters.'),
+            'become instructor': page.getByRole('link', { name: 'Become instructor', exact: true }),
         };
     }
 
@@ -196,6 +197,12 @@ export class QuizPage extends BasePage {
         for (const name of elementNames) {
             await expect(this.getElementByName(name)).toBeChecked();
             LoggerHelper.logInfo(`Quiz kullanicisi "${name}" seceneginin secili oldugunu dogrular`);
+        }
+    }
+    async qzVerifyElementsHidden(elementNames: string[]) {
+        for (const name of elementNames) {
+            await expect(this.getElementByName(name)).toBeHidden();
+            LoggerHelper.logInfo(`Quiz kullanicisi "${name}" elementinin gorunmedigini dogrular`);
         }
     }
 }
