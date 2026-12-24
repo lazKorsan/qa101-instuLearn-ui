@@ -14,7 +14,7 @@
               (Upcoming,Free,Discount,Download,Newest,Type,More Actions) görünür ve aktif olmalı.
 
       * Course kullanicisi "BASE_URL" sayfasina giris yapar
-      * Course kullanicisi "<linkAdi>" linkine tiklar
+      * Course kullanicisi "<linkAdi>" linkini tiklar
       * Course kullanicisi acilan sayfada "<filtreler>" seceneklerinin gorunur ve aktif oldugunu dogrular
 
       Examples:

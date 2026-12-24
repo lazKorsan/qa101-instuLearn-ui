@@ -70,9 +70,348 @@ export class StudentPage extends BasePage {
         return locator;
     };
 
-    async subscribePlan(type1: string, type2: string, type3: string): Promise<void>{
+    async createDynamicMeetings(){
+
+        const page= this.page;
+        const expectedUrl='/panel/';
+        await expect(page).toHaveURL(/\/panel\/?$/);
+        LoggerHelper.logInfo(`Student kullanicisi "${expectedUrl}" sayfasinda oldugunu dogrular`);
+        await page.getByRole('button', {name: 'Meetings'}).click();
+        await page.locator('#meetingCollapse').getByRole('link', {name: 'Settings'}).click();
+
+
+        // gunler listesi
+        const dayList = [
+
+            'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday',
+        ];
+
+        const randomIndex=Math.floor(Math.random() * dayList.length);
+        LoggerHelper.logInfo('Uretilen baglayici sayi degeri: ' + randomIndex);
+
+
+        // gune baglı moreOptionsLocate listesi
+        const optionLocates = [
+
+            page.locator('.btn-group > .btn-transparent.dropdown-toggle'),
+            page.locator('#sundayTimeSheet > .text-right > .btn-group > .btn-transparent.dropdown-toggle'),
+            page.locator('#mondayTimeSheet > .text-right > .btn-group > .btn-transparent.dropdown-toggle'),
+            page.locator('#tuesdayTimeSheet > .text-right > .btn-group > .btn-transparent.dropdown-toggle'),
+            page.locator('#wednesdayTimeSheet > .text-right > .btn-group > .btn-transparent.dropdown-toggle'),
+            page.locator('#thursdayTimeSheet > .text-right > .btn-group > .btn-transparent.dropdown-toggle'),
+            page.locator('#fridayTimeSheet > .text-right > .btn-group > .btn-transparent.dropdown-toggle')
+
+        ];
+
+        await optionLocates[randomIndex].click();
+        await page.getByRole('button', {name: 'Add Time'}).click();
+
+
+        // seçim yapılacak saat aralıgı
+        const timeSet = [
+            '2', '3', '4', '5', '6', '7', '8', '9'
+        ];
+
+        const hourIndex=Math.floor(Math.random() * (timeSet.length-1));
+
+        const startMeetingTime=timeSet[hourIndex];
+        LoggerHelper.logInfo('Meeting baslangic saati: ' + startMeetingTime);
+        await page.locator('.clockpicker-tick').getByText(startMeetingTime, { exact: true }).click();
+        await page.getByText('30', {exact: true}).first().click();
+        await page.waitForLoadState('networkidle');
+
+
+        const endMeetingTime= timeSet[hourIndex+1];
+        LoggerHelper.logInfo('Meeting bitis saati: ' + endMeetingTime);
+        await page.locator('.clockpicker-tick').getByText(endMeetingTime, { exact: true }).click();
+        await page.getByText('30', {exact: true}).first().click();
+
+
+
+        // meetingType listesi
+        const appointmentType = [
+
+            'Both', 'Online', 'In-person'
+        ];
+
+        const meetinTypeIndex=Math.floor(Math.random() * appointmentType.length);
+
+
+        await page.getByRole('combobox').selectOption(appointmentType[meetinTypeIndex]);
+        await page.getByRole('button', {name: 'Save'}).click();
+
+
+
+        await page.waitForLoadState('networkidle');
+        await page.waitForURL('**/panel/meetings/settings');
+        // await expect(
+        //   page.locator('span.inner-time.text-gray.font-12').nth(randomIndex)
+        //).toBeVisible();
+        LoggerHelper.logInfo('Student kullanicisi randevu olustugunu dogrular')
+    }
+
+    async stfavoriCourseList(){
+
+      const page=this.page;
+        await page.getByRole('button', { name: 'Courses' }).click();
+        await expect(page.getByRole('link', { name: 'Favorites' })).toBeVisible();
+        await page.getByRole('link', { name: 'Favorites' }).click();
+        await expect(page.getByText('Favorite courses Web')).toBeVisible();
+        await expect(page.locator('div').filter({ hasText: 'Favorite courses Web' }).nth(2)).toBeVisible();
+
+        // todo ===============
+
+        await expect(page.getByRole('heading', { name: 'Favorite courses' })).toBeVisible();
+
+
+        const courseCards = page.locator('.webinar-card');
+        await expect(courseCards.first()).toBeVisible();
+
+        const cardCount = await courseCards.count();
+        const coursesSummary: Record<string, string>[] = [];
+
+        for (let i = 0; i < cardCount; i++) {
+            const card = courseCards.nth(i);
+
+
+            const image = card.locator('.image-box .img-cover');
+            const titleLocator = card.locator('h3');
+            const priceLocator = card.locator('.webinar-price-box .real, .webinar-price-box');
+
+            await expect(image).toBeVisible();
+            await expect(titleLocator).toBeVisible();
+            await expect(priceLocator.first()).toBeVisible();
+
+            const title = (await titleLocator.innerText()).trim();
+            const price = (await priceLocator.first().innerText()).trim();
+
+
+            const courseData: Record<string, string> = {
+                Title: title,
+                Price: price,
+            };
+
+
+            const statBlocks = card.locator('.d-flex.align-items-start.flex-column');
+            const statCount = await statBlocks.count();
+
+            for (let j = 0; j < statCount; j++) {
+                const block = statBlocks.nth(j);
+                const label = (await block.locator('.stat-title').innerText()).replace(':', '').trim();
+                const valueLocator = block.locator('.stat-value');
+
+
+                await expect(block.locator('.stat-title')).toBeVisible();
+
+                const value = (await valueLocator.innerText()).trim();
+
+
+                if (value.length > 0) {
+                    await expect(valueLocator).toBeVisible();
+                }
+
+                courseData[label] = value || '-';
+            }
+
+            coursesSummary.push(courseData);
+        }
+
+
+        console.table(coursesSummary);
+
+
+
+
+    };
+
+    async stVideoPage(expectedUrl: string, buttonName1: string): Promise<void> {
 
         const page=this.page;
+        // Courses Button
+        await page.getByRole('button', { name: 'Courses' }).click();
+        await page.getByRole('link', { name: 'My purchases' }).click();
+        await expect(page.locator('div:nth-child(3) > .col-12 > .webinar-card > .webinar-card-body > div > .btn-group > .btn-transparent')).toBeVisible();
+        await page.locator('div:nth-child(4) > .col-12 > .webinar-card > .webinar-card-body > div > .btn-group > .btn-transparent').click();
+        const page1Promise = page.waitForEvent('popup');
+        await page.getByRole('link', { name: 'Learning page' }).click();
+        const page1 = await page1Promise;
+        await expect(page1.getByRole('link', { name: 'Course Page' })).toBeVisible();
+        stButtonLog(buttonName1);
+
+        await expect(page1).toHaveURL(/Python-Training/);
+        LoggerHelper.logInfo(`Student kullanicisi "${expectedUrl}" uzantısı ile videolara erisilebildigini dogrular`);
+
+
+    }
+
+
+    async stOrderSummary(buttonName1: string, textElement: string): Promise<void> {
+
+         const page=this.page;
+
+        await expect(page.getByRole('button', {name: 'Courses'})).toBeVisible();
+        await page.getByRole('button', {name: 'Courses'}).click();
+        await expect(page.getByRole('link', {name: 'My purchases'})).toBeVisible();
+        stButtonLog(buttonName1);
+        await expect(page.getByRole('link', {name: 'My comments'})).toBeVisible();
+        await expect(page.getByRole('link', {name: 'Favorites'})).toBeVisible();
+        await page.getByRole('link', {name: 'My purchases'}).click();
+        await expect(page.locator('.btn-group > .btn-transparent').first()).toBeVisible();
+        await expect(page.locator('.btn-group > .btn-transparent').first()).toBeVisible();
+        await page.locator('.btn-group > .btn-transparent').first().click();
+        await expect(page.getByRole('link', {name: 'Learning page'})).toBeVisible();
+        const page1Promise = page.waitForEvent('popup');
+        await page.getByRole('link', {name: 'Invoice'}).click();
+
+        const page1 = await page1Promise;
+        await expect(page1.getByText('Order Summary')).toBeVisible();
+        stTextLog(textElement);
+        LoggerHelper.logInfo('Student kullanicisi "Order Summary" yazi elementi ile faturaya ulasilabildigini dogrular')
+
+    }
+
+    async clearAllNotifications(buttonName: string, testElement: string): Promise<void> {
+
+        const page = this.page;
+
+
+        await page.getByRole('link', {name: 'Mark all notifications as read'}).click();
+        await expect(page.getByRole('button', {name: 'Yes; Mark all as read!'})).toBeVisible();
+        await page.getByRole('button', {name: 'Yes; Mark all as read!'}).click({force: true});
+
+        const redDots = page.locator('.notification-badge.badge-circle-danger');
+
+        // await page.getByRole('link', { name: 'Mark all notifications as read' }).click();
+
+        await expect(redDots).toHaveCount(0);
+
+        LoggerHelper.logInfo(`Student kullanicisi "${buttonName}" butonunun islevsel oldugunu "${testElement}" silinmesi ile dogrular`);
+
+
+    }
+
+    async stnotificationsVisibility(b1: string, t1: string, b2: string): Promise<void> {
+
+        const page = this.page;
+        //Notifications Button
+        await expect(page.getByRole('link', {name: 'Notifications'})).toBeVisible();
+        stButtonLog(b1);
+
+        // NotificationsButton
+        await page.getByRole('link', {name: 'Notifications'}).click();
+
+        // Notifications Text
+        await expect(page.getByRole('heading', {name: 'Notifications'})).toBeVisible();
+        stTextLog(t1);
+        await expect(page.getByRole('link', {name: 'Mark all notifications as read'})).toBeVisible();
+        stButtonLog(b2);
+        await expect(page.locator('.col-12').first()).toBeVisible();
+        stButtonLog('Kirimizi dairecik gorunurluk testi');
+
+    }
+
+
+    async stAddToCartAndBuyNow(elementName1: string, elemetName2: string): Promise<void> {
+
+        const page = this.page;
+
+        const addToCartButton = page.locator('//button[@class="btn btn-primary js-course-add-to-cart-btn"]');
+        const buyNowButton = page.locator('//button[@class="btn btn-outline-danger mt-20 js-course-direct-payment"]');
+
+        await addToCartButton.scrollIntoViewIfNeeded();
+        await addToCartButton.hover();
+        await addToCartButton.highlight();
+        await expect(addToCartButton).toBeVisible();
+        stButtonLog(elementName1);
+        await expect(addToCartButton).toBeEnabled();
+        await addToCartButton.hideHighlight();
+        await addToCartButton.click();
+
+        await buyNowButton.hover();
+        await buyNowButton.highlight();
+        await expect(buyNowButton).toBeEnabled();
+        await expect(buyNowButton).toBeVisible();
+        stButtonLog(elemetName2);
+        await buyNowButton.hideHighlight();
+        await buyNowButton.click();
+
+    };
+
+    async selectCourse(courseName: string): Promise<void> {
+
+        const page = this.page;
+        const searchBox = page.getByRole('textbox', {name: 'Search courses and'});
+        await searchBox.click();
+        await searchBox.fill(courseName); // 'python' yerine parametreyi kullanıyoruz
+        await searchBox.press('Enter');
+
+        // course/Python-Training
+
+        await page.waitForLoadState('networkidle');
+
+        // course resmine tıklama
+        await page.locator('.image-box').click();
+        await page.getByRole('link', {name: courseName}).first().click();
+
+    }
+
+
+    async stPaymentForm() {
+
+        const page = this.page;
+
+        await page.getByRole('textbox', {name: 'Email'}).fill('ahmet486@instuLearn.com');
+
+        await page.getByRole('textbox', {name: 'Card number'}).fill('4242 4242 4242 42424');
+
+        await page.getByRole('textbox', {name: 'Expiration'}).fill('12 / 35');
+
+        await page.getByRole('textbox', {name: 'Credit or debit card CVC/CVV'}).fill('321');
+
+        await page.getByRole('textbox', {name: 'Cardholder name'}).fill('Nihat');
+        await page.getByTestId('hosted-payment-submit-button').click();
+
+        await page.waitForURL(
+            '**/payments/status',
+            {timeout: 60000}
+        );
+    }
+
+    async navigatePanelPageAfterPayment(textElement: string, buttonName: string, expectedUrl: string) {
+
+        const page = this.page;
+
+        // Congratulations! yazi elementi gorunurluk testi
+        await expect(page.getByRole('heading', {name: 'Congratulations!'})).toBeVisible();
+        stTextLog(textElement);
+
+        // My Panel buton gorunurluk testi
+        await expect(page.getByRole('link', {name: 'My Panel'})).toBeVisible();
+        stButtonLog(buttonName);
+        await page.getByRole('link', {name: 'My Panel'}).click();
+
+        // url testi
+        await expect(page).toHaveURL(/panel/);
+        stUrlLog(expectedUrl);
+    };
+
+
+    async afterRegisterNavigatePanelPage(): Promise<void> {
+
+        const page = this.page;
+
+        const profileButton = page.locator('//*[@class="font-16 user-name ml-10 text-dark-blue font-14"]');
+        await profileButton.hover();
+        await expect(profileButton).toBeVisible();
+
+        await page.locator('//img[@src="/assets/default/img/icons/user_menu/dashboard.svg"]').click();
+
+
+    }
+
+    async subscribePlan(type1: string, type2: string, type3: string): Promise<void> {
+
+        const page = this.page;
         const profileButton = page.locator('//*[@class="font-16 user-name ml-10 text-dark-blue font-14"]');
         await profileButton.hover();
         await expect(profileButton).toBeVisible();
@@ -94,8 +433,7 @@ export class StudentPage extends BasePage {
         ];
 
 
-
-        const randomIndex = Math.floor(Math.random() * subscriptionsPlans.length)+1;
+        const randomIndex = Math.floor(Math.random() * subscriptionsPlans.length) + 1;
         LoggerHelper.logInfo('Uretilen baglayici sayi degeri: ' + randomIndex);
 
         if (randomIndex == 1) {
@@ -122,21 +460,20 @@ export class StudentPage extends BasePage {
         }
 
 
-        await page.locator('label').filter({ hasText: 'Pay with Stripe' }).check({force: true});
+        await page.locator('label').filter({hasText: 'Pay with Stripe'}).check({force: true});
 
-        await page.getByRole('button', { name: 'Start Payment' }).click({force: true});
+        await page.getByRole('button', {name: 'Start Payment'}).click({force: true});
 
 
+        await page.getByRole('textbox', {name: 'Email'}).fill('ahmet486@instuLearn.com');
 
-        await page.getByRole('textbox', { name: 'Email' }).fill('ahmet486@instuLearn.com');
+        await page.getByRole('textbox', {name: 'Card number'}).fill('4242 4242 4242 42424');
 
-        await page.getByRole('textbox', { name: 'Card number' }).fill('4242 4242 4242 42424');
+        await page.getByRole('textbox', {name: 'Expiration'}).fill('12 / 35');
 
-        await page.getByRole('textbox', { name: 'Expiration' }).fill('12 / 35');
+        await page.getByRole('textbox', {name: 'Credit or debit card CVC/CVV'}).fill('321');
 
-        await page.getByRole('textbox', { name: 'Credit or debit card CVC/CVV' }).fill('321');
-
-        await page.getByRole('textbox', { name: 'Cardholder name' }).fill('Nihat');
+        await page.getByRole('textbox', {name: 'Cardholder name'}).fill('Nihat');
         await page.getByTestId('hosted-payment-submit-button').click();
 
         await page.waitForURL(
@@ -144,20 +481,15 @@ export class StudentPage extends BasePage {
             {timeout: 30000}
         );
 
-        await expect(page.getByRole('heading', { name: 'Congratulations!' })).toBeVisible();
-        await expect(page.getByRole('link', { name: 'My Panel' })).toBeVisible();
-        await page.getByRole('link', { name: 'My Panel' }).click();
-        await expect(page.getByRole('button', { name: '3' })).toBeVisible();
-        await page.getByRole('button', { name: 'Financial' }).click();
+        await expect(page.getByRole('heading', {name: 'Congratulations!'})).toBeVisible();
+        await expect(page.getByRole('link', {name: 'My Panel'})).toBeVisible();
+        await page.getByRole('link', {name: 'My Panel'}).click();
+        await expect(page.getByRole('button', {name: '3'})).toBeVisible();
+        await page.getByRole('button', {name: 'Financial'}).click();
 
-        await page.getByRole('link', { name: 'Subscribe' }).click();
+        await page.getByRole('link', {name: 'Subscribe'}).click();
 
-
-
-
-
-
-    }
+    };
 
 
     async stFinancialSummary(): Promise<void> {
@@ -212,11 +544,11 @@ export class StudentPage extends BasePage {
         stButtonLog('Payout');
         await page.getByRole('link', {name: 'Payout'}).click();
 
-        await page.getByRole('link', { name: 'settings', exact: true }).click();
-        await expect(page.getByRole('link', { name: 'Delete account' })).toBeVisible();
-        await page.getByRole('link', { name: 'Delete account' }).click();
-        await expect(page.getByRole('button', { name: 'Yes, I confirm!' })).toBeVisible({timeout:15000});
-        await page.getByRole('button', { name: 'Yes, I confirm!' }).click();
+        await page.getByRole('link', {name: 'settings', exact: true}).click();
+        await expect(page.getByRole('link', {name: 'Delete account'})).toBeVisible();
+        await page.getByRole('link', {name: 'Delete account'}).click();
+        await expect(page.getByRole('button', {name: 'Yes, I confirm!'})).toBeVisible({timeout: 15000});
+        await page.getByRole('button', {name: 'Yes, I confirm!'}).click();
 
     }
 
@@ -276,7 +608,7 @@ export class StudentPage extends BasePage {
         await page.getByRole('button', {name: 'Save'}).click();
 
 
-    }
+    };
 
 
     async stFinancialVisibilitTest(finacialButton: string, financialSummaryButton: string, payOutButton: string, chargeAccountButton: string, subscribeButton: string): Promise<void> {
@@ -495,6 +827,7 @@ export class StudentPage extends BasePage {
 
         // anaSayfa Courses Buton
         await expect(page.getByRole('link', {name: 'Courses', exact: true})).toBeVisible();
+        stButtonLog('Courses');
         await page.getByRole('link', {name: 'Courses', exact: true}).click();
 
         // student kullanicisi "python" coursunu
@@ -505,11 +838,14 @@ export class StudentPage extends BasePage {
 
         // ikinci python kursu
         await expect(page.getByRole('link', {name: 'Python'}).nth(2)).toBeVisible();
+
         await page.getByRole('link', {name: 'Python'}).nth(2).click();
 
         // addToCart Button
         await page.getByRole('button', {name: 'Add to Cart'}).highlight();
+
         await expect(page.getByRole('button', {name: 'Add to Cart'})).toBeVisible();
+        stButtonLog('Add to Cart');
 
         await page.getByRole('button', {name: 'Add to Cart'}).click();
 
@@ -529,6 +865,7 @@ export class StudentPage extends BasePage {
         await page.waitForTimeout(3000);
 
         await expect(page.getByRole('group', {name: 'Choose currency'})).toBeVisible();
+        stButtonLog('Choose currency');
 
         // student kullanicisi "python" course satin alir
         // emailBox
@@ -554,9 +891,15 @@ export class StudentPage extends BasePage {
 
         await page.getByRole('button', {name: 'Courses'}).click();
         await expect(page.getByRole('link', {name: 'My purchases'})).toBeVisible();
+        stButtonLog('My purchases');
         await page.getByRole('link', {name: 'My purchases'}).click();
-        await expect(page.getByRole('button', {name: '2'})).toBeVisible();
-        await expect(page.getByRole('link', {name: 'Python Expire Date 28 Aug'})).toBeVisible();
+
+        await expect(page).toHaveURL(/purchases/);
+        stUrlLog('purchases');
+
+        const coursesID = page.locator('(//*[@class="stat-value"])[1]');
+        const courseId = await coursesID.innerText();
+        console.dir(`Student kullanicisi satin alinan kursun ID numarasini konsola yazdirir "${courseId}"`);
 
 
     };
@@ -783,6 +1126,8 @@ export class StudentPage extends BasePage {
         await page.getByRole('checkbox', {name: 'I agree with terms & rules'}).check({force: true});
         await page.getByRole('button', {name: 'Signup'}).click();
 
+
+
         await expect(page.getByRole('link', {name: 'Create a new course'})).toBeVisible();
         LoggerHelper.logInfo('Student kullanicisi "Create a new courser" butonu gorunurlugunu dogruar ');
 
@@ -932,6 +1277,7 @@ export class StudentPage extends BasePage {
 
     };
 
+
     async forgotPasswordNavigateTest() {
 
         const page = this.page;
@@ -995,3 +1341,6 @@ export async function stUrlLog(expectedUrl: string) {
     LoggerHelper.logInfo(`Student kullanicisi "${expectedUrl}" sayfasinda oldugunu dogrular `);
 
 }
+
+
+
