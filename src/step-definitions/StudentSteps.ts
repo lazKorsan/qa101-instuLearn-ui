@@ -693,3 +693,27 @@ Given(/^Student kullanicisi Favorites sayfasinda favori kurslari listelere$/, as
     await studentPage.stfavoriCourseList();
 
 });
+Given(/^Student kullanicisi "([^"]*)" ve "([^"]*)" degerleri ile instructor hesabi olusturur$/, async function (nameKey: string, passwordKey: string) {
+
+    const name = process.env[nameKey]!;
+    const password = process.env[passwordKey]!;
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+    await studentPage.stInstructorRegisterMethod(name, password);
+
+
+});
+Given(/^Student kullanicisi dynamic degerler ile meetings olusturur$/, async function () {
+
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+    await studentPage.createDynamicMeetings();
+
+});
+Given(/^Student kullanicisi kayit islemi sonrasi panel sayfasina gider$/, async function () {
+
+    const page = this.page;
+    const studentPage = new StudentPage(page);
+    await studentPage.afterRegisterNavigatePanelPage();
+
+});
