@@ -65,3 +65,57 @@ Given(/^Dashboard kullanicisi "([^"]*)" elementlerinin yazilabilir oldugunu dogr
     await this.dashboardPage.dbVerifyElementsEditable(toList(elements));
     LoggerHelper.logInfo(`Dashboard kullanicisi "${elements}" elementlerinin yazilabilir oldugunu dogrular`);
 });
+
+// ===================== DB004 =====================
+
+Given(/^Dashboard kullanicisi "([^"]*)" sayfasina gider$/, async function (path: string) {
+    this.dashboardPage = new DashboardPage(this.page);
+    await this.dashboardPage.navigateTo(process.env.BASE_URL! + path);
+    LoggerHelper.logInfo(`Dashboard kullanicisi "${path}" sayfasina gider`);
+});
+
+Given(/^Dashboard kullanicisi "([^"]*)" elementinin sayfanin "(left|right)" tarafinda oldugunu dogrular$/, async function (element: string, side: 'left' | 'right') {
+    await this.dashboardPage.dbVerifyElementOnSide(element, side);
+    LoggerHelper.logInfo(`Dashboard kullanicisi "${element}" elementinin sayfanin "${side}" tarafinda oldugunu dogrular`);
+});
+
+Given(/^Dashboard kullanicisi "([^"]*)" elementinin "([^"]*)" elementinin altinda oldugunu dogrular$/, async function (element: string, reference: string) {
+    await this.dashboardPage.dbVerifyElementBelow(element, reference);
+    LoggerHelper.logInfo(`Dashboard kullanicisi "${element}" elementinin "${reference}" elementinin altinda oldugunu dogrular`);
+});
+
+Given(/^Dashboard kullanicisi "([^"]*)" account type secenegini secer ve secildigini dogrular$/, async function (typeName: string) {
+    await this.dashboardPage.dbSelectAndVerifyAccountType(typeName);
+    LoggerHelper.logInfo(`Dashboard kullanicisi "${typeName}" account type secenegini secer ve secildigini dogrular`);
+});
+
+Given(/^Dashboard kullanicisi "([^"]*)" elementine tiklar$/, async function (element: string) {
+    await this.dashboardPage.dbClickElement(element);
+    LoggerHelper.logInfo(`Dashboard kullanicisi "${element}" elementine tiklar`);
+});
+
+Given(/^Dashboard kullanicisi "([^"]*)" sayfasinda kaldigini dogrular$/, async function (expectedUrl: string) {
+    await this.dashboardPage.dbVerifyUrl(expectedUrl);
+    LoggerHelper.logInfo(`Dashboard kullanicisi "${expectedUrl}" sayfasinda kaldigini dogrular`);
+});
+
+Given(/^Dashboard kullanicisi register formunu "([^"]*)", "([^"]*)", "([^"]*)", "([^"]*)" degerleri ile doldurur$/, async function (email: string, fullName: string, password: string, retypePassword: string) {
+    const finalEmail = email === 'UNIQUE_EMAIL' ? `nhn${Date.now()}@instulearn.com` : email;
+    await this.dashboardPage.dbFillRegisterForm(finalEmail, fullName, password, retypePassword);
+    LoggerHelper.logInfo(`Dashboard kullanicisi register formunu "${finalEmail}" ve "${fullName}" ile doldurur`);
+});
+
+Given(/^Dashboard kullanicisi terms checkbox'ini isaretler$/, async function () {
+    await this.dashboardPage.dbCheckTerms();
+    LoggerHelper.logInfo(`Dashboard kullanicisi terms checkbox'ini isaretler`);
+});
+
+Given(/^Dashboard kullanicisi "([^"]*)" mesajinin gorundugunu dogrular$/, async function (message: string) {
+    await this.dashboardPage.dbVerifyMessagesVisible([message]);
+    LoggerHelper.logInfo(`Dashboard kullanicisi "${message}" mesajinin gorundugunu dogrular`);
+});
+
+Given(/^Dashboard kullanicisi "([^"]*)" ile baslayan hata mesajinin "([^"]*)" oldugunu dogrular$/, async function (startsWith: string, expectedText: string) {
+    await this.dashboardPage.dbVerifyErrorMessageText(startsWith, expectedText);
+    LoggerHelper.logInfo(`Dashboard kullanicisi "${startsWith}" ile baslayan hata mesajinin "${expectedText}" oldugunu dogrular`);
+});
