@@ -57,3 +57,11 @@ Given(/^Dashboard kullanicisi "([^"]*)" icin arama sonuclarinin goruntulendigini
     await this.dashboardPage.dbVerifySearchResult(searchWord);
     LoggerHelper.logInfo(`Dashboard kullanicisi "${searchWord}" icin arama sonuclarinin goruntulendigini dogrular`);
 });
+
+
+// ===================== DB003 =====================
+
+Given(/^Dashboard kullanicisi "([^"]*)" elementlerinin yazilabilir oldugunu dogrular$/, async function (elements: string) {
+    await this.dashboardPage.dbVerifyElementsEditable(toList(elements));
+    LoggerHelper.logInfo(`Dashboard kullanicisi "${elements}" elementlerinin yazilabilir oldugunu dogrular`);
+});

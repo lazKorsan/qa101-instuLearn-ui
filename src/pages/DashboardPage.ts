@@ -35,6 +35,11 @@ export class DashboardPage extends BasePage {
             'sort': page.getByRole('combobox'),
             'type': page.getByRole('heading', {name: 'Type'}),
             'more options': page.getByRole('heading', {name: 'More options'}),
+
+            // Anasayfa body
+            'body title': page.getByRole('heading', {level: 1, name: 'Transform Your Future with InstuLearn...'}),
+            'body search': page.getByRole('textbox', {name: 'Search courses and instructors...'}),
+            'body search button': page.getByRole('button', {name: 'Search', exact: true}),
         };
     }
 
@@ -76,6 +81,13 @@ export class DashboardPage extends BasePage {
     async dbVerifyElementsEnabled(elementNames: string[]) {
         for (const name of elementNames) {
             await expect(this.getElementByName(name), `'${name}' aktif olmali`).toBeEnabled();
+        }
+    }
+
+    // Verilen elementlerin icine yazi yazilabildigini dogrular
+    async dbVerifyElementsEditable(elementNames: string[]) {
+        for (const name of elementNames) {
+            await expect(this.getElementByName(name), `'${name}' yazilabilir olmali`).toBeEditable();
         }
     }
 
