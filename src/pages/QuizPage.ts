@@ -205,4 +205,18 @@ export class QuizPage extends BasePage {
             LoggerHelper.logInfo(`Quiz kullanicisi "${name}" elementinin gorunmedigini dogrular`);
         }
     }
+    async qzGoToUrl(url: string) {
+        await this.page.goto(url);
+        LoggerHelper.logInfo(`Quiz kullanicisi ${url} sayfasina gider`);
+    }
+
+    async qzVerifyUrl(expectedUrl: string) {
+        await expect(this.page).toHaveURL(expectedUrl);
+        LoggerHelper.logInfo(`Quiz kullanicisi sayfa adresinin ${expectedUrl} oldugunu dogrular`);
+    }
+
+    async qzVerifyTitle(expectedTitle: string) {
+        await expect(this.page).toHaveTitle(expectedTitle);
+        LoggerHelper.logInfo(`Quiz kullanicisi title degerinin "${expectedTitle}" oldugunu dogrular`);
+    }
 }
