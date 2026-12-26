@@ -40,6 +40,23 @@ export class DashboardPage extends BasePage {
             'body title': page.getByRole('heading', {level: 1, name: 'Transform Your Future with InstuLearn...'}),
             'body search': page.getByRole('textbox', {name: 'Search courses and instructors...'}),
             'body search button': page.getByRole('button', {name: 'Search', exact: true}),
+
+            // Register sayfasi
+            'register image': page.getByRole('img', {name: 'Login'}),
+            'signup title': page.getByRole('heading', {level: 1, name: 'Signup'}),
+            'email': page.getByRole('textbox', {name: 'Email :'}),
+            'full name': page.locator('input[name="full_name"]'),
+            'password': page.getByRole('textbox', {name: 'Password:', exact: true}),
+            'retype password': page.getByRole('textbox', {name: 'Retype Password:'}),
+            'terms': page.getByRole('checkbox', {name: 'I agree with terms & rules'}),
+            'signup': page.getByRole('button', {name: 'Signup'}),
+            'form login': page.locator('div').filter({hasText: 'Already have an account?'}).last()
+                .getByRole('link', {name: 'Login'}),
+
+            // Account type secenekleri (gorunen label'lar)
+            'student': page.locator('label[for="role_user"]'),
+            'instructor': page.locator('label[for="role_teacher"]'),
+            'organization': page.locator('label[for="role_organization"]'),
         };
     }
 
@@ -127,5 +144,79 @@ export class DashboardPage extends BasePage {
         await expect(this.page).toHaveURL(/\/search/);
         await expect(this.page.getByRole('heading', {level: 1}))
             .toContainText(`Results found for "${searchWord}"`);
+    }
+
+    // ===================== DB004 - Register =====================
+
+    // Elementin sayfanin sol veya sag yarisinda oldugunu dogrular
+    async dbVerifyElementOnSide(elementName: string, side: 'left' | 'right') {
+        const box = await this.getElementByName(elementName).boundingBox();
+        const pageWidth = await this.page.evaluate(() => window.innerWidth);
+        if (side === 'left') {
+            expect(box!.x, `'${elementName}' sayfanin solunda olmali`).toBeLessThan(pageWidth / 2);
+        } else {
+            expect(box!.x, `'${elementName}' sayfanin saginda olmali`).toBeGreaterThan(pageWidth / 2);
+        }
+    }
+
+    // Elementin referans elementin altinda oldugunu dogrular
+    async dbVerifyElementBelow(elementName: string, referenceName: string) {
+        const box = await this.getElementByName(elementName).boundingBox();
+        const referenceBox = await this.getElementByName(referenceName).boundingBox();
+        expect(box!.y, `'${elementName}', '${referenceName}' elementinin altinda olmali`).toBeGreaterThan(referenceBox!.y);
+    }
+
+    // Account type secenegine tiklar ve secildigini dogrular
+    async dbSelectAndVerifyAccountType(typeName: string) {
+        const radioIds: Record<string, string> = {
+            'student': '#role_user',
+            'instructor': '#role_teacher',
+            'organization': '#role_organization',
+        };
+        const key = typeName.trim().toLowerCase();
+        await this.clickElement(this.getElementByName(key), typeName);
+        await expect(this.page.locator(radioIds[key]), `'${typeName}' secili olmali`).toBeChecked();
+    }
+
+    // Verilen elementin icine yazi yazar
+    async dbFillElement(elementName: string, value: string) {
+        await this.sendKeys(this.getElementByName(elementName), value, elementName);
+    }
+
+    // Verilen elemente tiklar
+    async dbClickElement(elementName: string) {
+        await this.clickElement(this.getElementByName(elementName), elementName);
+    }
+
+    // Terms checkbox'ini isaretler
+    async dbCheckTerms() {
+        await this.getElementByName('terms').check({force: true});
+    }
+
+    // Register formunu doldurur
+    async dbFillRegisterForm(email: string, fullName: string, password: string, retypePassword: string) {
+        await this.dbFillElement('email', email);
+        await this.dbFillElement('full name', fullName);
+        await this.dbFillElement('password', password);
+        await this.dbFillElement('retype password', retypePassword);
+    }
+
+    // Verilen mesajlarin sayfada gorunur oldugunu dogrular
+    async dbVerifyMessagesVisible(messages: string[]) {
+        for (const message of messages) {
+            await expect(this.page.getByText(message, {exact: true}).first(), `'${message}' gorunmeli`).toBeVisible();
+        }
+    }
+
+    // Belirli bir metinle baslayan hata mesajinin tam metnini dogrular
+    async dbVerifyErrorMessageText(startsWith: string, expectedText: string) {
+        const errorMessage = this.page.locator('.invalid-feedback').filter({hasText: startsWith}).first();
+        await expect(errorMessage).toHaveText(expectedText);
+    }
+
+    // Beklenen URL'de olundugunu dogrular
+    async dbVerifyUrl(expectedUrl: string | RegExp) {
+        const pattern = typeof expectedUrl === 'string' ? new RegExp(expectedUrl) : expectedUrl;
+        await expect(this.page).toHaveURL(pattern);
     }
 }
