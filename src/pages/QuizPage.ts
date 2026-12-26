@@ -219,4 +219,8 @@ export class QuizPage extends BasePage {
         await expect(this.page).toHaveTitle(expectedTitle);
         LoggerHelper.logInfo(`Quiz kullanicisi title degerinin "${expectedTitle}" oldugunu dogrular`);
     }
+    async qzVerifyUrlContains(urlPart: string) {
+        await expect(this.page).toHaveURL(new RegExp(urlPart));
+        LoggerHelper.logInfo(`Quiz kullanicisi sayfa adresinde "${urlPart}" oldugunu dogrular`);
+    }
 }
