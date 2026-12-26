@@ -1,4 +1,4 @@
-import {DataTable, Given, Then} from '@cucumber/cucumber';
+import {DataTable, Given, Then, When} from '@cucumber/cucumber';
 import {QuizPage} from '../pages/QuizPage';
 
 Given('Quiz kullanicisi {string} sayfasina gider', async function (urlKey: string) {
@@ -24,4 +24,17 @@ Then('Quiz kullanicisi asagidaki elementlerin gorunur oldugunu dogrular', async 
 Then('Quiz kullanicisi asagidaki elementlerin pasif oldugunu dogrular', async function (table: DataTable) {
     const quizPage = new QuizPage(this.page);
     await quizPage.qzVerifyElementsDisabled(table.raw().flat());
+});
+When('Quiz kullanicisi ust bardan {string} aramasi yapar', async function (searchTerm: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzSearchFromTopBar(searchTerm);
+});
+When('Quiz kullanicisi {string} elementine tiklar', async function (elementName: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzClickElement(elementName);
+});
+
+Then('Quiz kullanicisi sayfa adresinin {string} icerdigini dogrular', async function (urlPart: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzVerifyUrlContains(urlPart);
 });
