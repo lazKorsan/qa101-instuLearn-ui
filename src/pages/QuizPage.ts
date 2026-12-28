@@ -1,3 +1,4 @@
+import { ReusableMethods } from "../utils/ReusableMethods";
 import { BasePage } from "./BasePage";
 import { expect, Locator, Page } from "@playwright/test";
 import { LoggerHelper } from "../utils/LoggerHelper";
@@ -220,7 +221,8 @@ export class QuizPage extends BasePage {
         LoggerHelper.logInfo(`Quiz kullanicisi title degerinin "${expectedTitle}" oldugunu dogrular`);
     }
     async qzVerifyUrlContains(urlPart: string) {
-        await expect(this.page).toHaveURL(new RegExp(urlPart));
+        const methods = new ReusableMethods(this.page);
+        await methods.verifyUrl(urlPart);
         LoggerHelper.logInfo(`Quiz kullanicisi sayfa adresinde "${urlPart}" oldugunu dogrular`);
     }
 }

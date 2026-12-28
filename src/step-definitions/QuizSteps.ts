@@ -33,8 +33,15 @@ When('Quiz kullanicisi {string} elementine tiklar', async function (elementName:
     const quizPage = new QuizPage(this.page);
     await quizPage.qzClickElement(elementName);
 });
-
 Then('Quiz kullanicisi sayfa adresinin {string} icerdigini dogrular', async function (urlPart: string) {
     const quizPage = new QuizPage(this.page);
     await quizPage.qzVerifyUrlContains(urlPart);
+});
+Then('Quiz kullanicisi asagidaki elementlerin aktif oldugunu dogrular', async function (table: DataTable) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzVerifyElementsEnabled(table.raw().flat());
+});
+When('Quiz kullanicisi login sayfasina gider', async function () {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzGoToLoginPage();
 });
