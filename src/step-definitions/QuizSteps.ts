@@ -45,3 +45,21 @@ When('Quiz kullanicisi login sayfasina gider', async function () {
     const quizPage = new QuizPage(this.page);
     await quizPage.qzGoToLoginPage();
 });
+When('Quiz kullanicisi kayitli {string} ve {string} bilgileriyle giris yapar', async function (mailKey: string, passwordKey: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzLogin(process.env[mailKey]!, process.env[passwordKey]!);
+});
+
+Then('Quiz kullanicisi basariyla giris yaptigini dogrular', async function () {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzVerifyLoggedIn();
+});
+
+When('Quiz kullanicisi {string} emaili ve {string} sifresiyle giris yapmayi dener', async function (email: string, password: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzLogin(email, password);
+});
+Then('Quiz kullanicisi {string} linkinin yeni sekmede {string} sayfasini actigini dogrular', async function (elementName: string, urlPart: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzVerifyLinkOpensInNewTab(elementName, new RegExp(urlPart));
+});
