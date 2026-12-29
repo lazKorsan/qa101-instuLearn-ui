@@ -57,6 +57,15 @@ export class DashboardPage extends BasePage {
             'student': page.locator('label[for="role_user"]'),
             'instructor': page.locator('label[for="role_teacher"]'),
             'organization': page.locator('label[for="role_organization"]'),
+
+            // Login sayfasi
+            'login image': page.getByRole('img', {name: 'Login'}),
+            'login title': page.getByRole('heading', {level: 1, name: 'Log in to your account'}),
+            'login email': page.getByRole('textbox', {name: 'Email:'}),
+            'login password': page.getByRole('textbox', {name: 'Password:', exact: true}),
+            'login button': page.getByRole('button', {name: 'Login'}),
+            'forgot password': page.getByRole('link', {name: 'Forgot your password?'}),
+            'signup link': page.getByRole('link', {name: 'Signup'}),
         };
     }
 
@@ -218,5 +227,24 @@ export class DashboardPage extends BasePage {
     async dbVerifyUrl(expectedUrl: string | RegExp) {
         const pattern = typeof expectedUrl === 'string' ? new RegExp(expectedUrl) : expectedUrl;
         await expect(this.page).toHaveURL(pattern);
+    }
+
+
+    // ===================== DB005 - Login =====================
+
+    // Yeni sekmede acilan linke tiklar ve yeni sekmenin URL'ini dogrular
+    async dbClickAndVerifyNewTabUrl(elementName: string, expectedUrl: string | RegExp) {
+        const [newPage] = await Promise.all([
+            this.page.waitForEvent('popup'),
+            this.clickElement(this.getElementByName(elementName), elementName),
+        ]);
+        const pattern = typeof expectedUrl === 'string' ? new RegExp(expectedUrl) : expectedUrl;
+        await expect(newPage).toHaveURL(pattern);
+    }
+
+    // Login formunu doldurur
+    async dbFillLoginForm(email: string, password: string) {
+        await this.dbFillElement('login email', email);
+        await this.getElementByName('login password').fill(password);
     }
 }

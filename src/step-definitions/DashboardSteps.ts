@@ -119,3 +119,23 @@ Given(/^Dashboard kullanicisi "([^"]*)" ile baslayan hata mesajinin "([^"]*)" ol
     await this.dashboardPage.dbVerifyErrorMessageText(startsWith, expectedText);
     LoggerHelper.logInfo(`Dashboard kullanicisi "${startsWith}" ile baslayan hata mesajinin "${expectedText}" oldugunu dogrular`);
 });
+
+// ===================== DB005 =====================
+
+Given(/^Dashboard kullanicisi "([^"]*)" elementine tiklar ve yeni sekmede "([^"]*)" sayfasinin acildigini dogrular$/, async function (element: string, expectedUrl: string) {
+    await this.dashboardPage.dbClickAndVerifyNewTabUrl(element, expectedUrl);
+    LoggerHelper.logInfo(`Dashboard kullanicisi "${element}" elementine tiklar ve yeni sekmede "${expectedUrl}" sayfasinin acildigini dogrular`);
+});
+
+Given(/^Dashboard kullanicisi login formunu "([^"]*)", "([^"]*)" degerleri ile doldurur$/, async function (emailOrKey: string, passwordOrKey: string) {
+    // .env'de boyle bir anahtar varsa degerini, yoksa yazilan metni kullan
+    const email = process.env[emailOrKey] ?? emailOrKey;
+    const password = process.env[passwordOrKey] ?? passwordOrKey;
+    await this.dashboardPage.dbFillLoginForm(email, password);
+    LoggerHelper.logInfo(`Dashboard kullanicisi login formunu "${email}" ile doldurur`);
+});
+
+Given(/^Dashboard kullanicisi "([^"]*)" sayfasina yonlendirildigini dogrular$/, async function (expectedUrl: string) {
+    await this.dashboardPage.dbVerifyUrl(expectedUrl);
+    LoggerHelper.logInfo(`Dashboard kullanicisi "${expectedUrl}" sayfasina yonlendirildigini dogrular`);
+});
