@@ -11,7 +11,6 @@ export class StudentPage extends BasePage {
     constructor(page: Page) {
         super(page);
 
-        // Tek yer: Map. Field'lar yok! ..
         this.elementMap = {
             'login': page.getByRole('link', {name: 'Login'}),
             'email': page.getByRole('textbox', {name: 'Email:'}),
