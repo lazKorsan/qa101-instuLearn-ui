@@ -25,9 +25,13 @@ test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
         }
     ];
 
+    console.table(quizData);
+
     // Havuzdan rastgele 1 soru seç
     const randomIndex = Math.floor(Math.random() * quizData.length);
     const selectedQuiz = quizData[randomIndex];
+    console.table(selectedQuiz);
+
 
     // * Student kullanicisi homePage sayfasina gider
     const url = process.env.BASE_URL!;
@@ -59,12 +63,9 @@ test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
     await page.locator('input[name="ajax[new][attempt]"]').fill('3');
     await page.locator('input[name="ajax[new][pass_mark]"]').fill('20');
     await page.locator('input[name="ajax[new][expiry_days]"]').fill('2345');
-
-    // Checkbox'ları sadece işaretli değilse işaretle (Hem yazıya hem checkbox'a basıp geri kapatma riskini önler)
     await page.getByRole('checkbox', {name: 'Display questions randomly'}).check({force: true});
     await page.getByRole('checkbox', {name: 'Certificate included'}).check({force: true});
     await page.getByRole('checkbox', {name: 'Active quiz'}).check({force: true});
-
     await page.getByRole('button', {name: 'Create'}).click();
 
     // * Student kullanicisi coktan secmeli soru ekler
@@ -104,7 +105,6 @@ test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
     LoggerHelper.logInfo(`Olusturulan Soru: "${selectedQuiz.question}" | Dogru Cevap: "${selectedQuiz.correctAnswer}"`);
     await page.getByRole('button', {name: 'Save'}).click();
 
-
     // *Student kullanicisi soru-cevap ekler
     let descriptiveIndex;
     if (randomIndex < 3) {
@@ -113,29 +113,53 @@ test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
         descriptiveIndex = 0;
     }
 
-
-
     await page.getByRole('button', {name: 'Add Descriptive'}).click();
     await expect(page.getByRole('heading', {name: 'New descriptive question'})).toBeVisible();
-
     const descriptiveData= quizData[descriptiveIndex];
-
     const selectDescriptiveQuestions= descriptiveData.question;
+    const correctAnswer = descriptiveData.correctAnswer;
 
     await page.locator('#swal2-content input[name="ajax[title]"]').fill(selectDescriptiveQuestions);
-
     await page.locator('#swal2-content input[name="ajax[grade]"]').fill('20');
-
-
+    LoggerHelper.logInfo('Gecme notu 20');
     await page.locator('#swal2-content textarea[name="ajax[correct]"]').fill(descriptiveData.correctAnswer);
     await page.getByRole('button', {name: 'Save'}).click();
+    LoggerHelper.logInfo(`Olusturulan soru: ${selectDescriptiveQuestions} | Dogru Cevap: ${correctAnswer}`);
 
     // * Student kullanicisi Quiz kayt eder
     await page.getByRole('button', {name: 'Save'}).click();
+    LoggerHelper.logInfo('Quiz kayt edildi');
 
     // * Student kullanicisi Quiz Listesi sayfasina gider ve Quiz olustugunu dogrular
     await page.getByRole('link', {name: 'List'}).click();
     await expect(page.getByText('Genel Kultur Quizi', {exact: true})).toBeVisible();
+
+
+    const testSummaryTable = [
+        {
+            Kategori: 'Hesap Bilgisi',
+            Detay_1: `Kullanici: ${name}`,
+            Detay_2: `Mail: ${dynamicMail}`
+        },
+        {
+            Kategori: 'Quiz Bilgisi',
+            Detay_1: 'Baslik: Genel Kultur Quizi',
+            Detay_2: 'Gecme Notu: 20 | Sure: 35 dk'
+        },
+        {
+            Kategori: '1. Soru (Coktan Secmeli)',
+            Detay_1: selectedQuiz.question,
+            Detay_2: `Dogru Cevap: ${selectedQuiz.correctAnswer}`
+        },
+        {
+            Kategori: '2. Soru (Acik Uclu)',
+            Detay_1: selectDescriptiveQuestions,
+            Detay_2: `Dogru Cevap: ${correctAnswer}`
+        }
+    ];
+
+    LoggerHelper.logInfo('=== TEST OZET RAPORU ===');
+    console.table(testSummaryTable);
 
 
 });
