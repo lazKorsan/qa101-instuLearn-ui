@@ -6,40 +6,15 @@ import {AccountStorageHelper} from "../../utils/AccountStorageHelper";
 
 test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
 
-    // * Student kullanicisi homePage sayfasina gider
-    const url = process.env.BASE_URL!;
-    await page.goto(url);
-
-    // * Student kullanicisi "NAME" ve  "PASSWORD" degerleri ile instructor hesabi olusturur
-    const studentPage = new StudentPage(page);
-
-    const name = process.env.NAME!;
-    const password = process.env.PASSWORD!;
-    const dynamicMail = await studentPage.stInstructorRegisterMethod(name, password);
-
-   // * Student kullanicisi "Create a new course" butonun gorunurlugu ile kayt islemini dogrular
-    await expect(page.getByRole('link', {name: 'Create a new course'})).toBeVisible();
-    LoggerHelper.logInfo('Student kullanicisi "Create a new courser" butonu gorunurlugunu dogruar ');
-
-    // * Student kullanicisi test sonucu olusan verileri kayt defterine isler
-    AccountStorageHelper.saveAccount(
-        'instructor',
-        name,
-        dynamicMail,
-        password
-    );
-
-    // * Student kullanicisi panel sayfasina gider
-    await studentPage.afterRegisterNavigatePanelPage();
-
+    // 1. Soru Havuzu (Veri Kümesi)
     const quizData = [
         {
-            question: 'Asagidakilerden hangisinde bir yildaki gün sayisi doğru olarak verilmistir?',
+            question: 'Asagidakilerden hangisinde bir yildaki gun sayisi dogru olarak verilmistir?',
             options: ['365', '52', '12', '28'],
             correctAnswer: '365'
         },
         {
-            question: 'Asagidakilerden hangisi bir programlama dili değildir?',
+            question: 'Asagidakilerden hangisi bir programlama dili degildir?',
             options: ['Java', 'Python', 'IntelliJ', 'TypeScript'],
             correctAnswer: 'IntelliJ'
         },
@@ -50,31 +25,117 @@ test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
         }
     ];
 
-
-    await page.pause();
-
-    // 1. Havuz uzunluğuna göre 0 ile (length - 1) arasında rastgele bir index üretin
+    // Havuzdan rastgele 1 soru seç
     const randomIndex = Math.floor(Math.random() * quizData.length);
-
-// 2. Seçilen sorunun tüm bilgilerini (soru, şıklar, doğru cevap) tek seferde alın
     const selectedQuiz = quizData[randomIndex];
 
-    LoggerHelper.logInfo(`Secilen Rastgele Soru (${randomIndex + 1}. soru): ${selectedQuiz.question}`);
+    // * Student kullanicisi homePage sayfasina gider
+    const url = process.env.BASE_URL!;
+    await page.goto(url);
 
-// 3. Form alanlarını doldurma örneği:
-// Soru başlığını yazdırın
-    await page.getByPlaceholder('Question Title').fill(selectedQuiz.question);
+    // * Student kullanicisi "NAME" ve "PASSWORD" degerleri ile instructor hesabi olusturur
+    const studentPage = new StudentPage(page);
+    const name = process.env.NAME!;
+    const password = process.env.PASSWORD!;
+    const dynamicMail = await studentPage.stInstructorRegisterMethod(name, password);
 
-// Şıkları döngü ile doldurun (örneğin 4 adet input alanı varsa)
+    // * Student kullanicisi "Create a new course" butonun gorunurlugu ile kayit islemini dogrular
+    await expect(page.getByRole('link', {name: 'Create a new course'})).toBeVisible();
+    LoggerHelper.logInfo('Student kullanicisi "Create a new course" butonu gorunurlugunu dogrular');
+
+    // * Student kullanicisi test sonucu olusan verileri kayit defterine isler
+    AccountStorageHelper.saveAccount('instructor', name, dynamicMail, password);
+
+    // * Student kullanicisi panel sayfasina gider
+    await studentPage.afterRegisterNavigatePanelPage();
+
+    // * Student kullanicisi Quiz olusturma sayfasina gider
+    await page.getByRole('button', {name: 'Quizzes'}).click();
+    await page.getByRole('link', {name: 'New quiz'}).click();
+
+    // * Student kullanicisi Quiz olusturma formunu doldurur
+    await page.getByRole('textbox').first().fill('Genel Kultur Quizi');
+    await page.locator('input[name="ajax[new][time]"]').fill('35');
+    await page.locator('input[name="ajax[new][attempt]"]').fill('3');
+    await page.locator('input[name="ajax[new][pass_mark]"]').fill('20');
+    await page.locator('input[name="ajax[new][expiry_days]"]').fill('2345');
+
+    // Checkbox'ları sadece işaretli değilse işaretle (Hem yazıya hem checkbox'a basıp geri kapatma riskini önler)
+    await page.getByRole('checkbox', {name: 'Display questions randomly'}).check({force: true});
+    await page.getByRole('checkbox', {name: 'Certificate included'}).check({force: true});
+    await page.getByRole('checkbox', {name: 'Active quiz'}).check({force: true});
+
+    await page.getByRole('button', {name: 'Create'}).click();
+
+    // * Student kullanicisi coktan secmeli soru ekler
+    await page.getByRole('button', {name: 'Add a Multiple choice'}).click();
+    await expect(page.getByRole('heading', {name: 'Multiple choice question'})).toBeVisible();
+
+    // Rastgele seçilen soruyu ve puanını yaz
+    await page.locator('#swal2-content input[name="ajax[title]"]').fill(selectedQuiz.question);
+    await page.locator('#swal2-content input[name="ajax[grade]"]').fill('20');
+
+    const addAnswerButton = page.getByRole('button', {name: 'Add an answer'});
+
+    // * Şıkları dinamik olarak doldurma döngüsü
     for (let i = 0; i < selectedQuiz.options.length; i++) {
-        await page.locator(`.answer-input-${i}`).fill(selectedQuiz.options[i]);
+        // İlk şık (i === 0) ekranda hazır açık geliyor (ans_temp).
+        // 2., 3. ve 4. şıklar için "Add an answer" butonuna basıyoruz.
+        if (i > 0) {
+            await addAnswerButton.click();
+        }
 
-        // Eğer mevcut şık doğru cevaba eşitse, "Correct Answer" checkbox/radio butonunu işaretleyin
+        // Modal içindeki görünür şık kartlarından i. sıradakini al
+        const currentAnswerCard = page.locator('#swal2-content .add-answer-card').nth(i);
+
+        // Kartın içindeki metin kutusuna şıkkı yaz
+        const answerInput = currentAnswerCard.locator('input[type="text"][name$="[title]"]');
+        await answerInput.scrollIntoViewIfNeeded();
+        await answerInput.fill(selectedQuiz.options[i]);
+
+        // Eğer bu şık doğru cevaba eşitse, o kartın içindeki switch'e tıkla
         if (selectedQuiz.options[i] === selectedQuiz.correctAnswer) {
-            await page.locator(`.correct-checkbox-${i}`).check();
+            const correctSwitchLabel = currentAnswerCard.locator('(//*[@class="form-group mt-20 d-flex align-items-center justify-content-between js-switch-parent"])[2]');
+            await correctSwitchLabel.scrollIntoViewIfNeeded();
+            await correctSwitchLabel.click({force: true});
         }
     }
 
+    LoggerHelper.logInfo(`Olusturulan Soru: "${selectedQuiz.question}" | Dogru Cevap: "${selectedQuiz.correctAnswer}"`);
+    await page.getByRole('button', {name: 'Save'}).click();
+
+
+    // *Student kullanicisi soru-cevap ekler
+    let descriptiveIndex;
+    if (randomIndex < 3) {
+        descriptiveIndex = randomIndex + 1;
+    } else {
+        descriptiveIndex = 0;
+    }
+
+
+
+    await page.getByRole('button', {name: 'Add Descriptive'}).click();
+    await expect(page.getByRole('heading', {name: 'New descriptive question'})).toBeVisible();
+
+    const descriptiveData= quizData[descriptiveIndex];
+
+    const selectDescriptiveQuestions= descriptiveData.question;
+
+    await page.locator('#swal2-content input[name="ajax[title]"]').fill(selectDescriptiveQuestions);
+
+    await page.locator('#swal2-content input[name="ajax[grade]"]').fill('20');
+
+
+    await page.locator('#swal2-content textarea[name="ajax[correct]"]').fill(descriptiveData.correctAnswer);
+    await page.getByRole('button', {name: 'Save'}).click();
+
+    // * Student kullanicisi Quiz kayt eder
+    await page.getByRole('button', {name: 'Save'}).click();
+
+    // * Student kullanicisi Quiz Listesi sayfasina gider ve Quiz olustugunu dogrular
+    await page.getByRole('link', {name: 'List'}).click();
+    await expect(page.getByText('Genel Kultur Quizi', {exact: true})).toBeVisible();
 
 
 });
