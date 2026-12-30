@@ -63,3 +63,21 @@ Then('Quiz kullanicisi {string} linkinin yeni sekmede {string} sayfasini actigin
     const quizPage = new QuizPage(this.page);
     await quizPage.qzVerifyLinkOpensInNewTab(elementName, new RegExp(urlPart));
 });
+Given('Quiz kullanicisi sitenin {string} sayfasina gider', async function (path: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzGoToUrl(`${process.env.BASE_URL}${path}`);
+});
+
+When('Quiz kullanicisi kayitli {string} icin sifre sifirlama ister', async function (mailKey: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzRequestPasswordReset(process.env[mailKey]!);
+});
+When('Quiz kullanicisi {string} secenegini secer', async function (elementName: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzCheckElement(elementName);
+});
+
+Then('Quiz kullanicisi {string} seceneginin secili oldugunu dogrular', async function (elementName: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzVerifyElementsChecked([elementName]);
+});
