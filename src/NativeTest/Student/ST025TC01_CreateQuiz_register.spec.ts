@@ -71,13 +71,11 @@ test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
     // * Student kullanicisi coktan secmeli soru ekler
     await page.getByRole('button', {name: 'Add a Multiple choice'}).click();
     await expect(page.getByRole('heading', {name: 'Multiple choice question'})).toBeVisible();
-
-    // Rastgele seçilen soruyu ve puanını yaz
     await page.locator('#swal2-content input[name="ajax[title]"]').fill(selectedQuiz.question);
     await page.locator('#swal2-content input[name="ajax[grade]"]').fill('20');
 
-    const addAnswerButton = page.getByRole('button', {name: 'Add an answer'});
 
+    const addAnswerButton = page.getByRole('button', {name: 'Add an answer'});
     // * Şıkları dinamik olarak doldurma döngüsü
     for (let i = 0; i < selectedQuiz.options.length; i++) {
         // İlk şık (i === 0) ekranda hazır açık geliyor (ans_temp).
