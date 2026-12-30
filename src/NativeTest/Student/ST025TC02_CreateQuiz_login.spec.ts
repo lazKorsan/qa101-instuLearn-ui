@@ -21,7 +21,7 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
             correctAnswer: 'IntelliJ'
         },
         {
-            title:'Fen Bilgisi',
+            title: 'Fen Bilgisi',
             question: 'Asagidakilerden hangisi miknatis tarafindan cekilmez?',
             options: ['Demir', 'Nikel', 'Kobalt', 'Altin'],
             correctAnswer: 'Altin'
@@ -40,11 +40,11 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
     await page.goto(url);
 
     // * Instructor kullanicisi "MAIL" ve "PASSWORD" bilgileri ile giris yapar
-    const studentPage= new StudentPage(page);
+    const studentPage = new StudentPage(page);
 
-    const mail= process.env.MAIL!;
-    const name= process.env.NAME!;
-    const password= process.env.PASSWORD!;
+    const mail = process.env.MAIL!;
+    const name = process.env.NAME!;
+    const password = process.env.PASSWORD!;
     await studentPage.stLoginWithMethod(mail, password);
     LoggerHelper.logInfo(`Student kullanicisi ${mail} ve ${password} degerleri ile sayfaya giris yapti`);
 
@@ -100,16 +100,12 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
 
     // *Student kullanicisi soru-cevap ekler
     let descriptiveIndex;
-    if (randomIndex < quizData.length) {
-        descriptiveIndex = randomIndex + 1;
-    } else {
-        descriptiveIndex = 0;
-    }
+    descriptiveIndex = (randomIndex + 1) % quizData.length;
 
     await page.getByRole('button', {name: 'Add Descriptive'}).click();
     await expect(page.getByRole('heading', {name: 'New descriptive question'})).toBeVisible();
-    const descriptiveData= quizData[descriptiveIndex];
-    const selectDescriptiveQuestions= descriptiveData.question;
+    const descriptiveData = quizData[descriptiveIndex];
+    const selectDescriptiveQuestions = descriptiveData.question;
     const correctAnswer = descriptiveData.correctAnswer;
 
     await page.locator('#swal2-content input[name="ajax[title]"]').fill(selectDescriptiveQuestions);
@@ -125,7 +121,8 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
 
     // * Student kullanicisi Quiz Listesi sayfasina gider ve Quiz olustugunu dogrular
     await page.getByRole('link', {name: 'List'}).click();
-    await expect(page.getByText(selectedQuiz.title, {exact: true})).toBeVisible();  // dynamic
+    await expect(page.locator('table').getByText(selectedQuiz.title).first()).toBeVisible();
+    await expect(page.locator('tbody tr').first()).toContainText(selectedQuiz.title);// dynamic daima en son olusuturrlan quizi tarar
 
 
     const testSummaryTable = [
@@ -155,6 +152,44 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
     console.table(testSummaryTable);
 
     //   await page.getByRole('textbox').fill('quizTitle Field of the fany feature');
+
+    // * Instructors kullanicisi Quiz listesini consola yazdirir
+    // * Tablonun yüklenmesini bekle ve satırları al
+    const rows = page.locator('table tbody tr');
+    await expect(rows.first()).toBeVisible();
+
+// * Yeni oluşturulan quiz en üstteki satırda (0. index) mi doğrula
+    await expect(rows.first()).toContainText(selectedQuiz.title);
+
+// * Tüm quizleri okuyup konsola tablo olarak bas
+    const rowCount = await rows.count();
+    const quizTable: Record<string, string>[] = [];
+
+    for (let i = 0; i < rowCount; i++) {
+        const cells = rows.nth(i).locator('td');
+
+        // Title hücresinde altta "Not assigned to any course" yazdığı için sadece ilk satırı alıyoruz
+        const rawTitle = (await cells.nth(0).innerText()).trim();
+        const title = rawTitle.split('\n')[0].trim();
+
+        quizTable.push({
+            Title: title,
+            Questions: (await cells.nth(1).innerText()).trim(),
+            'Time (Min)': (await cells.nth(2).innerText()).trim(),
+            'Total Mark': (await cells.nth(3).innerText()).trim(),
+            'Pass Mark': (await cells.nth(4).innerText()).trim(),
+            Students: (await cells.nth(5).innerText()).trim(),
+            Status: (await cells.nth(6).innerText()).trim(),
+            'Date Created': (await cells.nth(7).innerText()).trim(),
+        });
+    }
+
+    LoggerHelper.logInfo(`=== TOPLAM ${rowCount} QUIZ LISTELENDI ===`);
+    console.table(quizTable);
+
+    await page.pause();
+
+    //  locator('div').filter({ hasText: 'Title Questions Time (Min)' }).nth(3)
 
 
 
