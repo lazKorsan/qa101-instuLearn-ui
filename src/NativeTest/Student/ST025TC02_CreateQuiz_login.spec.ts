@@ -100,7 +100,7 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
 
     // *Student kullanicisi soru-cevap ekler
     let descriptiveIndex;
-    if (randomIndex < 3) {
+    if (randomIndex < quizData.length) {
         descriptiveIndex = randomIndex + 1;
     } else {
         descriptiveIndex = 0;
