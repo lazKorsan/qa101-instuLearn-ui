@@ -72,3 +72,12 @@ When('Quiz kullanicisi kayitli {string} icin sifre sifirlama ister', async funct
     const quizPage = new QuizPage(this.page);
     await quizPage.qzRequestPasswordReset(process.env[mailKey]!);
 });
+When('Quiz kullanicisi {string} secenegini secer', async function (elementName: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzCheckElement(elementName);
+});
+
+Then('Quiz kullanicisi {string} seceneginin secili oldugunu dogrular', async function (elementName: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzVerifyElementsChecked([elementName]);
+});
