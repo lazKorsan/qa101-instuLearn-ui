@@ -6,19 +6,22 @@ import {AccountStorageHelper} from "../../utils/AccountStorageHelper";
 
 test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
 
-    // 1. Soru Havuzu (Veri Kümesi)
+    // Instructor kullanicisi soru havuzu olusturur
     const quizData = [
         {
+            title: 'Genel Kultur',
             question: 'Asagidakilerden hangisinde bir yildaki gun sayisi dogru olarak verilmistir?',
             options: ['365', '52', '12', '28'],
             correctAnswer: '365'
         },
         {
+            title:'Software Engineering',
             question: 'Asagidakilerden hangisi bir programlama dili degildir?',
             options: ['Java', 'Python', 'IntelliJ', 'TypeScript'],
             correctAnswer: 'IntelliJ'
         },
         {
+            title:'Hayat Bilgisi',
             question: 'Asagidakilerden hangisi miknatis tarafindan cekilmez?',
             options: ['Demir', 'Nikel', 'Kobalt', 'Altin'],
             correctAnswer: 'Altin'
@@ -27,38 +30,38 @@ test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
 
     console.table(quizData);
 
-    // Havuzdan rastgele 1 soru seç
+    // * Instructor kullanicisi soru havuzundan bir soru secer
     const randomIndex = Math.floor(Math.random() * quizData.length);
     const selectedQuiz = quizData[randomIndex];
     console.table(selectedQuiz);
 
 
-    // * Student kullanicisi homePage sayfasina gider
+    // * Instructor kullanicisi homePage sayfasina gider
     const url = process.env.BASE_URL!;
     await page.goto(url);
 
-    // * Student kullanicisi "NAME" ve "PASSWORD" degerleri ile instructor hesabi olusturur
+    // * Instructor kullanicisi "NAME" ve "PASSWORD" degerleri ile instructor hesabi olusturur
     const studentPage = new StudentPage(page);
     const name = process.env.NAME!;
     const password = process.env.PASSWORD!;
     const dynamicMail = await studentPage.stInstructorRegisterMethod(name, password);
 
-    // * Student kullanicisi "Create a new course" butonun gorunurlugu ile kayit islemini dogrular
+    // * Instructor kullanicisi "Create a new course" butonun gorunurlugu ile kayit islemini dogrular
     await expect(page.getByRole('link', {name: 'Create a new course'})).toBeVisible();
     LoggerHelper.logInfo('Student kullanicisi "Create a new course" butonu gorunurlugunu dogrular');
 
-    // * Student kullanicisi test sonucu olusan verileri kayit defterine isler
+    // * Instructor kullanicisi test sonucu olusan verileri kayit defterine isler
     AccountStorageHelper.saveAccount('instructor', name, dynamicMail, password);
 
-    // * Student kullanicisi panel sayfasina gider
+    // * Instructor kullanicisi panel sayfasina gider
     await studentPage.afterRegisterNavigatePanelPage();
 
-    // * Student kullanicisi Quiz olusturma sayfasina gider
+    // * Instructor kullanicisi Quiz olusturma sayfasina gider
     await page.getByRole('button', {name: 'Quizzes'}).click();
     await page.getByRole('link', {name: 'New quiz'}).click();
 
-    // * Student kullanicisi Quiz olusturma formunu doldurur
-    await page.getByRole('textbox').first().fill('Genel Kultur Quizi');
+    // * Instructor kullanicisi Quiz olusturma formunu doldurur
+    await page.getByRole('textbox').first().fill(selectedQuiz.title);
     await page.locator('input[name="ajax[new][time]"]').fill('35');
     await page.locator('input[name="ajax[new][attempt]"]').fill('3');
     await page.locator('input[name="ajax[new][pass_mark]"]').fill('20');
@@ -68,7 +71,7 @@ test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
     await page.getByRole('checkbox', {name: 'Active quiz'}).check({force: true});
     await page.getByRole('button', {name: 'Create'}).click();
 
-    // * Student kullanicisi coktan secmeli soru ekler
+    // * Instructor kullanicisi coktan secmeli soru ekler
     await page.getByRole('button', {name: 'Add a Multiple choice'}).click();
     await expect(page.getByRole('heading', {name: 'Multiple choice question'})).toBeVisible();
     await page.locator('#swal2-content input[name="ajax[title]"]').fill(selectedQuiz.question);
@@ -103,9 +106,9 @@ test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
     LoggerHelper.logInfo(`Olusturulan Soru: "${selectedQuiz.question}" | Dogru Cevap: "${selectedQuiz.correctAnswer}"`);
     await page.getByRole('button', {name: 'Save'}).click();
 
-    // *Student kullanicisi soru-cevap ekler
+    // * Instructor kullanicisi soru-cevap ekler
     let descriptiveIndex;
-    if (randomIndex < 3) {
+    if (randomIndex < quizData.length-1) {
         descriptiveIndex = randomIndex + 1;
     } else {
         descriptiveIndex = 0;
@@ -124,15 +127,16 @@ test('ST025CreateQuiz --> dynamicQuiz olustırmaklklik', async ({page}) => {
     await page.getByRole('button', {name: 'Save'}).click();
     LoggerHelper.logInfo(`Olusturulan soru: ${selectDescriptiveQuestions} | Dogru Cevap: ${correctAnswer}`);
 
-    // * Student kullanicisi Quiz kayt eder
+    // * Instructor kullanicisi Quiz kayt eder
     await page.getByRole('button', {name: 'Save'}).click();
     LoggerHelper.logInfo('Quiz kayt edildi');
 
-    // * Student kullanicisi Quiz Listesi sayfasina gider ve Quiz olustugunu dogrular
+    // * Instructor kullanicisi Quiz Listesi sayfasina gider ve Quiz olustugunu dogrular
     await page.getByRole('link', {name: 'List'}).click();
     await expect(page.getByText('Genel Kultur Quizi', {exact: true})).toBeVisible();
 
 
+    // * Instructor kullanicisi test sonunda ozet tablo sunar
     const testSummaryTable = [
         {
             Kategori: 'Hesap Bilgisi',

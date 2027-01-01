@@ -26,8 +26,6 @@ test('ST025TC03_QuizList.spec.ts', async ({page}) => {
     await expect(rows.first()).toBeVisible();
 
 
-
-// * Tüm quizleri okuyup konsola tablo olarak bas
     const rowCount = await rows.count();
     const quizTable: Record<string, string>[] = [];
 
@@ -53,9 +51,7 @@ test('ST025TC03_QuizList.spec.ts', async ({page}) => {
     LoggerHelper.logInfo(`=== TOPLAM ${rowCount} QUIZ LISTELENDI ===`);
     console.table(quizTable);
 
-    await page.pause();
 
-    await page.pause();
 
 
 });
