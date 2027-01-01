@@ -6,7 +6,7 @@ import {LoggerHelper} from "../../utils/LoggerHelper";
 test('ST025TC02_CreateQuiz_login', async ({page}) => {
 
 
-    // 1. Soru Havuzu (Veri Kümesi)
+    // * Instructor kullanicisi soru havuzu olusturur
     const quizData = [
         {
             title: 'Genel Kultur',
@@ -30,12 +30,12 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
 
     console.table(quizData);
 
-    // Havuzdan rastgele 1 soru seç
+    // * Instructor kullanicisi soru havuzundan bir soru secer
     const randomIndex = Math.floor(Math.random() * quizData.length);
     const selectedQuiz = quizData[randomIndex];
     console.table(selectedQuiz);
 
-    // * Student kullanicisi HomePage sayfasini acar
+    // * Instructor kullanicisi HomePage sayfasini acar
     const url = process.env.BASE_URL!; //
     await page.goto(url);
 
@@ -48,11 +48,11 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
     await studentPage.stLoginWithMethod(mail, password);
     LoggerHelper.logInfo(`Student kullanicisi ${mail} ve ${password} degerleri ile sayfaya giris yapti`);
 
-    // * Student kullanicisi Quiz olusturma sayfasina gider
+    // * Instructor kullanicisi Quiz olusturma sayfasina gider
     await page.getByRole('button', {name: 'Quizzes'}).click();
     await page.getByRole('link', {name: 'New quiz'}).click();
 
-    // * Student kullanicisi Quiz olusturma formunu doldurur
+    // * Instructor kullanicisi Quiz olusturma formunu doldurur
     await page.getByRole('textbox').first().fill(selectedQuiz.title); // dynamic
     await page.locator('input[name="ajax[new][time]"]').fill('35');
     await page.locator('input[name="ajax[new][attempt]"]').fill('3');
@@ -63,7 +63,7 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
     await page.getByRole('checkbox', {name: 'Active quiz'}).check({force: true});
     await page.getByRole('button', {name: 'Create'}).click();
 
-    // * Student kullanicisi coktan secmeli soru ekler
+    // * Instructor kullanicisi coktan secmeli soru ekler
     await page.getByRole('button', {name: 'Add a Multiple choice'}).click();
     await expect(page.getByRole('heading', {name: 'Multiple choice question'})).toBeVisible();
     await page.locator('#swal2-content input[name="ajax[title]"]').fill(selectedQuiz.question);
@@ -98,7 +98,7 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
     LoggerHelper.logInfo(`Olusturulan Soru: "${selectedQuiz.question}" | Dogru Cevap: "${selectedQuiz.correctAnswer}"`);
     await page.getByRole('button', {name: 'Save'}).click();
 
-    // *Student kullanicisi soru-cevap ekler
+    // *Instructor kullanicisi soru-cevap ekler
     let descriptiveIndex;
     descriptiveIndex = (randomIndex + 1) % quizData.length;
 
@@ -115,11 +115,11 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
     await page.getByRole('button', {name: 'Save'}).click();
     LoggerHelper.logInfo(`Olusturulan soru: ${selectDescriptiveQuestions} | Dogru Cevap: ${correctAnswer}`);
 
-    // * Student kullanicisi Quiz kayt eder
+    // * Instructor kullanicisi Quiz kayt eder
     await page.getByRole('button', {name: 'Save'}).click();
     LoggerHelper.logInfo('Quiz kayt edildi');
 
-    // * Student kullanicisi Quiz Listesi sayfasina gider ve Quiz olustugunu dogrular
+    // * Instructor kullanicisi Quiz Listesi sayfasina gider ve Quiz olustugunu dogrular
     await page.getByRole('link', {name: 'List'}).click();
     await expect(page.locator('table').getByText(selectedQuiz.title).first()).toBeVisible();
     await expect(page.locator('tbody tr').first()).toContainText(selectedQuiz.title);// dynamic daima en son olusuturrlan quizi tarar
@@ -153,7 +153,7 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
 
     //   await page.getByRole('textbox').fill('quizTitle Field of the fany feature');
 
-    // * Instructors kullanicisi Quiz listesini consola yazdirir
+    // * Instructor kullanicisi Quiz listesini consola yazdirir
     // * Tablonun yüklenmesini bekle ve satırları al
     const rows = page.locator('table tbody tr');
     await expect(rows.first()).toBeVisible();
@@ -187,9 +187,9 @@ test('ST025TC02_CreateQuiz_login', async ({page}) => {
     LoggerHelper.logInfo(`=== TOPLAM ${rowCount} QUIZ LISTELENDI ===`);
     console.table(quizTable);
 
-    await page.pause();
 
-    //  locator('div').filter({ hasText: 'Title Questions Time (Min)' }).nth(3)
+
+
 
 
 
