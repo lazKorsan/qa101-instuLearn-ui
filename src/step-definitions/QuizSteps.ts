@@ -81,3 +81,26 @@ Then('Quiz kullanicisi {string} seceneginin secili oldugunu dogrular', async fun
     const quizPage = new QuizPage(this.page);
     await quizPage.qzVerifyElementsChecked([elementName]);
 });
+When('Quiz kullanicisi formu asagidaki bilgilerle doldurur', async function (table: DataTable) {
+    const quizPage = new QuizPage(this.page);
+    for (const [elementName, text] of table.raw()) {
+        await quizPage.qzFillElement(elementName, text);
+    }
+});
+
+When('Quiz kullanicisi {string} kutusunu isaretler', async function (elementName: string) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzForceCheckElement(elementName);              // force ile isaretle
+    await quizPage.qzVerifyElementsChecked([elementName]);            // gercekten isaretlendi mi?
+});
+
+When('Quiz kullanicisi {string} alanina benzersiz bir email yazar', async function (elementName: string) {
+    const quizPage = new QuizPage(this.page);
+    const uniqueEmail = `quiz.test.${Date.now()}@example.com`;
+    await quizPage.qzFillElement(elementName, uniqueEmail);
+});
+
+Then('Quiz kullanicisi asagidaki elementlerin gorunmedigini dogrular', async function (table: DataTable) {
+    const quizPage = new QuizPage(this.page);
+    await quizPage.qzVerifyElementsHidden(table.raw().flat());
+});
